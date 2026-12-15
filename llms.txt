@@ -12,6 +12,7 @@ Site: https://usecaza.com/ · Install: https://chromewebstore.google.com/detail/
 - Investor numbers: cap rate, monthly cash flow, DSCR, cash-on-cash; price per unit and GRM on multifamily. Taxes and insurance start from state estimates you can edit; every input is tagged Reported, Zillow est., Assumed, Estimate (state avg) or Yours.
 - Renter view: all-in monthly cost with required fees, effective rent after free weeks (rent × (lease months − free months) ÷ lease months, 12-month lease assumed unless stated), a rent-cut flag, and how the rent compares with similar rentals nearby ("Higher than 9 of 12 similar 2-bed rentals nearby (asking)"). When the rent is under 60% of the nearby median with at least five comps, a caution says to verify the listing before paying anything and links the FTC's rental-listing-scams article.
 - PDF comps report (sales or rental) with the user's name, brokerage and phone; Copy summary for plain text. Not an appraisal.
+- Report branding (from 2.12.0, members): put your logo, headshot, name, brokerage, contact details, license number and a report color on sales and rental comps reports and PDFs. The small "Comps by Caza" footer is optional. Branding is saved only on the device. See https://usecaza.com/privacy#report-branding.
 
 ## Who it is for
 
@@ -77,4 +78,4 @@ Short screen recordings on sample data (not customer listings), captioned, embed
 - Price: Demand Score, sorting and Investor numbers work without a membership. Sales comps and rental comps: 3 reports a month each, then a membership at $11.99/month or $99/year for unlimited (paid through ExtensionPay and Stripe; Caza is the seller). No trial. Details: https://usecaza.com/pricing
 - Data source: the public Zillow page in the user's browser plus Zillow's Recently Sold and rentals searches. Rents shown are asking rents for active listings.
 - Comps and reports are a starting point, not an appraisal; sale prices can be missing in non-disclosure states such as Texas, and Caza says so.
-- Chrome Web Store listing name: "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow". Current version 2.11.0.
+- Chrome Web Store listing name: "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow". Current version 2.12.0.
