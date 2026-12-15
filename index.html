@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caza: comps and a Demand Score for Zillow listings</title>
-<meta name="description" content="A Chrome extension that adds a Demand Score, sales comps, asking rents and investor numbers to Zillow listings, plus a comps PDF with your name.">
+<title>Caza: Zillow Chrome extension for rent, cash flow and comps</title>
+<meta name="description" content="Chrome extension: rent estimate and cash flow on Zillow listings, plus sales comps, cap rate and Demand Score. Free: 3 sales and 3 rental comps reports a month.">
 <link rel="canonical" href="https://usecaza.com/">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/">
-<meta property="og:title" content="Caza: comps and a Demand Score for Zillow listings">
-<meta property="og:description" content="Buyer demand, sales comps, asking rents and investor numbers on the Zillow listings you already browse. A Chrome extension.">
+<meta property="og:title" content="Caza: Zillow Chrome extension for rent, cash flow and comps">
+<meta property="og:description" content="A Chrome extension that shows a rent estimate and cash flow on Zillow listings, plus sales comps, cap rate, DSCR and a Demand Score. Demand Score, sorting and Investor numbers work without a membership; sales and rental comps include 3 reports a month each.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="Caza: comps and a Demand Score for Zillow listings">
-<meta name="twitter:description" content="Buyer demand, sales comps, asking rents and investor numbers on the Zillow listings you already browse. A Chrome extension.">
+<meta name="twitter:title" content="Caza: Zillow Chrome extension for rent, cash flow and comps">
+<meta name="twitter:description" content="A Chrome extension that shows a rent estimate and cash flow on Zillow listings, plus sales comps, cap rate, DSCR and a Demand Score. Demand Score, sorting and Investor numbers work without a membership; sales and rental comps include 3 reports a month each.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
    "@id": "https://usecaza.com/#website",
    "url": "https://usecaza.com/",
    "name": "Caza",
-   "description": "A Chrome extension that adds a Demand Score, sales comps, rental comps and investor numbers to Zillow listings.",
+   "description": "A Chrome extension that shows a rent estimate and cash flow on Zillow listings, plus sales comps, cap rate, DSCR and a 0–100 Demand Score.",
    "publisher": {
     "@id": "https://usecaza.com/#org"
    },
@@ -64,7 +64,7 @@
    "name": "Caza",
    "alternateName": "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow",
    "url": "https://usecaza.com/",
-   "description": "Caza is a Chrome extension for Zillow. On a listing it adds a 0–100 Demand Score built from saves, views and days on market, nearby sales comps, rental comps from active asking rents, investor numbers (cap rate, cash flow, DSCR, cash-on-cash) and a PDF comps report. No Caza account, no Caza servers.",
+   "description": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. Free: Demand Score, sorting and Investor numbers, plus 3 sales comps and 3 rental comps reports a month. No Caza account, no Caza servers.",
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Real estate",
    "operatingSystem": "Chrome (desktop)",
@@ -75,10 +75,12 @@
    "screenshot": "https://usecaza.com/img/listing-card.webp",
    "image": "https://usecaza.com/og-image.png",
    "featureList": [
-    "0–100 Demand Score from saves, views and days on market",
-    "Sales comps from Zillow's Recently Sold search",
-    "Rental comps from active asking rents",
+    "Rent estimate from the asking rents of similar active rentals",
+    "Monthly cash flow and cap rate on Zillow listings",
     "Investor numbers: cap rate, cash flow, DSCR, cash-on-cash, price per unit, GRM",
+    "Rental comps from active asking rents",
+    "Sales comps from Zillow's Recently Sold search",
+    "0–100 Demand Score from saves, views and days on market",
     "All-in monthly rent for renters",
     "PDF comps report with your name and brokerage",
     "Branded reports for members: your logo, headshot, brokerage and report color"
@@ -127,7 +129,7 @@
      "name": "What is Caza?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Caza is a Chrome extension for Zillow. On a listing it adds a 0–100 Demand Score built from saves, views and days on market, nearby sales comps, rental comps from active asking rents, and investor numbers such as cap rate, cash flow and DSCR. It also prints a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe."
+      "text": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe."
      }
     },
     {
@@ -238,9 +240,9 @@
 
 <section class="hero">
   <div class="wrap hero-head">
-    <h1>The numbers behind every Zillow listing.</h1>
+    <h1>Rent estimate and cash flow on Zillow listings.</h1>
     <div class="hero-side">
-      <p class="lede">A Chrome extension that adds a Demand Score, sales comps, asking rents and investor math to the listings you already browse, then puts it all in a report with your name on it.</p>
+      <p class="lede">Caza is a Chrome extension. On a Zillow house, condo, townhome or multifamily listing it shows a rent estimate (from similar rentals, or Zillow&rsquo;s Rent Zestimate on houses, condos and townhomes), the cap rate and monthly cash flow, plus sales comps and a 0–100 Demand Score, and puts the comps in a report with your name on it.</p>
       <div class="hero-cta">
         <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=home">Add to Chrome</a>
         <a class="link link-light" href="#features">See what it adds</a>
@@ -542,7 +544,7 @@
   <div class="wrap source">
     <div>
       <h2 id="source-h" class="section-h">Where the numbers come from</h2>
-      <p>Caza reads the Zillow page you're on and Zillow's own Recently Sold and rentals searches. It never guesses quietly: every input in the investor numbers carries one of five tags. Investor figures are estimates for discussion, not legal or financial advice.</p>
+      <p>Caza reads the Zillow page you're on and Zillow's own Recently Sold and rentals searches. It never guesses quietly: every input in the investor numbers carries one of five tags. Investor figures are estimates for discussion, not legal or financial advice. <a href="/how-caza-gets-its-numbers">How Caza gets its numbers, and where they stop</a>.</p>
     </div>
     <dl class="tags">
       <div><dt><span class="tag">Reported</span></dt><dd>Stated on the listing</dd></div>
@@ -601,7 +603,7 @@
     <div class="faq">
       <details>
         <summary>What is Caza?</summary>
-        <p>Caza is a Chrome extension for Zillow. On a listing it adds a 0–100 Demand Score built from saves, views and days on market, nearby sales comps, rental comps from active asking rents, and investor numbers such as cap rate, cash flow and DSCR. It also prints a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe.</p>
+        <p>Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe.</p>
       </details>
       <details>
         <summary>Which listings does Caza work on?</summary>
@@ -663,7 +665,7 @@
   <div class="wrap foot-row">
     <div class="foot-brand">
       <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
-      <p>Demand, comps and investor numbers for Zillow listings. A Chrome extension.</p>
+      <p>Rent estimate, cash flow and comps for Zillow listings. A Chrome extension.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="#features">Features</a>
@@ -672,6 +674,7 @@
       <a href="/tools">Tools</a>
       <a href="/blog#renters">For renters</a>
       <a href="/pricing">Pricing</a>
+      <a href="/how-caza-gets-its-numbers">How Caza works</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms of sale</a>
       <a href="/llms.txt">llms.txt</a>
