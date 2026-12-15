@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Caza gets its numbers (and where they stop) | Caza</title>
+<meta name="description" content="Where Caza&rsquo;s rent estimate, cash flow, cap rate, sales comps, rental comps and Demand Score come from, the default assumptions, and the limits of each number.">
+<link rel="canonical" href="https://usecaza.com/how-caza-gets-its-numbers">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/how-caza-gets-its-numbers">
+<meta property="og:title" content="How Caza gets its numbers (and where they stop)">
+<meta property="og:description" content="Where Caza&rsquo;s rent estimate, cash flow, cap rate, sales comps, rental comps and Demand Score come from, the default assumptions, and the limits of each number.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="How Caza gets its numbers (and where they stop)">
+<meta name="twitter:description" content="Where Caza&rsquo;s rent estimate, cash flow, cap rate, sales comps, rental comps and Demand Score come from, the default assumptions, and the limits of each number.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=20261113a">
+<style>
+.gfaq h3{font-size:18px;margin:18px 0 6px}
+.mtable{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 22px}
+.mtable table{min-width:520px;margin:0}
+.mtable th:last-child,.mtable td:last-child{text-align:left;white-space:normal}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://usecaza.com/how-caza-gets-its-numbers#article",
+   "url": "https://usecaza.com/how-caza-gets-its-numbers",
+   "mainEntityOfPage": "https://usecaza.com/how-caza-gets-its-numbers",
+   "headline": "How Caza gets its numbers (and where they stop)",
+   "description": "Where Caza&rsquo;s rent estimate, cash flow, cap rate, sales comps, rental comps and Demand Score come from, the default assumptions, and the limits of each number.",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "wordCount": 1870,
+   "image": "https://usecaza.com/og-image.png",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://usecaza.com/#org",
+    "name": "Caza",
+    "url": "https://usecaza.com/"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   },
+   "articleSection": "Methodology",
+   "keywords": "Caza methodology, Zillow rent estimate, Zillow cash flow, sales comps method, rental comps method, Demand Score formula, investor numbers assumptions",
+   "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://usecaza.com/#app",
+    "name": "Caza"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How Caza gets its numbers (and where they stop)",
+     "item": "https://usecaza.com/how-caza-gets-its-numbers"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is a Caza comps report an appraisal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It shows sales as Zillow shows them, from the first page of Zillow&rsquo;s Recently Sold results, with the filters used and anything set aside. It is not an appraisal. Check your MLS before client use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Caza&rsquo;s rents real leases?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Rental comps are asking rents for active listings on Zillow, never past leases, and Caza labels them as asking rents everywhere they appear. Signed leases can land below the ask."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Caza&rsquo;s cap rate include capex?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. On houses, condos and townhomes, Caza takes cap rate, cash flow, DSCR and cash-on-cash after vacancy, management, repairs and a capex allowance (5% of rent by default), with taxes, insurance and HOA subtracted in dollars. NOI before capex is shown next to it. On 2&ndash;4 and 5+ unit buildings no capex is taken out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Caza send listing data to its own servers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Caza has no servers and no accounts. It reads Zillow pages in your browser, and listing data is not sent to Caza. Memberships are paid through ExtensionPay and Stripe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change Caza&rsquo;s assumptions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Down payment, rate, term, vacancy, management, repairs, capex and closing costs are editable and save as your defaults. Rent, taxes and insurance can be changed on each listing. The Demand Score weights can be changed in the Caza popup."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#who">Who it's for</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=how-caza-gets-its-numbers">Add to Chrome</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/">Home</a> · Methodology</p>
+    <h1>How Caza gets its numbers (and where they stop)</h1>
+    <p class="lede">Where the rent estimate, cash flow, cap rate, sales comps, rental comps and Demand Score come from, the default assumptions, and what each number can't tell you.</p>
+  </div></div>
+
+  <div class="wrap">
+    <article class="post post-page">
+      <div class="post-meta"><span class="tag">Methodology</span><span>8 min read</span><span>Updated December 2026</span></div>
+
+<p><strong>Short answer:</strong> Caza is a Chrome extension that reads the Zillow page you are on, plus Zillow&rsquo;s own Recently Sold and rentals searches, in your browser, and builds a rent estimate, cash flow, cap rate, sales comps, rental comps and a Demand Score from that data and from assumptions you can edit. Every figure says where it came from, and none of them is an appraisal, a lease or a tax bill.</p>
+
+<div class="mtable">
+<table>
+<caption>Each number, what it is built from, and where it stops.</caption>
+<thead><tr><th scope="col">Number</th><th scope="col">Built from</th><th scope="col">Where it stops</th></tr></thead>
+<tbody>
+<tr><td>Demand Score</td><td>Saves, days on market and page views on the listing</td><td>Buyer activity on Zillow, not price or condition</td></tr>
+<tr><td>Sales comps</td><td>Zillow&rsquo;s Recently Sold search, first page of results</td><td>Not an appraisal; prices can be missing in non-disclosure states</td></tr>
+<tr><td>Rental comps</td><td>Asking rents of similar active rentals on Zillow</td><td>Asking rents, not signed leases</td></tr>
+<tr><td>Rent estimate</td><td>The listing, Zillow&rsquo;s Rent Zestimate, rental comps or your number, each tagged</td><td>An estimate you should check</td></tr>
+<tr><td>Investor numbers</td><td>Price, rent, taxes, insurance, HOA and editable assumptions</td><td>Estimates for discussion, not advice</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="demand-score">Demand Score</h2>
+<p>The Demand Score is a 0&ndash;100 number on Zillow search results and listings. It is built from three things the listing page shows, with these default weights:</p>
+<div class="mtable">
+<table>
+<thead><tr><th scope="col">Input</th><th scope="col">Weight</th><th scope="col">How it scores</th></tr></thead>
+<tbody>
+<tr><td>Saves</td><td>40%</td><td>Log curve; 400 saves scores 100</td></tr>
+<tr><td>Days on market</td><td>35%</td><td>100 at day 0, 0 at day 90</td></tr>
+<tr><td>Page views</td><td>25%</td><td>Log curve; 5,000 views scores 100</td></tr>
+</tbody>
+</table>
+</div>
+<p>A pace bonus of up to 10 points is added when saves and views are arriving quickly. A slow listing loses at most 1 point for pace. You can change the weights in the Caza popup.</p>
+<div class="mtable">
+<table>
+<thead><tr><th scope="col">Score</th><th scope="col">Label</th></tr></thead>
+<tbody>
+<tr><td>80&ndash;100</td><td>Hot</td></tr>
+<tr><td>60&ndash;79</td><td>Warm</td></tr>
+<tr><td>40&ndash;59</td><td>Average</td></tr>
+<tr><td>20&ndash;39</td><td>Cool</td></tr>
+<tr><td>0&ndash;19</td><td>Slow</td></tr>
+</tbody>
+</table>
+</div>
+<p>The score describes buyer activity on Zillow. It says nothing about price, condition or what a seller will accept. You can run the same math on any listing in the free <a href="/tools/demand-score-calculator">Demand Score calculator</a>.</p>
+
+<h2 id="sales-comps">Sales comps</h2>
+<p>One click on a listing opens Zillow&rsquo;s Recently Sold search around it, and Caza builds a side drawer from the sales that page shows. Caza reads the first page of those results only.</p>
+<ul>
+  <li><strong>Pools.</strong> Single-family, condo, townhome, 2&ndash;4 units, 5+ units, manufactured and land are kept separate.</li>
+  <li><strong>Starting search.</strong> 0.5 mi and 12 months for single-family; 1 mi for 2&ndash;4 and 5+ units. You can widen the distance to 0.5, 1, 2 or 3 mi (land: 2, 5 or 10 mi) and add older sales (12, 24 or 36 months).</li>
+  <li><strong>Hard filters for single-family.</strong> Beds and baths within 1, and square footage within 20%.</li>
+  <li><strong>Similarity score.</strong> Every comp gets a 0&ndash;100 similarity score. Price is never part of it.</li>
+  <li><strong>Starred matches.</strong> The 3 highest-scoring comps are starred (5 when 10 or more are shown). At most 12 comps are shown.</li>
+  <li><strong>Set aside.</strong> With 5 or more candidates, sales under half or over twice the median price per square foot look like non-market sales. Caza sets them aside and lists them with the reason. Sales under $10,000 are also set aside, and multifamily uses price per unit.</li>
+  <li><strong>Output.</strong> Median sold price, price per square foot (per unit on multifamily), the range, and a line comparing the subject with the comps.</li>
+</ul>
+<div class="mtable">
+<table>
+<caption>Similarity score weights, in points out of 100.</caption>
+<thead><tr><th scope="col">Factor</th><th scope="col">Single-family</th><th scope="col">Condo or townhome</th><th scope="col">2&ndash;4 units</th><th scope="col">5+ units</th></tr></thead>
+<tbody>
+<tr><td>Distance</td><td>30</td><td>25</td><td>25</td><td>30</td></tr>
+<tr><td>Months since sale</td><td>20</td><td>15</td><td>15</td><td>20</td></tr>
+<tr><td>Size</td><td>25</td><td>20</td><td>15</td><td>30 (unit count)</td></tr>
+<tr><td>Beds and baths</td><td>15</td><td>10</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>Year built</td><td>10</td><td>10</td><td>10</td><td>20</td></tr>
+<tr><td>Same complex</td><td>&ndash;</td><td>20</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>Unit-count match</td><td>&ndash;</td><td>&ndash;</td><td>35</td><td>&ndash;</td></tr>
+</tbody>
+</table>
+</div>
+<p>In Texas and other non-disclosure states, Zillow often has no sale price. Caza says so instead of filling the gap. A comps report is not an appraisal. Verify in your MLS before client use. For the same method by hand, see <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>.</p>
+
+<h2 id="rental-comps">Rental comps</h2>
+<p>Rental comps are the asking rents of similar active rentals on Zillow. Caza never uses past leases.</p>
+<ul>
+  <li><strong>Match.</strong> Same bedroom count and matching property type.</li>
+  <li><strong>Radius.</strong> The search starts within 1 mi, and you can switch between 0.5, 1, 2 and 3 mi.</li>
+  <li><strong>Exclusions.</strong> The listing itself and other units in its building are never comps.</li>
+  <li><strong>Output.</strong> The median and the middle-half range by bedroom count, rent per square foot where shown, the median days listed, and every comp.</li>
+  <li><strong>Set aside.</strong> With 5 or more comps, rents under half or over twice the median are set aside.</li>
+  <li><strong>Few rentals.</strong> With fewer than 5 similar rentals, Caza adds other property types or nearby cities, tags them, and marks the rent &ldquo;Few rentals&rdquo;.</li>
+</ul>
+<p>On a for-rent search page, each card offers View Rental Comps. Find rents for a unit, in the Caza popup, is for landlords checking their own unit. See <a href="/guides/zillow-rental-comps-estimate-rent">how to estimate rent with rental comps</a> for the manual version.</p>
+
+<h2 id="rent-estimate">Rent estimate</h2>
+<p>The rent in Investor numbers can come from five places, and each one is tagged. On a house, condo or townhome Caza uses a number you typed first, then a rent the listing reports, then the rental comps rent if you have used it, then the Rent Zestimate. The tags:</p>
+<div class="mtable">
+<table>
+<thead><tr><th scope="col">Tag</th><th scope="col">Where the rent comes from</th></tr></thead>
+<tbody>
+<tr><td>Reported</td><td>Rent stated on the listing</td></tr>
+<tr><td>Zillow est.</td><td>Zillow&rsquo;s Rent Zestimate (houses, condos and townhomes only)</td></tr>
+<tr><td>Rental comps (asking)</td><td>The median, or a comp you pick, sent with Use this rent</td></tr>
+<tr><td>Yours</td><td>A number you typed</td></tr>
+<tr><td>Assumed</td><td>On multifamily, a known building total split evenly across the units</td></tr>
+</tbody>
+</table>
+</div>
+<p>Multifamily rent is never taken from the Rent Zestimate. An optional setting shows rental comps inside Investor numbers; it is off unless you turn it on, and when it is on Caza loads Zillow rentals searches in the background.</p>
+
+<h2 id="investor-numbers">Investor numbers</h2>
+<p>Investor numbers appear on houses, condos, townhomes, 2&ndash;4 unit and 5+ unit listings. Land and manufactured homes get none. In plain words, on a house, condo or townhome:</p>
+<ul>
+  <li><strong>Income after capex</strong> is a year of rent, less vacancy, management, repairs and capex as a percentage of rent, less taxes, insurance and HOA in dollars. NOI before capex is shown next to it.</li>
+  <li><strong>Cap rate</strong> is that income divided by the price.</li>
+  <li><strong>Monthly cash flow</strong> is that income for a month, less the loan payment. It shows a base case and a range for rent 10% higher or lower and a rate half a point higher or lower.</li>
+  <li><strong>DSCR</strong> is that income divided by a year of loan payments. The tile turns amber under 1.20x.</li>
+  <li><strong>Cash-on-cash</strong> is that income less a year of loan payments, divided by the down payment, closing costs and any rehab you enter.</li>
+  <li><strong>On multifamily</strong> Caza also shows price per unit, price per square foot and GRM.</li>
+</ul>
+<div class="mtable">
+<table>
+<caption>Default assumptions. All are editable and save as your defaults.</caption>
+<thead><tr><th scope="col">Assumption</th><th scope="col">Houses, condos, townhomes</th><th scope="col">2&ndash;4 units</th><th scope="col">5+ units</th></tr></thead>
+<tbody>
+<tr><td>Down payment</td><td>25%</td><td>25%</td><td>50%</td></tr>
+<tr><td>Loan rate</td><td>7.0% plus a 0.75 point investor spread</td><td>Same</td><td>Same</td></tr>
+<tr><td>Amortization</td><td>30 years</td><td>30 years</td><td>30 years</td></tr>
+<tr><td>Vacancy</td><td>5% of rent</td><td>5% of rent</td><td>5% of rent</td></tr>
+<tr><td>Management</td><td>8% of rent</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>Repairs</td><td>5% of rent</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>Capex</td><td>5% of rent</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>Other operating allowance</td><td>&ndash;</td><td>25% of income after vacancy</td><td>30% of income after vacancy</td></tr>
+<tr><td>Closing costs</td><td>3% of price</td><td>3% of price</td><td>2% of price</td></tr>
+</tbody>
+</table>
+</div>
+<p>On 2&ndash;4 and 5+ unit buildings Caza builds NOI as gross rent less vacancy, less an other-operating allowance for management, repairs, utilities and admin, less taxes, insurance and HOA in dollars. No capex reserve comes out on multifamily. If the listing reports an NOI, or you type one, Caza uses that and shows its own figure beside it.</p>
+<p><strong>Capex.</strong> Capex is a reserve, not an operating expense. Caza&rsquo;s cap rate, cash flow, DSCR and cash-on-cash on homes are taken after the capex allowance, so they read lower than figures that leave it out.</p>
+<p><strong>Taxes.</strong> Caza uses Zillow&rsquo;s annual tax amount when the listing shows it, after a plausibility check. Otherwise it uses the listing&rsquo;s tax history or a county or state estimate. Where a sale resets the assessment, the estimate is a share of the purchase price; in Arizona and Oregon the listing&rsquo;s own tax bill is used. The tax chip says which basis was used, and a new owner&rsquo;s bill can differ. In California, Florida and Michigan, where a sale resets the assessment, Caza uses its rate times price estimate instead when that estimate is higher than Zillow&rsquo;s annual tax amount.</p>
+<p><strong>Insurance.</strong> An estimate you can edit. Get a quote before you write an offer.</p>
+<p><strong>HOA.</strong> Taken from the listing. When the listing says the HOA fee includes insurance, Caza adds a &ldquo;Verify HOA coverage&rdquo; note.</p>
+<p><strong>What you edit.</strong> Rent, down payment, rate, term, the cost percentages, closing costs, taxes and insurance. There is an optional interest-only loan toggle, and you can save assumption profiles or start from a built-in one such as FHA house hack, where you pick the unit you live in (FHA mortgage insurance is not included).</p>
+<p>The same math by hand, with a worked example, is in <a href="/guides/cap-rate-cash-flow-zillow-listing">how to run a cap rate and cash flow check on a Zillow listing</a>.</p>
+
+<h2 id="privacy">What stays in your browser</h2>
+<p>Caza has no servers and no Caza accounts. It reads Zillow pages in your browser, and listing data is not sent to Caza. Settings stay in your browser, and report branding stays on your device. Memberships are paid through ExtensionPay and Stripe, and Caza is the seller. Optional usage counts are off by default. The full detail is in the <a href="/privacy">privacy policy</a>.</p>
+<p>Demand Score, sorting, hover cards and Investor numbers work without a membership. Sales comps and rental comps include 3 reports a month each, counted separately, and the counts start over on the 1st. A membership makes reports unlimited for $11.99 a month or $99 a year. See <a href="/pricing">pricing</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>Sales comps come from the first page of Zillow&rsquo;s Recently Sold results only.</li>
+  <li>Sale prices can be missing in non-disclosure states such as Texas.</li>
+  <li>Comps are not an appraisal; verify in your MLS before client use.</li>
+  <li>Rental comps are asking rents for active listings, not signed leases.</li>
+  <li>The Rent Zestimate is Zillow&rsquo;s number, not Caza&rsquo;s.</li>
+  <li>Taxes and insurance are estimates.</li>
+  <li>Caza works on zillow.com only, not Redfin or Realtor.com, and only in Chrome on desktop. There is no mobile version.</li>
+  <li>Investor figures are estimates for discussion, not legal or financial advice.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="gfaq">
+<h3>Is a Caza comps report an appraisal?</h3>
+<p>No. It shows sales as Zillow shows them, from the first page of Zillow&rsquo;s Recently Sold results, with the filters used and anything set aside. It is not an appraisal. Check your MLS before client use.</p>
+<h3>Are Caza&rsquo;s rents real leases?</h3>
+<p>No. Rental comps are asking rents for active listings on Zillow, never past leases, and Caza labels them as asking rents everywhere they appear. Signed leases can land below the ask.</p>
+<h3>Does Caza&rsquo;s cap rate include capex?</h3>
+<p>Yes. On houses, condos and townhomes, Caza takes cap rate, cash flow, DSCR and cash-on-cash after vacancy, management, repairs and a capex allowance (5% of rent by default), with taxes, insurance and HOA subtracted in dollars. NOI before capex is shown next to it. On 2&ndash;4 and 5+ unit buildings no capex is taken out.</p>
+<h3>Does Caza send listing data to its own servers?</h3>
+<p>No. Caza has no servers and no accounts. It reads Zillow pages in your browser, and listing data is not sent to Caza. Memberships are paid through ExtensionPay and Stripe.</p>
+<h3>Can I change Caza&rsquo;s assumptions?</h3>
+<p>Yes. Down payment, rate, term, vacancy, management, repairs, capex and closing costs are editable and save as your defaults. Rent, taxes and insurance can be changed on each listing. The Demand Score weights can be changed in the Caza popup.</p>
+</div>
+
+      <div class="post-cta">
+        <p><strong>See the rent estimate, cash flow and comps on your next Zillow listing.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=how-caza-gets-its-numbers" class="btn">Try the Caza Chrome extension</a>
+      </div>
+      <p class="fine">Caza is independent and not affiliated with Zillow. This page describes Caza 2.12.0. Investor figures are estimates for discussion only; not legal or financial advice.</p>
+      <div class="related">
+        <h3>Related</h3>
+<p><a href="/guides/cap-rate-cash-flow-zillow-listing">How to run a quick cap rate and cash flow check on a Zillow listing</a></p>
+<p><a href="/guides/zillow-rental-comps-estimate-rent">How to estimate rent for a listing with rental comps on Zillow</a></p>
+<p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow (without the MLS)</a></p>
+<p><a href="/guides/caza-vs-dealcheck-rentcast-biggerpockets">Caza vs DealCheck vs RentCast vs BiggerPockets: which to use at which step</a></p>
+        <p><a href="/pricing">Pricing</a> · <a href="/privacy">Privacy</a> · <a href="/tools/demand-score-calculator">Demand Score calculator</a></p>
+      </div>
+    </article>
+    <a class="back" href="/">Back to Caza</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>Rent estimate, cash flow and comps for Zillow listings. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/#features">Features</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/blog#renters">For renters</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms of sale</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="mailto:gus@usecaza.com">Contact</a>
+      <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script src="/m.js?v=20261027c" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>
