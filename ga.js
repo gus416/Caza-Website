@@ -1,6 +1,8 @@
 /* Caza website analytics events (Google Analytics 4 via gtag). Sends only event names,
    the page path, a section label, button or link text, a campaign tag, a video file name and a
    tool or guide slug. Never form values, query strings or personal data. Does nothing if gtag is not loaded (blocked or offline). */
+   Every page head turns GA off (ga-disable flag) when the host is not usecaza.com, in automated browsers
+   (navigator.webdriver), or when localStorage caza_no_ga is "1" (for manual QA: run localStorage.setItem("caza_no_ga","1")).
 (function () {
   function send(name, params) {
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
