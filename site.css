@@ -69,8 +69,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 /* Hero */
 .hero{background:var(--navy);color:#fff;padding:72px 0 0;position:relative;overflow:hidden}
-.hero-head{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;position:relative;z-index:2}
-.hero h1{font-size:clamp(44px,7.2vw,100px);font-weight:800;letter-spacing:-0.045em;line-height:.94;max-width:10ch;color:#fff}
+.hero-head{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,5.2vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1.02;max-width:none;color:#fff}
 .lede{font-size:20px;line-height:1.45;color:var(--on-navy);max-width:36ch}
 .hero-cta{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
 
