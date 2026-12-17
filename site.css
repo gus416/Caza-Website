@@ -495,7 +495,7 @@ section[aria-labelledby="rents-h"] .feature-shot.tall{margin-left:0}
   .card-m-chip{display:inline-block;margin-top:10px;background:#fff4e5;border:1px solid #f6c789;color:#9a3412;font-size:13px;font-weight:600;padding:4px 9px;border-radius:5px}
   .card-m-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .card-m-btns span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:1.5px solid #64748b;border-radius:7px;font-size:14px;letter-spacing:-.01em;font-weight:600;color:var(--ink);text-align:center;background:#fff}
-  .card-m-btns .b-primary{grid-column:1/-1;font-size:15px;background:#c2410c;border-color:#c2410c;color:#fff}
+  .card-m-btns .b-primary{background:#c2410c;border-color:#c2410c;color:#fff}
   .plat figcaption{padding-bottom:40px}
 }
 /* 2026-11-13: phone rules use 639px to match the full-width CTA rule above, so at 640px the proof isn't centred under a left-aligned CTA */
