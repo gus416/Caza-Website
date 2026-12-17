@@ -571,18 +571,19 @@ section[aria-labelledby="rents-h"] .feature-shot.tall{margin-left:0}
    All motion sits inside prefers-reduced-motion: no-preference. Only transform and opacity animate. ===== */
 :root{--top-h:68px}
 html{scroll-padding-top:calc(var(--top-h) + 20px)}
-.top{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid transparent;transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.top{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid transparent}
+.top.ready{transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
 .top-row{height:var(--top-h);min-height:0;padding-top:0;padding-bottom:0;gap:16px;flex-wrap:nowrap}
 .top .logo{transition:color .4s ease}
 .top .logo img{transition:box-shadow .4s ease}
 .top-nav{margin-left:auto;align-items:center;gap:28px}
 .top .top-nav a{position:relative;color:#fff;opacity:.82;font-weight:500;font-size:15px;text-decoration:none;transition:opacity .2s ease,color .4s ease}
-.top .top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange),#FF9A4D);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.top .top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange),#FF9A4D);transform:scaleX(0);transform-origin:0 50%}
 .top .top-nav a:hover,.top .top-nav a:focus-visible,.top .top-nav a[aria-current]{opacity:1;color:#fff;text-decoration:none}
 .top .top-nav a:hover::after,.top .top-nav a[aria-current]::after{transform:scaleX(1)}
 .top :focus-visible{outline-color:var(--orange)}
-.top-row>.btn{margin-left:4px;height:42px;padding:0 20px;border-radius:999px;font-size:15px;background:linear-gradient(90deg,var(--orange),#FF8A3A);color:var(--navy);transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .25s ease,filter .25s ease}
-.top-row>.btn:hover{color:var(--navy);background:linear-gradient(90deg,var(--orange),#FF8A3A);filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 0 0 4px rgba(255,111,12,.22),0 12px 28px -12px rgba(255,111,12,.7)}
+.top-row>.btn{margin-left:4px;height:42px;padding:0 20px;border-radius:999px;font-size:15px;background:linear-gradient(90deg,var(--orange),#FF8A3A);color:var(--navy);transition:box-shadow .25s ease,filter .25s ease}
+.top-row>.btn:hover{color:var(--navy);background:linear-gradient(90deg,var(--orange),#FF8A3A);filter:brightness(1.06);box-shadow:0 0 0 4px rgba(255,111,12,.22),0 12px 28px -12px rgba(255,111,12,.7)}
 .top.is-scrolled{background:rgba(13,20,48,.97);border-bottom-color:var(--on-navy-rule);box-shadow:0 12px 30px -22px rgba(0,0,0,.7)}
 .top.on-light{background:rgba(255,255,255,.97);border-bottom-color:var(--rule);box-shadow:0 12px 30px -24px rgba(13,20,48,.35)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
@@ -598,9 +599,9 @@ html{scroll-padding-top:calc(var(--top-h) + 20px)}
 @media (max-width:899px){
   :root{--top-h:60px}
   .top-row{gap:10px}
-  .js .nav-toggle{display:inline-flex;align-items:center;order:3;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:color .4s ease,border-color .4s ease,background-color .2s ease}
+  .js .nav-toggle{display:inline-flex;align-items:center;order:3;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:color .4s ease,border-color .4s ease,background-color .2s ease}
   .js .nav-toggle[aria-expanded="true"]{background:rgba(255,255,255,.1)}
-  .js .top-row>.btn{order:2;margin-left:auto;height:40px;padding:0 15px;font-size:14px}
+  .js .top-row>.btn{order:2;margin-left:auto;height:44px;padding:0 15px;font-size:14px}
   .js .top-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px var(--gutter) 16px;overflow:visible;background:var(--navy);border-bottom:1px solid var(--on-navy-rule);box-shadow:0 30px 40px -24px rgba(0,0,0,.65)}
   .js .top-nav.is-open{display:flex}
   .js .top .top-nav a{padding:13px 2px;min-height:48px;font-size:17px;opacity:1;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -627,16 +628,23 @@ html{scroll-padding-top:calc(var(--top-h) + 20px)}
 .closing{position:relative;overflow:hidden}
 .closing::before{left:50%;bottom:-520px;width:90vw;height:70vw;max-width:1200px;max-height:900px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,111,12,.26),transparent 64%)}
 .closing-row{position:relative}
-.hero .accent{background:linear-gradient(90deg,var(--orange),#FF9A4D 60%,#FFD3B0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing .accent{background:linear-gradient(90deg,var(--orange),#FF9A4D 60%,#FFD3B0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .band.vellum+.band:not(.vellum):not(.navy),.band:not(.vellum):not(.navy)+.band.vellum{background-image:linear-gradient(180deg,rgba(13,20,48,.035),transparent 110px)}
 @media (hover:hover) and (pointer:fine){
-  .guides-home a,.start-row a{transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .25s ease,border-color .25s ease}
-  .guides-home a:hover,.start-row a:hover{transform:translateY(-3px);border-color:rgba(255,111,12,.55);box-shadow:0 16px 34px -14px rgba(13,20,48,.22)}
+  .guides-home a,.start-row a{transition:box-shadow .25s ease,border-color .25s ease}
+  .guides-home a:hover,.start-row a:hover{border-color:rgba(255,111,12,.55);box-shadow:0 16px 34px -14px rgba(13,20,48,.22)}
   .btn-orange,.early-cta .btn{position:relative;overflow:hidden}
   .btn-orange::after,.early-cta .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg) translateX(0);opacity:0;pointer-events:none}
-  .btn:active{transform:scale(.98)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .top .top-nav a::after{transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+  .top-row>.btn{transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .25s ease,filter .25s ease}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .top-row>.btn:hover{transform:translateY(-1px)}
+  .guides-home a,.start-row a{transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .25s ease,border-color .25s ease}
+  .guides-home a:hover,.start-row a:hover{transform:translateY(-3px)}
+  .btn:active{transform:scale(.98)}
   .btn-orange:hover::after,.early-cta .btn:hover::after{opacity:1;transform:skewX(-18deg) translateX(420%);transition:transform .7s ease,opacity .2s ease}
 }
 
@@ -645,10 +653,10 @@ html{scroll-padding-top:calc(var(--top-h) + 20px)}
 @media (prefers-reduced-motion:no-preference){
   @keyframes cz-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   @keyframes cz-glow{0%,100%{opacity:.7}50%{opacity:1}}
-  @keyframes cz-unmask{from{opacity:0;transform:translateY(.35em);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -10% 0)}}
-  .h1-rise{animation:cz-unmask .7s cubic-bezier(.2,.7,.2,1) both}
-  .hero .lede,.hero .hero-cta,.hero .proof,.hero .hero-try{animation:cz-up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.35s}
-  .hero .hero-cta{animation-delay:.42s}.hero .proof,.hero .hero-try{animation-delay:.5s}
+  @keyframes cz-unmask{from{transform:translateY(.3em);clip-path:inset(0 0 35% 0)}to{transform:none;clip-path:inset(0 0 -10% 0)}}
+  .h1-rise{animation:cz-unmask .45s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lede,.hero .hero-cta,.hero .proof,.hero .hero-try{animation:cz-up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:.08s}
+  .hero .hero-cta{animation-delay:.15s}.hero .proof,.hero .hero-try{animation-delay:.22s}
   .hero::before{animation:cz-glow 4s ease-in-out 2}
   html.motion .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
   html.motion .reveal.from-right{transform:translateX(36px) scale(.98)}
@@ -678,3 +686,10 @@ html{scroll-padding-top:calc(var(--top-h) + 20px)}
 @media (max-width:639px){@supports selector(:has(+ *)){.top + main > .hero:first-child{padding-top:calc(44px + var(--top-h))}}}
 /* Without JavaScript, phones keep the old scrolling nav row under the logo */
 @media (max-width:899px){html:not(.js) .top-row{height:auto;min-height:var(--top-h);flex-wrap:wrap;padding-top:10px}html:not(.js) .top-nav{margin-left:0}}
+/* No JS on narrow screens: the homepage header stays navy and in the flow (the transparent overlap needs the one-row header) */
+@media (max-width:899px){@supports selector(:has(+ *)){
+  html:not(.js) .top:has(+ main > .hero:first-child){margin-bottom:0;background:var(--navy)!important}
+  html:not(.js) .top + main > .hero:first-child{padding-top:72px}
+}}
+@media (max-width:639px){@supports selector(:has(+ *)){html:not(.js) .top + main > .hero:first-child{padding-top:44px}}}
+@media print{html.motion .reveal,.h1-rise,.hero .lede,.hero .hero-cta,.hero .proof,.hero .hero-try{opacity:1!important;transform:none!important;animation:none!important;clip-path:none!important}.top{position:static}}

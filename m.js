@@ -2,8 +2,28 @@
    Homepage: blocks below the fold fade up once. No scroll listeners; IntersectionObserver only. */
 (function () {
   var top = document.querySelector('header.top');
-  if (!top || !('IntersectionObserver' in window)) return;
+  if (!top) return;
   var doc = document.documentElement;
+
+  // Menu (CSS shows the button under 900px only, and only when html has the js class).
+  var btn = top.querySelector('.nav-toggle'), nav = document.getElementById('top-nav');
+  if (btn && nav) {
+    var set = function (open, focusBtn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+      top.classList.toggle('nav-open', open);
+      if (!open && focusBtn) btn.focus();
+    };
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) set(false, true); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !top.contains(e.target)) set(false); });
+    var wide = window.matchMedia('(min-width: 900px)');
+    var onWide = function (m) { if (m.matches) set(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+  }
+
+  if (!('IntersectionObserver' in window)) return;
 
   // Scrolled state from an 8px sentinel at the top of the page.
   var s = document.createElement('div');
@@ -12,7 +32,7 @@
   document.body.insertBefore(s, document.body.firstChild);
   new IntersectionObserver(function (es) { top.classList.toggle('is-scrolled', !es[0].isIntersecting); }).observe(s);
 
-  // Light or dark: whatever sits just under the header decides.
+  // Light or dark: whatever sits just under the header decides. Colour fades start only after the first reading.
   function isLight(el) {
     var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
     if (!c || (c.length > 3 && +c[3] === 0)) return true; // transparent = white page
@@ -25,28 +45,12 @@
     var h = top.offsetHeight;
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) top.classList.toggle('on-light', light[bands.indexOf(e.target)]); });
+      if (!top.classList.contains('ready')) requestAnimationFrame(function () { top.classList.add('ready'); });
     }, { rootMargin: -h + 'px 0px ' + (h + 2 - window.innerHeight) + 'px 0px' });
     bands.forEach(function (b) { io.observe(b); });
   }
   watch();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(watch, 200); });
-
-  // Menu (CSS shows the button under 900px only).
-  var btn = top.querySelector('.nav-toggle'), nav = document.getElementById('top-nav');
-  if (btn && nav) {
-    var set = function (open, focusBtn) {
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'Close' : 'Menu';
-      nav.classList.toggle('is-open', open);
-      top.classList.toggle('nav-open', open);
-      if (!open && focusBtn) btn.focus();
-    };
-    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
-    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) set(false, true); });
-    document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !top.contains(e.target)) set(false); });
-    window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) set(false); });
-  }
 
   // Homepage reveals: only below the fold, only when motion is allowed.
   if (!document.querySelector('.hero') || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
