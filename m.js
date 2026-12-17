@@ -4,6 +4,7 @@
 (function () {
   var mq = window.matchMedia ? window.matchMedia('(max-width: 820px) and (pointer: coarse)') : null;
   if (!mq || !mq.matches) return;
+  document.documentElement.classList.add('is-phone');
   var url = 'https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&utm_medium=mobile-share&utm_campaign=send-to-desktop';
   var title = 'Caza for Chrome';
   var text = 'Open this on your computer to add Caza to Chrome:';
@@ -40,10 +41,16 @@
     bar.appendChild(b);
     document.body.appendChild(bar);
     document.body.classList.add('has-mbar');
+    // Guides: the bar comes in after a short scroll (200px, was 520px) so a reader who wants Caza sees the
+    // handoff early. It stays hidden while the in-page install card is on screen, so the two never stack.
+    var isGuide = /^\/guides\//.test(location.pathname);
     function onScroll() {
       var y = window.scrollY || 0;
       var nearEnd = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 160);
-      bar.classList.toggle('show', y > 520 && !nearEnd);
+      var card = isGuide ? document.querySelector('.early-cta') : null;
+      var r = card ? card.getBoundingClientRect() : null;
+      var cardInView = !!r && r.bottom > 0 && r.top < window.innerHeight;
+      bar.classList.toggle('show', y > (isGuide ? 200 : 520) && !nearEnd && !cardInView);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
