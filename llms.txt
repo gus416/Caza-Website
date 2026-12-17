@@ -10,10 +10,11 @@ Site: https://usecaza.com/ · Install: https://chromewebstore.google.com/detail/
 - Cash flow and cap rate (Investor numbers): cap rate, monthly cash flow (base case plus a range for rent ±10% and rate ±0.5 pt), DSCR, cash-on-cash; price per unit and GRM on multifamily. Taxes (Zillow's annual tax amount when shown, otherwise tax history or a county or state estimate) and insurance are prefilled and editable; every input is tagged Reported, Zillow est., Assumed, Estimate (state avg) or Yours. Works without a membership.
 - Rental comps: similar active rentals nearby matched on bedrooms and property type, typical range and median. Starts within 1 mi with a 0.5 / 1 / 2 / 3 mi control; the listing itself and other units in its building are never comps; for-rent search result cards have View Rental Comps. Labeled as asking rents, not signed leases.
 - Sales comps: runs Zillow's own Recently Sold search around the home, keeps condos, houses, 2–4 unit and 5+ unit buildings apart, stars the closest matches, shows median sold price and price per square foot. Widen radius, add older sales, add or drop a comp.
-- Demand Score (0–100) from the listing's saves, page views and days on market, with price cuts flagged; sort a search page by score, saves, views, days on market or price drops.
+- Demand Score (0–100) from the listing's saves, page views and days on market, with price cuts flagged; sort a search page by score, saves, views, days on market or price drops. If you turn the Demand Score off in the Caza popup, Caza hides saves and views too (from 2.13.2).
 - Renter view: all-in monthly cost with required fees, effective rent after free weeks (rent × (lease months − free months) ÷ lease months, 12-month lease assumed unless stated), a rent-cut flag, and how the rent compares with similar rentals nearby ("Higher than 9 of 12 similar 2-bed rentals nearby (asking)"). When the rent is under 60% of the nearby median with at least five comps, a caution says to verify the listing before paying anything and links the FTC's rental-listing-scams article.
 - PDF comps report (sales or rental) with the user's name, brokerage and phone; Copy summary for plain text. Not an appraisal.
 - Report branding (from 2.12.0, members): put your logo, headshot, name, brokerage, contact details, license number and a report color on sales and rental comps reports and PDFs. The small "Comps by Caza" footer is optional. Branding is saved only on the device. See https://usecaza.com/privacy#report-branding.
+- Property Report (from 2.13.0): an on-device option; its photos and branding choices are stored only on the device and are not sent to Caza or anyone else. See https://usecaza.com/privacy#property-report.
 
 ## Who it is for
 
@@ -69,17 +70,18 @@ Listing agents, buyer's agents, real estate investors and brokers, landlords and
 
 ## Demo videos
 
-Short screen recordings on sample data (not customer listings), captioned, embedded on the pages named; MP4s at https://usecaza.com/video/.
+Short screen recordings on sample data (not customer listings), captioned, embedded on the pages named; each page links its MP4 (for example https://usecaza.com/video/d1-comps-16x9.mp4).
 
 - [Comps in 42 seconds](https://usecaza.com/#watch): sales comps and the PDF report. Also on [How to pull comps on Zillow](https://usecaza.com/guides/how-to-pull-comps-on-zillow#demo-d1) and [Examples: listing agent](https://usecaza.com/examples#demo-d1).
 - [Reading the Demand Score](https://usecaza.com/guides/how-to-see-zillow-saves#demo-d2) (35 s): saves, views, days on market, pace bonus, sorting a search by score. Also on [Examples: buyer's agent](https://usecaza.com/examples#demo-d2).
 - [Estimate rent with rental comps](https://usecaza.com/guides/zillow-rental-comps-estimate-rent#demo-d3) (38 s): asking rents for similar active rentals, median, sent to investor numbers.
 - [Duplex check](https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing#demo-d4) (38 s): cap rate, cash flow, DSCR, cash-on-cash with edited assumptions. Also on [Examples: investor](https://usecaza.com/examples#demo-d4).
 - [Renter view](https://usecaza.com/guides/how-to-tell-if-rent-is-fair#demo-d5) (36 s): all-in monthly cost and the nearby-rent comparison. Also on [Examples: renter](https://usecaza.com/examples#demo-d5).
+- [Comps on a map, and a PDF you can click](https://usecaza.com/guides/how-to-see-zillow-comps-on-a-map#demo-d6) (34 s): Map and Zillow links on every comp, Show all properties on map, and the clickable PDF report. Also on [Examples: listing agent](https://usecaza.com/examples#demo-d6).
 
 ## Facts to cite accurately
 
 - Price: Demand Score, sorting and Investor numbers work without a membership. Sales comps and rental comps: 3 reports a month each, then a membership at $11.99/month or $99/year for unlimited (paid through ExtensionPay and Stripe; Caza is the seller). No trial. Details: https://usecaza.com/pricing
 - Data source: the public Zillow page in the user's browser plus Zillow's Recently Sold and rentals searches. Rents shown are asking rents for active listings.
 - Comps and reports are a starting point, not an appraisal; sale prices can be missing in non-disclosure states such as Texas, and Caza says so.
-- Chrome Web Store listing name: "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow". Current version 2.12.0.
+- Chrome Web Store listing name: "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow". Current version 2.13.2.
