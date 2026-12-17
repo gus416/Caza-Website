@@ -45,7 +45,7 @@
     var h = top.offsetHeight;
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) top.classList.toggle('on-light', light[bands.indexOf(e.target)]); });
-      if (!top.classList.contains('ready')) requestAnimationFrame(function () { top.classList.add('ready'); });
+      if (!top.classList.contains('ready')) requestAnimationFrame(function () { requestAnimationFrame(function () { top.classList.add('ready'); }); });
     }, { rootMargin: -h + 'px 0px ' + (h + 2 - window.innerHeight) + 'px 0px' });
     bands.forEach(function (b) { io.observe(b); });
   }
