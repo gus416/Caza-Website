@@ -1,3 +1,76 @@
+/* Caza header (2026-12-17): frosted after 8px of scroll, light glass over light sections, "Menu" panel under 900px.
+   Homepage: blocks below the fold fade up once. No scroll listeners; IntersectionObserver only. */
+(function () {
+  var top = document.querySelector('header.top');
+  if (!top || !('IntersectionObserver' in window)) return;
+  var doc = document.documentElement;
+
+  // Scrolled state from an 8px sentinel at the top of the page.
+  var s = document.createElement('div');
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+  document.body.insertBefore(s, document.body.firstChild);
+  new IntersectionObserver(function (es) { top.classList.toggle('is-scrolled', !es[0].isIntersecting); }).observe(s);
+
+  // Light or dark: whatever sits just under the header decides.
+  function isLight(el) {
+    var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if (!c || (c.length > 3 && +c[3] === 0)) return true; // transparent = white page
+    return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 150;
+  }
+  var bands = [].slice.call(document.querySelectorAll('main > *, body > footer')).filter(function (el) { return el.offsetHeight > 0; });
+  var light = bands.map(isLight), io;
+  function watch() {
+    if (io) io.disconnect();
+    var h = top.offsetHeight;
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) top.classList.toggle('on-light', light[bands.indexOf(e.target)]); });
+    }, { rootMargin: -h + 'px 0px ' + (h + 2 - window.innerHeight) + 'px 0px' });
+    bands.forEach(function (b) { io.observe(b); });
+  }
+  watch();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(watch, 200); });
+
+  // Menu (CSS shows the button under 900px only).
+  var btn = top.querySelector('.nav-toggle'), nav = document.getElementById('top-nav');
+  if (btn && nav) {
+    var set = function (open, focusBtn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('is-open', open);
+      top.classList.toggle('nav-open', open);
+      if (!open && focusBtn) btn.focus();
+    };
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) set(false, true); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !top.contains(e.target)) set(false); });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  }
+
+  // Homepage reveals: only below the fold, only when motion is allowed.
+  if (!document.querySelector('.hero') || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  var sel = '.section-intro, .section-h, .moment-head, .moment-stage, .moment-cols > div, .feature-text, .feature-shot, ' +
+            '.renters .wrap > *, .guides-home > a, .who > div, .steps, .faq, .closing';
+  var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) {
+    return el.getBoundingClientRect().top > window.innerHeight;
+  });
+  els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
+  if (!els.length) return;
+  doc.classList.add('motion');
+  var ro = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) {
+    var p = el.parentElement, kids = p ? [].slice.call(p.children) : [];
+    if (/guides-home|who|moment-cols/.test(p.className)) el.style.setProperty('--i', kids.indexOf(el) % 4);
+    if (el.classList.contains('feature-shot')) el.classList.add('from-right');
+    if (el.classList.contains('steps')) [].forEach.call(el.children, function (li, i) { li.style.setProperty('--i', i); });
+    el.classList.add('reveal');
+    ro.observe(el);
+  });
+})();
+
 /* Caza: phone visitors can't install a Chrome extension, so on phones the store
    buttons become "send it to my computer" (share sheet, or email as a fallback).
    No tracking, no cookies, nothing sent anywhere by this script. */
