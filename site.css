@@ -44,6 +44,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .top-nav a:hover{color:#fff;text-decoration:underline}
 .top-row>.btn{margin-left:auto}
 
+/* Desktop: the header stays in view while you scroll (2026-12-17). Same look; narrow windows and phones keep a normal header. */
+@media (min-width:900px){
+  .top{position:sticky;top:0;z-index:50}
+  html{scroll-padding-top:95px}
+}
+
 /* Sections */
 .band{padding:104px 0}
 .band.vellum{background:var(--vellum)}
