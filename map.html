@@ -3,14 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comps map | Caza</title>
-<meta name="description" content="Every comp from Caza on one map, with each address, price, price per square foot and date. Opened from the Caza Chrome extension.">
+<!-- The static head is neutral (no Caza name or icon): link previews (iMessage, Slack, email) don't run scripts and may
+     be of a white-label (?b=0) link. The script below brands it for Caza in normal mode. -->
+<title>Comps Map</title>
+<meta name="description" content="Comparable properties on one map, with each address, price, price per square foot and date.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://usecaza.com/map">
 <meta name="theme-color" content="#0D1430">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23475569' d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E">
+<script>
+// White-label mode (?b=0, Caza 2.13.4+): set before first paint so the Caza mark, title and icon never show.
+// Normal mode: the Caza title, favicon and home-screen icon.
+(function () {
+  var wl = false;
+  try { wl = new URLSearchParams(location.search).get('b') === '0'; } catch (e) { wl = false; }
+  if (wl) { document.documentElement.classList.add('wl'); document.title = 'Comps Map'; return; }
+  document.title = 'Comps map | Caza';
+  try {
+    var f = document.getElementById('fav'); if (f) f.setAttribute('href', '/favicon.svg');
+    var t = document.createElement('link'); t.rel = 'apple-touch-icon'; t.href = '/apple-touch-icon.png'; document.head.appendChild(t);
+  } catch (e) {}
+})();
+</script>
+<noscript><style>.map-bar{display:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,6 +71,15 @@ body{overflow:hidden}
 .pp-line{margin:0;font-size:14px;color:var(--sub)}
 .pp-links{margin:8px 0 0;display:flex;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
 .show-panel{display:none}
+/* White-label mode (?b=0): no Caza mark, name or links; the top bar is left out */
+.wl .caza-only,.wl .map-bar{display:none!important}
+/* Agent text branding (br in the link), under the top bar (or at the top in white-label mode) */
+.agent-bar{flex:none;background:#fff;border-bottom:1px solid var(--rule);padding:8px var(--gutter);display:flex;flex-direction:column;gap:2px;min-width:0}
+.agent-bar[hidden]{display:none}
+.ab-l1{font-weight:800;font-size:16px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.ab-l2{font-size:14px;line-height:1.35;color:var(--sub);overflow-wrap:anywhere}
+.ab-l2 a{color:inherit;font-weight:600}
+.ab-sep{padding:0 2px}
 @media (min-width:761px){
   .panel.collapsed{display:none}
   .show-panel{position:absolute;left:10px;top:10px;z-index:4;display:none;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -66,15 +91,19 @@ body{overflow:hidden}
   .panel.collapsed{height:auto}
   .panel.collapsed .rows{display:none}
   .map-bar a.back-link{font-size:14px}
+  .agent-bar{padding:6px 12px}
+  .ab-l1{font-size:15px}
+  .ab-l2{font-size:13px}
 }
 </style>
 </head>
 <body>
 <div class="map-page">
   <header class="map-bar">
-    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="28" height="28" alt="">Caza</a>
-    <a class="back-link" href="/">Back to usecaza.com</a>
+    <a class="logo caza-only" href="/" aria-label="Caza home"><img src="/logo.svg" width="28" height="28" alt="">Caza</a>
+    <a class="back-link caza-only" href="/">Back to usecaza.com</a>
   </header>
+  <div class="agent-bar" id="agentbar" hidden></div>
   <main class="map-app" id="main">
     <aside class="panel" id="panel" aria-label="Comps list">
       <div class="panel-head">
@@ -89,8 +118,8 @@ body{overflow:hidden}
       <div class="empty" id="empty" role="status">
         <div>
           <h2>No comps in this link.</h2>
-          <p>Open Sales comps in Caza and click &lsquo;Show all properties on map&rsquo;.</p>
-          <p style="margin-top:14px"><a href="/">Back to usecaza.com</a></p>
+          <p class="caza-only">Open Sales comps in Caza and click &lsquo;Show all properties on map&rsquo;.</p>
+          <p class="caza-only" style="margin-top:14px"><a href="/">Back to usecaza.com</a></p>
         </div>
       </div>
     </div>
@@ -106,6 +135,77 @@ body{overflow:hidden}
   function numOrNull(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
   function ymd(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof v === 'string' ? v : ''); return m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 ? v : ''; }
   function validPt(y, x) { return typeof y === 'number' && typeof x === 'number' && isFinite(y) && isFinite(x) && Math.abs(y) <= 90 && Math.abs(x) <= 180; }
+  // White-label mode (Caza 2.13.4+): ?b=0 before the '#'. No Caza mark, name, links or title suffix.
+  var WL = false;
+  try { WL = new URLSearchParams(location.search).get('b') === '0'; } catch (e) { WL = false; }
+  // Optional agent text branding br: { n, co, ph, em, w, lic } (name, brokerage, phone, email, website, license).
+  // Strings only; control characters become a space; zero-width and text-direction characters are removed.
+  // Caps equal the extension's branding limits. Name, brokerage and license are cut at their cap; phone, email and
+  // website are never cut (a cut value can be a different address or number): one over its cap is left out.
+  // Unknown keys (e.g. a logo) are ignored.
+  var BR_KEYS = ['n', 'co', 'ph', 'em', 'w', 'lic'];
+  var BR_MAX = { n: 80, co: 80, ph: 30, em: 120, w: 120, lic: 40 }, BR_DROP = { ph: true, em: true, w: true };
+  function brText(v, k) {
+    if (typeof v !== 'string') return '';
+    var s = v.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]+/g, '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (s.length > BR_MAX[k]) s = BR_DROP[k] ? '' : s.slice(0, BR_MAX[k]).trim();
+    return s;
+  }
+  function cleanBrand(b) {
+    try {
+      if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
+      var o = {}, any = false;
+      BR_KEYS.forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(b, k)) return;
+        var s = brText(b[k], k); if (s) { o[k] = s; any = true; }
+      });
+      return any ? o : null;
+    } catch (e) { return null; }
+  }
+  // no '%' (a hand-made link could hide line breaks or extra mail headers in percent escapes)
+  var EMAIL_RE = /^[A-Za-z0-9._+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+$/;
+  // A clickable website only for an absolute http(s) URL (a bare domain gets https://); anything else stays plain text.
+  function webHref(s) {
+    if (!s || /[\s"'<>\\`]/.test(s) || /^\/\//.test(s)) return null;
+    var t = s;
+    // bare domain (optionally with a port) is checked first: "example.com:8443" would otherwise look like a scheme
+    if (/^[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+(:\d{1,5})?([\/?#]|$)/.test(t)) {
+      t = 'https://' + t;
+    } else if (!/^[A-Za-z][A-Za-z0-9+.\-]*:/.test(t)) {
+      return null;
+    }
+    var u; try { u = new URL(t); } catch (e) { return null; }
+    if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !u.hostname || u.username || u.password) return null;
+    return u.href;
+  }
+  function extLink(text, href) { var a = el('a', '', text); a.setAttribute('href', href); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); return a; }
+  function renderBrand(br) {
+    var bar = document.getElementById('agentbar');
+    if (!bar || !br) return;
+    var l1 = [br.n, br.co].filter(Boolean).join(' · ');
+    if (l1) bar.appendChild(el('div', 'ab-l1', l1));
+    var parts = [];
+    if (br.lic) parts.push(document.createTextNode(br.lic));
+    if (br.ph) parts.push(document.createTextNode(br.ph));
+    if (br.em) { var ma; if (EMAIL_RE.test(br.em)) { ma = el('a', '', br.em); ma.setAttribute('href', 'mailto:' + br.em); } parts.push(ma || document.createTextNode(br.em)); }
+    if (br.w) { var h = webHref(br.w); parts.push(h ? extLink(br.w.replace(/^https?:\/\//i, '').replace(/\/$/, '') || br.w, h) : document.createTextNode(br.w)); }
+    if (parts.length) {
+      var l2 = el('div', 'ab-l2');
+      parts.forEach(function (p, i) { if (i) { var sp = el('span', 'ab-sep', ' · '); sp.setAttribute('aria-hidden', 'true'); l2.appendChild(sp); } l2.appendChild(p); });
+      bar.appendChild(l2);
+    }
+    if (bar.childNodes.length) bar.hidden = false;
+  }
+  function decodeBrand(hash) {
+    try {
+      var m = /^#?v1=([A-Za-z0-9_\-]+)/.exec(hash || ''); if (!m) return null;
+      var b = m[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var d = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      return d && typeof d === 'object' ? cleanBrand(d.br) : null;
+    } catch (e) { return null; }
+  }
   function decode(hash) {
     try {
       var m = /^#?v1=([A-Za-z0-9_\-]+)/.exec(hash || ''); if (!m) return null;
@@ -130,9 +230,19 @@ body{overflow:hidden}
   function usd2(n) { var d = Number.isInteger(n) ? 0 : 2; return '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: 2 }); }
   var data = decode(location.hash);
   var emptyEl = document.getElementById('empty');
+  // the static <title> is neutral; normal mode (including the empty state) gets the Caza title
+  document.title = WL ? 'Comps Map' : 'Comps map | Caza';
   if (!data) { emptyEl.classList.add('show'); document.getElementById('panel').style.display = 'none'; return; }
+  // Agent text branding (optional): a bad br never breaks the map
+  var brand = null;
+  try { brand = decodeBrand(location.hash); renderBrand(brand); } catch (e) { brand = null; }
   var rent = data.t === 'rent';
-  document.title = (rent ? 'Rental comps map' : 'Sales comps map') + ' | Caza';
+  if (WL) {
+    var who = brand ? (brand.co || brand.n || '') : '';
+    document.title = 'Comps Map' + (who ? ' | ' + who : '');
+  } else {
+    document.title = (rent ? 'Rental comps map' : 'Sales comps map') + ' | Caza';
+  }
   document.getElementById('title').textContent = rent ? 'Rental comps' : 'Sales comps';
   document.getElementById('sub').textContent = data.c.length + ' comp' + (data.c.length === 1 ? '' : 's') + ' with a location';
   var items = [{ n: 0, subject: true, a: data.s.a, y: data.s.y, x: data.s.x, p: data.s.p, q: data.s.q, d: data.s.d, u: data.s.u }].concat(data.c);
