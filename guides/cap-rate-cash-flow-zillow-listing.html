@@ -1,12 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cap rate and cash flow check on a Zillow listing | Caza Guides</title>
-<meta name="description" content="Screen a Zillow listing as a rental in five minutes: rent from comps, NOI, then cap rate, cash flow, DSCR and cash-on-cash. Worked example.">
+<title>How to calculate cap rate and cash flow on a Zillow listing</title>
+<meta name="description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
 <link rel="canonical" href="https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing">
-<meta property="og:title" content="Cap rate and cash flow check on a Zillow listing">
-<meta property="og:description" content="Screen a Zillow listing as a rental in five minutes: rent from comps, NOI, then cap rate, cash flow, DSCR and cash-on-cash. Worked example.">
+<meta property="og:title" content="How to calculate cap rate and cash flow on a Zillow listing">
+<meta property="og:description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="Cap rate and cash flow check on a Zillow listing">
-<meta name="twitter:description" content="Screen a Zillow listing as a rental in five minutes: rent from comps, NOI, then cap rate, cash flow, DSCR and cash-on-cash. Worked example.">
+<meta name="twitter:title" content="How to calculate cap rate and cash flow on a Zillow listing">
+<meta name="twitter:description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,11 +36,11 @@
    "@id": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing#article",
    "url": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing",
    "mainEntityOfPage": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing",
-   "headline": "How to run a quick cap rate and cash flow check on a Zillow listing",
-   "description": "Screen a Zillow listing as a rental in five minutes: rent from comps, NOI, then cap rate, cash flow, DSCR and cash-on-cash. Worked example.",
+   "headline": "How to calculate cap rate and cash flow on a Zillow listing",
+   "description": "Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.",
    "datePublished": "2026-10-23",
-   "dateModified": "2026-12-15",
-   "wordCount": 970,
+   "dateModified": "2026-12-20",
+   "wordCount": 2250,
    "image": "https://usecaza.com/og-image.png",
    "inLanguage": "en-US",
    "author": {
@@ -53,7 +53,7 @@
     "@id": "https://usecaza.com/#org"
    },
    "articleSection": "For investors",
-   "keywords": "cap rate, cash flow, NOI, DSCR, cash on cash return, rental property calculator, Zillow investment analysis, Zillow investor extension",
+   "keywords": "how to calculate cap rate, cap rate, cash flow, NOI, DSCR, cash on cash return, rental property calculator, Zillow investment analysis, Zillow investor extension, Run Your Numbers",
    "about": {
     "@type": "SoftwareApplication",
     "@id": "https://usecaza.com/#app",
@@ -84,8 +84,79 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How to run a quick cap rate and cash flow check on a Zillow listing",
+     "name": "How to calculate cap rate and cash flow on a Zillow listing",
      "item": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing#howto",
+   "name": "How to calculate cap rate and cash flow on a Zillow listing",
+   "tool": [
+    {
+     "@type": "HowToTool",
+     "name": "Zillow listing"
+    },
+    {
+     "@type": "HowToTool",
+     "name": "calculator or spreadsheet"
+    }
+   ],
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Price",
+     "text": "Use the list price or your offer."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Rent",
+     "text": "Switch the Zillow map to Rent and match beds and property type. Take the median of 6 to 10 active asking rents. Trap: the Rent Zestimate is a single-unit model, so never multiply it across a building."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Vacancy",
+     "text": "Subtract 5 to 8% of gross rent."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Property tax",
+     "text": "Start from the listing’s tax history, then recompute from your price. Many states reassess at sale. In California the new bill is roughly 1.1 to 1.25% of your purchase price, not the seller’s old bill. In Texas, effective rates are often around 2%. Estimate your tax after reassessment."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Insurance, HOA, maintenance, management, owner-paid utilities",
+     "text": "Use a state average for insurance on a screen and get a quote before you write an offer, especially in wind, wildfire or flood areas. HOA dues are under the listing’s monthly cost section. Budget 5 to 10% of rent for maintenance, higher for older buildings, and 8 to 10% for management, even if you self-manage. Add any utilities, trash or landscaping you pay as the owner."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "NOI",
+     "text": "Take annual rent minus items 3 to 5. Leave the mortgage out."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 7,
+     "name": "Cap rate",
+     "text": "Divide NOI by the price. Then set a capex reserve, for example 5% of gross rent, subtract it from NOI and recompute."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 8,
+     "name": "Loan",
+     "text": "Enter the down payment, an investor rate and the term to get the monthly principal and interest. Investor loans usually carry a higher rate and a bigger down payment than owner-occupied loans."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 9,
+     "name": "Cash flow, DSCR, cash-on-cash",
+     "text": "Cash flow is NOI minus 12 months of principal and interest. DSCR is NOI ÷ annual debt service. Cash-on-cash is annual cash flow ÷ cash invested (down payment plus closing costs)."
     }
    ]
   }
@@ -97,6 +168,30 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Zillow show cap rate or cash flow on a listing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The listing gives price, tax history and HOA dues. You calculate the rest, or use Zillow’s separate Rental Property Calculator or an extension."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the formula for cap rate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cap rate = NOI ÷ purchase price. NOI is annual rent minus vacancy and operating expenses. The mortgage is excluded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate cash flow on a rental?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cash flow is NOI minus annual principal and interest. Divide by 12 for the monthly figure."
+   }
+  },
   {
    "@type": "Question",
    "name": "What is the difference between cap rate and cash-on-cash return?",
@@ -123,24 +218,34 @@
   },
   {
    "@type": "Question",
-   "name": "What vacancy rate should I use?",
+   "name": "How do I run the numbers on a duplex, triplex or fourplex?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Five to eight percent of gross rent is a common screening assumption. Use more for older buildings or slow rental areas."
+    "text": "Estimate rent for each unit from comps matched on beds and baths, then add them. Itemize the expenses the owner pays, such as water, sewer, trash, landscaping and common-area costs, and apply vacancy, maintenance and management to the total rent."
    }
   },
   {
    "@type": "Question",
-   "name": "Is there a Chrome extension that shows cap rate and cash flow on Zillow?",
+   "name": "Is there a Chrome extension that calculates cap rate and cash flow on Zillow?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Caza is one (we make it): it shows cap rate, monthly cash flow, DSCR and cash-on-cash on Zillow house, condo, townhome and multifamily listings, with property tax and insurance prefilled and editable and every input tagged with its source. Investor numbers work without a membership. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings."
+    "text": "Yes. Caza is one (we make it). Its Run Your Numbers panel shows cap rate before and after a capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on Zillow listings, with per-unit rents and itemized expenses on 2 to 4 unit buildings and HO-6 insurance math on condos. Run Your Numbers is included without a membership. Sales comps and rental comps each include 3 reports a month. A Caza membership ($11.99 a month or $99 a year) makes both unlimited and adds custom branding on PDF reports. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings."
    }
   }
  ]
 }
 </script>
-<style>.gfaq h3{font-size:18px;margin:18px 0 6px}</style>
+<style>
+.gfaq h3{font-size:18px;margin:18px 0 6px}
+.glance-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 10px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.glance{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.4}
+.glance caption{caption-side:bottom;text-align:left;padding:10px 12px;font-size:13px;color:var(--sub)}
+.glance th,.glance td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.glance thead th{font-weight:800;white-space:nowrap}
+.glance tbody th{font-weight:700}
+.glance th:last-child,.glance td:last-child{text-align:left;white-space:normal;padding-right:12px}
+.glance .nm{color:var(--sub)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -163,20 +268,24 @@
 <main id="main">
   <div class="page-band"><div class="wrap page-head">
     <p class="kicker"><a href="/blog">Guides</a> · For investors</p>
-    <h1>How to run a quick cap rate and cash flow check on a Zillow listing</h1>
-    <p class="lede">Screen a Zillow listing as a rental in five minutes: rent from comps, NOI, then cap rate, cash flow, DSCR and cash-on-cash. Worked example.</p>
+    <h1>How to calculate cap rate and cash flow on a Zillow listing</h1>
+    <p class="lede">The formulas, where each input sits on the listing, a worked example, and the mistakes that flip the answer.</p>
   </div></div>
 
   <div class="wrap">
     <article class="post post-page">
-      <div class="post-meta"><span class="tag">For investors</span><span>7 min read</span><span>Updated December 2026</span></div>
+      <div class="post-meta"><span class="tag">For investors</span><span>10 min read</span><span>Updated December 20, 2026</span></div>
+
+<p><strong>Short answer:</strong> A Zillow listing shows price, taxes and HOA dues, but not cap rate or cash flow, so you calculate both. Cap rate = net operating income (NOI) &divide; purchase price. NOI = annual rent minus vacancy and operating expenses, before the mortgage. Cash flow = NOI minus the annual mortgage payment. Example: $33,600 of rent minus $14,056 in vacancy and expenses is $19,544 NOI. At a $500,000 price that is a 3.9% cap rate. After $29,187 a year in loan payments, cash flow is about &minus;$804 a month.</p>
+
+<p><strong>What Caza shows:</strong> Caza is a Chrome extension for Zillow (we make it). Its <strong>Run Your Numbers</strong> panel shows cap rate before and after a capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on the Zillow listing. Run Your Numbers is included without a membership. Caza is optional; every step below works by hand.</p>
 
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "VideoObject",
  "name": "Cap rate and cash flow on a Zillow duplex listing",
- "description": "Investor numbers on a 2-unit listing: taxes and insurance prefilled from state averages, rent per unit typed in, then down payment, rate and rent edited while cap rate, cash flow, DSCR and cash-on-cash update. Every input tagged. Sample data.",
+ "description": "Run Your Numbers (shown under its earlier name, Investor numbers) on a 2-unit listing: taxes and insurance prefilled from state averages, rent per unit typed in, then down payment, rate and rent edited while cap rate, cash flow, DSCR and cash-on-cash update. Every input tagged. Sample data.",
  "thumbnailUrl": [
   "https://usecaza.com/video/d4-duplex-poster.webp"
  ],
@@ -201,112 +310,181 @@
     <track kind="captions" src="/video/d4-duplex.vtt" srclang="en" label="English" default>
     Your browser can't play this video. <a href="/video/d4-duplex-16x9.mp4">Download the MP4</a>.
   </video>
-  <figcaption><span class="sample">Sample data</span> Investor numbers on a duplex, with the assumptions edited live, 38 seconds. Caza is optional; the guide below works by hand.</figcaption>
+  <figcaption><span class="sample">Sample data</span> Run Your Numbers (shown under its earlier name, Investor numbers) on a duplex, with the assumptions edited live, 38 seconds. Caza is optional; the guide below works by hand.</figcaption>
 </figure>
 
-<p><strong>Short answer:</strong> estimate the rent from comps, subtract vacancy and operating costs to get net operating income (NOI), divide NOI by the price for the cap rate, and subtract the annual loan payment for cash flow. Five inputs and a calculator get you a screen in minutes, and the worked example below shows the order and the mistakes that flip the answer.</p>
+<h2>The formulas</h2>
 
-<p><strong>What Caza shows:</strong> Caza is a Chrome extension that shows cap rate, monthly cash flow, DSCR and cash-on-cash on Zillow listings, with property tax and insurance prefilled and editable. The rent comes from the listing, Zillow&rsquo;s Rent Zestimate (houses, condos and townhomes only), the asking rents of similar active rentals, or a number you type, and each source is tagged. Cash flow shows as a range for rent 10% higher or lower and a rate half a point higher or lower. Investor numbers work without a membership; sales comps and rental comps include 3 reports a month each.</p>
+<p>Every metric below comes from the same NOI. Build NOI once, carefully, and the rest is division and subtraction.</p>
 
-<h2>The four numbers</h2>
+<div class="glance-wrap">
+<table class="glance">
+  <caption>Sample numbers from the worked example below. The mortgage is not an operating expense.</caption>
+  <thead>
+    <tr><th scope="col">Metric</th><th scope="col">Formula</th><th scope="col">Sample result</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">NOI</th><td>Annual rent &minus; vacancy &minus; operating expenses</td><td>$19,544</td></tr>
+    <tr><th scope="row">Cap rate</th><td>NOI &divide; purchase price</td><td>3.9%</td></tr>
+    <tr><th scope="row">Cap rate after capex reserve</th><td>(NOI &minus; capex reserve) &divide; price</td><td>3.6%</td></tr>
+    <tr><th scope="row">Annual debt service</th><td>Monthly principal and interest &times; 12</td><td>$29,187</td></tr>
+    <tr><th scope="row">Cash flow</th><td>NOI &minus; annual debt service</td><td>&minus;$9,643 a year (&minus;$804 a month)</td></tr>
+    <tr><th scope="row">DSCR</th><td>NOI &divide; annual debt service</td><td>0.67</td></tr>
+    <tr><th scope="row">Cash-on-cash</th><td>Annual cash flow &divide; cash invested</td><td>&minus;6.9%</td></tr>
+  </tbody>
+</table>
+</div>
 
-<ul>
-  <li><strong>NOI (net operating income):</strong> rent collected minus operating costs, before the loan.</li>
-  <li><strong>Cap rate:</strong> NOI &divide; purchase price. What the property earns as a percentage of its price if you paid cash.</li>
-  <li><strong>Cash flow:</strong> NOI minus annual debt service (your loan payments). What&rsquo;s left in your pocket.</li>
-  <li><strong>DSCR (debt service coverage ratio):</strong> NOI &divide; annual debt service. Lenders on investor loans typically look for roughly 1.2 or better; below 1.0 the rent doesn&rsquo;t cover the mortgage.</li>
-</ul>
+<p>Rules of thumb such as the <a href="/guides/one-percent-rule-zillow-listing">1% rule</a>, the <a href="/guides/fifty-percent-rule-rental-property">50% rule</a> and the <a href="/guides/gross-rent-multiplier-zillow-listing">gross rent multiplier</a> screen faster, but they skip the line items that decide whether a listing actually cash flows.</p>
 
-<p>Cash-on-cash return is cash flow divided by the cash you put in (down payment plus closing costs). It&rsquo;s the number that tells you whether the money is working.</p>
+<h2>How to calculate it by hand from a Zillow listing</h2>
 
-<h2>Step 1: Rent</h2>
+<ol>
+  <li><strong>Price.</strong> Use the list price or your offer.</li>
+  <li><strong>Rent.</strong> Switch the Zillow map to Rent and match beds and property type. Take the median of 6 to 10 active <a href="/guides/zillow-rental-comps-estimate-rent">asking rents</a>. Trap: the Rent Zestimate is a single-unit model, so never multiply it across a building.</li>
+  <li><strong>Vacancy.</strong> Subtract 5 to 8% of gross rent.</li>
+  <li><strong>Property tax.</strong> Start from the listing&rsquo;s tax history, then <a href="/guides/estimate-property-tax-insurance-zillow-listing">recompute from your price</a>. Many states reassess at sale. In California the new bill is roughly 1.1 to 1.25% of your purchase price, not the seller&rsquo;s old bill. In Texas, effective rates are often around 2%. <a href="/tools/property-tax-after-you-buy">Estimate your tax after reassessment.</a></li>
+  <li><strong>Insurance, HOA, maintenance, management, owner-paid utilities.</strong> Use a state average for insurance on a screen and get a quote before you write an offer, especially in wind, wildfire or flood areas. HOA dues are under the listing&rsquo;s monthly cost section. Budget 5 to 10% of rent for maintenance, higher for older buildings, and 8 to 10% for management, even if you self-manage. Add any utilities, trash or landscaping you pay as the owner.</li>
+  <li><strong>NOI.</strong> Take annual rent minus items 3 to 5. Leave the mortgage out.</li>
+  <li><strong>Cap rate.</strong> Divide NOI by the price. Then set a capex reserve, for example 5% of gross rent, subtract it from NOI and recompute.</li>
+  <li><strong>Loan.</strong> Enter the down payment, an investor rate and the term to get the monthly principal and interest. Investor loans usually carry a higher rate and a bigger down payment than owner-occupied loans.</li>
+  <li><strong>Cash flow, DSCR, cash-on-cash.</strong> Cash flow is NOI minus 12 months of principal and interest. DSCR is NOI &divide; annual debt service. Cash-on-cash is annual cash flow &divide; cash invested (down payment plus closing costs).</li>
+</ol>
 
-<p>Pull <a href="/guides/zillow-rental-comps-estimate-rent">rental comps</a> and use the median asking rent for the unit, converted to effective rent if concessions are common. For a multifamily building, estimate each unit type separately and add them up. If the listing reports current rents, use those for the as-is case and the comp median for the upside case.</p>
+<p>If the listing reports current rents, use those for the as-is case and the comp median for the upside case. Go with the market rent your comps back up, not the rent the seller hopes to get.</p>
 
-<p>Go with the market rent your comps back up, not the rent the seller hopes to get.</p>
+<h2>Worked example (sample numbers)</h2>
 
-<h2>Step 2: Operating costs</h2>
-
-<ul>
-  <li><strong>Vacancy:</strong> 5&ndash;8 percent of gross rent is a common screening assumption.</li>
-  <li><strong>Property taxes:</strong> start from the listing&rsquo;s tax history, then correct it. Many states reassess at sale. In California the new bill is roughly 1.1&ndash;1.25 percent of your purchase price, not the seller&rsquo;s old bill. In Texas, effective rates are often around 2 percent. When in doubt, use your state&rsquo;s typical effective rate on the asking price. <a href="/guides/estimate-property-tax-insurance-zillow-listing">How to recompute the tax from your price and estimate insurance</a> walks through it. <a href="/tools/property-tax-after-you-buy">Estimate your tax after reassessment.</a></li>
-  <li><strong>Insurance:</strong> a state average is fine for a screen; get a quote before you write an offer, especially in wind, wildfire or flood areas.</li>
-  <li><strong>Maintenance and repairs:</strong> 5&ndash;10 percent of rent, higher for older buildings.</li>
-  <li><strong>Management:</strong> 8&ndash;10 percent of rent if you&rsquo;ll hire it out. Include it even if you self-manage; your time isn&rsquo;t free.</li>
-  <li><strong>HOA dues, utilities you pay, landscaping, trash:</strong> whatever the listing or the HOA says.</li>
-</ul>
-
-<h2>Step 3: The loan</h2>
-
-<p>Down payment, rate and term. For a quick monthly principal-and-interest figure, any mortgage calculator works. Investor loans usually carry a higher rate and a bigger down payment than owner-occupied loans, so don&rsquo;t screen with the rate you saw advertised for a primary residence.</p>
-
-<h2>A worked example (sample numbers)</h2>
-
-<p>Say a house is listed at $500,000 and similar 3-beds nearby are asking $2,800 a month.</p>
+<p>Say a house is listed at $500,000 and similar 3-beds nearby are asking $2,800 a month. All figures below are sample numbers.</p>
 
 <ul>
   <li>Gross rent: $2,800 &times; 12 = $33,600</li>
   <li>Vacancy at 5%: &minus;$1,680 &rarr; $31,920</li>
   <li>Taxes (1.1% of price): &minus;$5,500</li>
   <li>Insurance: &minus;$1,500</li>
-  <li>Maintenance at 8%: &minus;$2,688</li>
-  <li>Management at 8%: &minus;$2,688</li>
-  <li><strong>NOI: $19,544</strong></li>
+  <li>Maintenance at 8% of gross rent: &minus;$2,688</li>
+  <li>Management at 8% of gross rent: &minus;$2,688</li>
+  <li><strong>NOI: $33,600 &minus; $14,056 = $19,544</strong></li>
   <li><strong>Cap rate: $19,544 &divide; $500,000 = 3.9%</strong></li>
 </ul>
 
-<p>Now the loan: 25% down ($125,000), $375,000 financed at 6.75% over 30 years is about $2,432 a month, or $29,187 a year.</p>
+<p><strong>Capex reserve.</strong> Roofs, water heaters and HVAC wear out, and none of that sits in routine maintenance. A reserve of 5% of gross rent is $1,680 a year. NOI after the reserve is $19,544 &minus; $1,680 = $17,864, and the cap rate drops to $17,864 &divide; $500,000 = 3.6%.</p>
+
+<p><strong>The loan.</strong> 25% down ($125,000), $375,000 financed at 6.75% over 30 years is about $2,432 a month, or $29,187 a year.</p>
 
 <ul>
-  <li><strong>Cash flow: $19,544 &minus; $29,187 = &minus;$9,643 a year (about &minus;$800 a month)</strong></li>
+  <li><strong>Cash flow: $19,544 &minus; $29,187 = &minus;$9,643 a year (about &minus;$804 a month)</strong></li>
   <li><strong>DSCR: $19,544 &divide; $29,187 = 0.67</strong></li>
 </ul>
 
-<p>That&rsquo;s a listing that doesn&rsquo;t work as a rental at this price with this loan, and you found out in five minutes. To get to break-even you&rsquo;d need rent closer to $3,800, a much lower price, or a lot more cash down. Run the same arithmetic on three or four candidates and the one that clears is obvious.</p>
+<p><strong>Cash-on-cash.</strong> Cash invested is the $125,000 down payment plus $15,000 of closing costs (a 3% assumption), so $140,000. <a href="/guides/cash-to-close-zillow-listing">Your actual cash to close</a> may differ. Cash-on-cash is &minus;$9,643 &divide; $140,000 = &minus;6.9%.</p>
+
+<p>That&rsquo;s a listing that doesn&rsquo;t work as a rental at this price with this loan, and you found out in minutes. To get to break-even you&rsquo;d need rent closer to $3,800 a month, a much lower price, or a lot more cash down. Run the same arithmetic on three or four candidates and the one that clears is obvious.</p>
 
 <div class="callout">
   <p>A cap rate is only comparable when everyone builds NOI the same way. If a listing brochure quotes a cap rate, ask whether it includes vacancy, management and a reassessed tax bill. Many don&rsquo;t, and the real number is a point or two lower.</p>
 </div>
 
-<h2>The mistakes that flip the answer</h2>
+<p>The same method on a condo and on a small multifamily building changes the expense lines, not the formulas. For owner-occupied small buildings, see <a href="/guides/duplex-house-hack-cash-flow">duplex house hack cash flow</a>.</p>
+
+<div class="glance-wrap">
+<table class="glance">
+  <caption>Sample numbers. Unless noted, vacancy 5%, maintenance 8% and management 8% of gross rent, and tax 1.1% of price, as in the base case.</caption>
+  <thead>
+    <tr><th scope="col">Variant (sample numbers)</th><th scope="col">What changes</th><th scope="col">NOI</th><th scope="col">Cap rate</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Same home as a condo</th><td>Add HOA $350 a month ($4,200 a year). Insurance drops to an HO-6 policy at $600 a year.</td><td>$16,244</td><td>3.2%</td></tr>
+    <tr><th scope="row">Duplex at $600,000</th><td>Rents $1,900 + $1,650 ($42,600 a year). Same percentages. Tax $6,600, insurance $2,200. Itemized owner-paid water/sewer $1,440, trash $480, landscaping $600.</td><td>$22,334</td><td>3.7%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Condo check: $19,544 &minus; $4,200 HOA + $900 lower insurance = $16,244, and $16,244 &divide; $500,000 = 3.2%. Duplex check: $42,600 minus vacancy $2,130, maintenance $3,408, management $3,408, tax $6,600, insurance $2,200 and $2,520 of owner-paid utilities and landscaping is $22,334, and $22,334 &divide; $600,000 = 3.7%.</p>
+
+<h2>The faster way: Run Your Numbers in the Caza Chrome extension</h2>
+
+<p>Caza is a Chrome extension for Zillow (we make it). The <strong>Run Your Numbers</strong> panel shows cap rate before and after capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on the Zillow listing.</p>
 
 <ul>
-  <li><strong>Using the <a href="/guides/estimate-property-tax-insurance-zillow-listing">seller&rsquo;s tax bill</a></strong> in a state that reassesses at sale.</li>
+  <li><strong>2 to 4 units:</strong> per-unit rents and itemized operating expenses.</li>
+  <li><strong>Condos:</strong> HO-6 insurance math instead of a single-family dwelling policy, since the HOA master policy covers the structure.</li>
+  <li><strong>Rent input:</strong> Rental Comps pulls nearby active asking rentals on the listing. Quality filters apply, and each excluded listing shows a skip reason: bed/bath mismatch, sqft or type mismatch, missing data or outliers.</li>
+  <li><strong>Edits:</strong> changes to rent, expenses and loan terms are saved locally in Chrome on your device for 60 days. Clear them from the popup.</li>
+</ul>
+
+<p>Run Your Numbers is included without a membership. Sales comps and rental comps each include 3 reports a month. A Caza membership ($11.99 a month or $99 a year) makes both unlimited and adds custom branding on PDF reports. <a href="/pricing">See pricing.</a></p>
+
+<p><a href="/how-caza-gets-its-numbers">How Caza gets its numbers</a> lists the default assumptions, the formulas and where the estimates stop. If you would rather not install anything, Zillow&rsquo;s own Rental Property Calculator is the no-install option. For a wider look at tools, see <a href="/guides/chrome-extensions-for-zillow">Chrome extensions for Zillow</a> and <a href="/guides/caza-vs-dealcheck-rentcast-biggerpockets">Caza vs DealCheck, RentCast and BiggerPockets</a>.</p>
+
+<h2>By hand vs Run Your Numbers</h2>
+
+<div class="glance-wrap">
+<table class="glance">
+  <thead>
+    <tr><th scope="col">Step</th><th scope="col">By hand</th><th scope="col">Run Your Numbers</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Rent source</th><td>You collect 6 to 10 matched active rentals on the Rent map and take the median.</td><td>Rental Comps pulls nearby active asking rentals on the listing, with quality filters and a skip reason on each excluded listing.</td></tr>
+    <tr><th scope="row">Tax and insurance</th><td>Recompute tax from your price; use a state average or a quote for insurance.</td><td>Edit them as expenses in the panel.</td></tr>
+    <tr><th scope="row">Capex view</th><td>Recompute NOI and cap rate a second time with a reserve.</td><td>Cap rate before and after capex reserve.</td></tr>
+    <tr><th scope="row">2 to 4 units</th><td>Add per-unit rents and itemize owner-paid costs in a spreadsheet.</td><td>Per-unit rents and itemized operating expenses.</td></tr>
+    <tr><th scope="row">Condo insurance</th><td>Price an HO-6 policy and add HOA dues yourself.</td><td>HO-6 insurance math instead of a single-family dwelling policy.</td></tr>
+    <tr><th scope="row">Saved edits</th><td>Whatever your spreadsheet keeps.</td><td>Saved locally in Chrome on your device for 60 days; clear them from the popup.</td></tr>
+    <tr><th scope="row">Cost</th><td>A calculator or spreadsheet and your time.</td><td>Included without a membership.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Mistakes that flip the answer</h2>
+
+<ul>
+  <li><strong>Using the <a href="/guides/estimate-property-tax-insurance-zillow-listing">seller&rsquo;s tax bill</a></strong> in California or another state that reassesses at sale.</li>
   <li><strong>Using the Rent Zestimate for a whole building,</strong> or for a unit where comps say otherwise.</li>
   <li><strong>Forgetting HOA dues</strong> on condos and townhomes. They can erase the cash flow by themselves.</li>
   <li><strong>Skipping management</strong> because you&rsquo;ll self-manage, then selling to a buyer who won&rsquo;t.</li>
   <li><strong>Counting appreciation.</strong> It may come, but it isn&rsquo;t cash flow and it won&rsquo;t pay the mortgage this year.</li>
+  <li><strong>Putting the mortgage inside NOI.</strong> NOI stops before debt service; the loan belongs in cash flow and DSCR.</li>
+  <li><strong>On 2 to 4 units, missing owner-paid utilities and common-area costs,</strong> or using one unit&rsquo;s rent for all units.</li>
+  <li><strong>On condos, pricing a full dwelling policy instead of HO-6.</strong> And special assessments are not in the dues.</li>
+  <li><strong>Quoting a cap rate without saying whether a capex reserve is in it.</strong> In the example, that is the gap between 3.9% and 3.6%.</li>
+  <li><strong>Screening with an owner-occupied mortgage rate.</strong> Investor loans usually price higher.</li>
 </ul>
 
 <h2>FAQ</h2>
 <div class="gfaq">
+<h3>Does Zillow show cap rate or cash flow on a listing?</h3>
+<p>No. The listing gives price, tax history and HOA dues. You calculate the rest, or use Zillow&rsquo;s separate Rental Property Calculator or an extension.</p>
+<h3>What is the formula for cap rate?</h3>
+<p>Cap rate = NOI &divide; purchase price. NOI is annual rent minus vacancy and operating expenses. The mortgage is excluded.</p>
+<h3>How do I calculate cash flow on a rental?</h3>
+<p>Cash flow is NOI minus annual principal and interest. Divide by 12 for the monthly figure.</p>
 <h3>What is the difference between cap rate and cash-on-cash return?</h3>
 <p>Cap rate is NOI &divide; purchase price and ignores the loan. Cash-on-cash is annual cash flow &divide; the cash you put in (down payment plus closing costs), so it reflects your financing.</p>
 <h3>What DSCR do lenders look for?</h3>
 <p>Lenders on investor loans typically look for roughly 1.2 or better. Below 1.0, the rent does not cover the mortgage. This guide and Caza use NOI divided by annual principal and interest. Many lenders on 1 to 4 unit DSCR loans use rent divided by PITIA (principal, interest, taxes, insurance and HOA), which usually reads higher, so ask your lender which one they use.</p>
 <h3>What is a good cap rate?</h3>
-<p>There is no single number. Compare it with similar properties nearby and with your borrowing cost: when the cap rate is below the loan constant (annual debt service &divide; loan amount), borrowing lowers your return instead of raising it.</p>
-<h3>What vacancy rate should I use?</h3>
-<p>Five to eight percent of gross rent is a common screening assumption. Use more for older buildings or slow rental areas.</p>
-<h3>Is there a Chrome extension that shows cap rate and cash flow on Zillow?</h3>
-<p>Yes. Caza is one (we make it): it shows cap rate, monthly cash flow, DSCR and cash-on-cash on Zillow house, condo, townhome and multifamily listings, with property tax and insurance prefilled and editable and every input tagged with its source. Investor numbers work without a membership. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings.</p>
+<p>There is no single number. Compare it with similar properties nearby and with your <a href="/guides/is-6-percent-cap-rate-good-7-percent-mortgage">borrowing cost</a>: when the cap rate is below the loan constant (annual debt service &divide; loan amount), borrowing lowers your return instead of raising it.</p>
+<h3>How do I run the numbers on a duplex, triplex or fourplex?</h3>
+<p>Estimate rent for each unit from comps matched on beds and baths, then add them. Itemize the expenses the owner pays, such as water, sewer, trash, landscaping and common-area costs, and apply vacancy, maintenance and management to the total rent.</p>
+<h3>Is there a Chrome extension that calculates cap rate and cash flow on Zillow?</h3>
+<p>Yes. Caza is one (we make it). Its Run Your Numbers panel shows cap rate before and after a capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on Zillow listings, with per-unit rents and itemized expenses on 2 to 4 unit buildings and HO-6 insurance math on condos. Run Your Numbers is included without a membership. Sales comps and rental comps each include 3 reports a month. A Caza membership ($11.99 a month or $99 a year) makes both unlimited and adds custom branding on PDF reports. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings.</p>
 </div>
 
-<h2>Do it faster with Caza</h2>
-
-<p>Caza is a Chrome extension for Zillow. Click <strong>Investor numbers</strong> on any listing and it builds cap rate, monthly cash flow, DSCR and cash-on-cash from the listing&rsquo;s price, a rent you pick from the rental comps, taxes from the listing&rsquo;s tax history (with a caveat) or a county or state estimate, and an insurance estimate, all of which you can edit. Every input carries a tag that says where it came from: reported on the listing, a Zillow estimate, an assumption, a state average, or a number you typed. Your down payment, rate and term save as defaults. On 2&ndash;4 unit and 5+ unit buildings it shows price per unit and GRM, and never uses the Rent Zestimate for building income. <a href="/how-caza-gets-its-numbers">How Caza gets its numbers</a> lists the default assumptions, the formulas and where the estimates stop.</p>
-
       <div class="post-cta">
-        <p><strong>Caza runs cap rate, cash flow and DSCR on the listing, with every input labeled.</strong></p>
+        <p><strong>Run Your Numbers shows cap rate, cash flow, DSCR and cash-on-cash on the Zillow listing.</strong></p>
         <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-cap-rate-cash-flow-zillow-listing" class="btn">Try Caza</a>
       </div>
       <p class="fine">Caza is independent and not affiliated with Zillow. Comps and rents come from public Zillow pages and are a starting point, not an appraisal.</p>
       <div class="related">
         <h3>Related guides</h3>
 <p><a href="/guides/zillow-rental-comps-estimate-rent">How to estimate rent for a listing with rental comps on Zillow</a></p>
+<p><a href="/guides/estimate-property-tax-insurance-zillow-listing">How to estimate property tax and insurance on a Zillow listing</a></p>
 <p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow (without the MLS)</a></p>
 <p><a href="/guides/one-percent-rule-zillow-listing">How to check the 1% rule on a Zillow listing</a></p>
 <p><a href="/guides/is-6-percent-cap-rate-good-7-percent-mortgage">Is a 6% cap rate good when mortgage rates are 7%?</a></p>
+<p><a href="/guides/duplex-house-hack-cash-flow">Duplex house hack cash flow</a></p>
+<p><a href="/guides/cash-to-close-zillow-listing">Cash to close on a Zillow listing</a></p>
         <p><a href="/blog">All guides</a> · <a href="/">What Caza adds to a Zillow listing</a></p>
       </div>
     </article>
