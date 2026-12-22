@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to See Recently Sold Homes and Sold Prices on Zillow | Caza Guides</title>
+<meta name="description" content="Find recently sold homes on Zillow with the Sold filter, read the sold date and price history, see why sold prices can be missing or late, then pull comps.">
+<link rel="canonical" href="https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow">
+<meta property="og:title" content="How to see recently sold homes on Zillow (and turn them into sales comps)">
+<meta property="og:description" content="Find recently sold homes on Zillow with the Sold filter, read the sold date and price history, see why sold prices can be missing or late, then pull comps.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="How to see recently sold homes on Zillow (and turn them into sales comps)">
+<meta name="twitter:description" content="Find recently sold homes on Zillow with the Sold filter, read the sold date and price history, see why sold prices can be missing or late, then pull comps.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=20261217a">
+<style>
+.gfaq h3{font-size:18px;margin:18px 0 6px}
+a.fn{font-weight:700;text-decoration:none;white-space:nowrap}
+a.fn sup{font-size:.75em;line-height:0}
+a.fn.fn-next sup::before{content:", "}
+.post-page h2,.post-page h3{scroll-margin-top:24px}
+.post-page .table-scroll{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 22px;overscroll-behavior-x:contain}
+.post-page .table-scroll table{width:100%;min-width:100%;margin:0}
+.post-page .table-scroll.wide table{min-width:40rem}
+.post-page .table-scroll th,.post-page .table-scroll td{white-space:normal;text-align:left;padding:10px 16px 10px 0;vertical-align:top}
+.post-page .table-scroll th:last-child,.post-page .table-scroll td:last-child{text-align:left;white-space:normal;padding-right:2px}
+.post-page .table-scroll .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.post-page .table-scroll tr.total th,.post-page .table-scroll tr.total td{font-weight:700}
+.post-page .table-scroll th.num{text-align:right;white-space:normal}
+.post-page .table-scroll td.num:last-child{white-space:nowrap;text-align:right}
+.post-page .table-scroll caption{caption-side:top;text-align:left;font-size:15px;font-weight:600;color:var(--ink);padding:0 0 8px}
+@media (max-width:760px){
+  .post-page .table-scroll.wide{overflow:visible}
+  .post-page .table-scroll.wide table{min-width:0;width:100%}
+  .post-page .table-scroll.wide thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .post-page .table-scroll.wide tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0 10px}
+  .post-page .table-scroll.wide th,.post-page .table-scroll.wide td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:auto;border:0;padding:4px 0;text-align:left;white-space:normal}
+  .post-page .table-scroll.wide th:last-child,.post-page .table-scroll.wide td:last-child{text-align:right;white-space:normal;padding-right:0}
+  .post-page .table-scroll.wide th[scope="row"]{display:block;font-size:16px;padding-bottom:6px}
+  .post-page .table-scroll.wide td[data-label]{flex-wrap:wrap}
+  .post-page .table-scroll.wide td[data-label]::before{content:attr(data-label);flex:1 1 8rem;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--sub);text-align:left}
+  .post-page .table-scroll.wide .num{margin-left:auto;text-align:right;white-space:nowrap}
+  .post-page .table-scroll.wide td.txt{text-align:left}
+  .post-page .table-scroll.wide caption{display:block;width:auto;max-width:100%}
+}
+.sources{margin-top:8px}
+.sources ol{margin-left:22px}
+.sources li{overflow-wrap:anywhere}
+.sources .fn-back{display:inline-block;margin-top:4px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://usecaza.com/#org",
+   "name": "Caza",
+   "url": "https://usecaza.com/"
+  },
+  {
+   "@type": "Article",
+   "inLanguage": "en-US",
+   "image": "https://usecaza.com/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://usecaza.com/#org",
+    "name": "Caza",
+    "url": "https://usecaza.com/"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://usecaza.com/blog#blog",
+    "name": "Caza Guides",
+    "url": "https://usecaza.com/blog"
+   },
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "@id": "https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow#article",
+   "url": "https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow",
+   "mainEntityOfPage": "https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow",
+   "headline": "How to see recently sold homes on Zillow (and turn them into sales comps)",
+   "description": "Find recently sold homes on Zillow with the Sold filter, read the sold date and price history, see why sold prices can be missing or late, then pull comps.",
+   "wordCount": 1636,
+   "articleSection": "For agents and buyers",
+   "keywords": "Zillow recently sold, Zillow sold filter, Zillow sold prices, non-disclosure states, Texas, price and tax history, sales comps"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://usecaza.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to see recently sold homes on Zillow (and turn them into sales comps)",
+     "item": "https://usecaza.com/guides/how-to-see-recently-sold-homes-on-zillow"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Zillow show sold prices?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, but not everywhere. Each of the cards on the Recently Sold search we loaded (one city) showed a sold price. In non-disclosure states such as Texas, government offices can’t force anyone to report a sale price, so a sold price may be missing on Zillow. There, an agent with MLS access is the best place to check."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why can’t I find a home I know just sold?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zillow says county sale data reaches it through a third-party provider on each county’s own timeline, so a sale can appear on the county’s website before it appears on Zillow. Also check that your filters and any drawn boundary include the home."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are pending homes included in Sold results?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on the search we loaded: every card was tagged “Sold” with a sold date. A pending or contingent home has an accepted offer, not a closed sale, so don’t count it as a sale. Use closed sales for comps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I fix a wrong sold price on Zillow?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can report it. On the property page, open the More menu, click Report problem with listing and choose Price/tax history. Zillow says it will verify the transaction and make corrections as needed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a Zillow sold price good enough for a comp?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It’s a starting point. Fannie Mae’s appraisal requirements call for at least three closed comparables and say sales that closed within the last 12 months should be used. Verify each sale in the MLS or county records before relying on it."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-how-to-see-recently-sold-homes-on-zillow">Add to Chrome</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/blog">Guides</a> · For agents and buyers</p>
+    <h1>How to see recently sold homes on Zillow (and turn them into sales comps)</h1>
+    <p class="lede">Where the Sold filter is, how to read a sold home&rsquo;s page, why a sold price can be missing or late, and how to take those sales into a comps check.</p>
+  </div></div>
+
+  <div class="wrap">
+    <article class="post post-page">
+      <div class="post-meta"><span class="tag">For agents and buyers</span><span id="read-time">8 min read</span><span>Last updated <time datetime="2026-12-22">December 22, 2026</time></span></div>
+
+<p><strong>Short answer:</strong> Search a city, ZIP code or neighborhood on Zillow, then change the listing type filter from &ldquo;For Sale&rdquo; to &ldquo;Sold.&rdquo; Narrow the area with the map or the Draw tool, and use the price, beds and baths, and home type filters. Result cards show a &ldquo;Sold&rdquo; date and, where Zillow has it, the sold price.<a class="fn" href="#fn1" id="fnref1-1" aria-label="Source 1, Zillow Help, How do I search for homes?"><sup>1</sup></a><a class="fn fn-next" href="#fn2" id="fnref2-1" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a> Zillow often shows the sold price, but it may be missing in non-disclosure states such as Texas, where government offices can&rsquo;t force anyone to report a sale price.<a class="fn" href="#fn3" id="fnref3-1" aria-label="Source 3, Texas REALTORS, Fact or Fiction: Must I report sales prices to the MLS?"><sup>3</sup></a> There, an agent with MLS access is the best place to check. And a sale can show up late, because county sale records reach Zillow on each county&rsquo;s own timeline.<a class="fn" href="#fn4" id="fnref4-1" aria-label="Source 4, Zillow Help, Why is the most recent sale information missing?"><sup>4</sup></a></p>
+
+<p><strong>What Caza shows:</strong> Caza is a Chrome extension. Its Sales comps button opens Zillow&rsquo;s Recently Sold search centered on the home you&rsquo;re looking at and lists the matching sales in a drawer on the right side of the page.<a class="fn" href="#fn5" id="fnref5-1" aria-label="Source 5, Caza Chrome extension 2.15.0"><sup>5</sup></a> The Demand Score, sorting and hover cards work without a membership; the free plan includes 3 sales comps reports and 3 rental comps reports a month, and unlimited reports are $11.99 a month or $99 a year (<a href="/pricing">pricing</a>).</p>
+
+<h2 id="find-sold">1. How do you find recently sold homes on Zillow?</h2>
+
+<p>Five steps, all on Zillow&rsquo;s regular map search:</p>
+<ol>
+  <li><strong>Search a place.</strong> Type a neighborhood, city, county or ZIP code into the search bar and run the search. The results page has a map and a row of filters.<a class="fn" href="#fn1" id="fnref1-2" aria-label="Source 1, Zillow Help, How do I search for homes?"><sup>1</sup></a></li>
+  <li><strong>Switch the listing type to Sold.</strong> Listing Type is the first filter Zillow&rsquo;s help center lists.<a class="fn" href="#fn1" id="fnref1-3" aria-label="Source 1, Zillow Help, How do I search for homes?"><sup>1</sup></a> On a normal search it reads &ldquo;For Sale,&rdquo; and Zillow&rsquo;s search tips say the listing types sit in a drop-down behind the arrow next to &ldquo;For Sale.&rdquo;<a class="fn" href="#fn6" id="fnref6-1" aria-label="Source 6, Zillow, How to Use Zillow to Find a Home You&rsquo;ll Love"><sup>6</sup></a> Zillow&rsquo;s tips don&rsquo;t name Sold in that list, but on the Recently Sold search we loaded, that first button read &ldquo;Sold,&rdquo; the heading read &ldquo;Recently Sold Homes&rdquo; and every card carried a &ldquo;Sold&rdquo; tag.<a class="fn" href="#fn2" id="fnref2-2" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a> Switch that first filter to Sold.</li>
+  <li><strong>Narrow the area.</strong> Zoom the map in, or use the Draw tool to outline your own search area. Zillow then limits the results to that boundary.<a class="fn" href="#fn1" id="fnref1-4" aria-label="Source 1, Zillow Help, How do I search for homes?"><sup>1</sup></a></li>
+  <li><strong>Filter for homes like the one you care about.</strong> Zillow&rsquo;s help center lists filters for Price, Beds &amp; Baths and Home Type, with more under More.<a class="fn" href="#fn1" id="fnref1-5" aria-label="Source 1, Zillow Help, How do I search for homes?"><sup>1</sup></a> On the sold search we loaded, the buttons read Price, Beds &amp; baths, Property type and Filters.<a class="fn" href="#fn2" id="fnref2-3" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a> Labels change over time, so look for the closest match.</li>
+  <li><strong>Read the cards, then open the ones that matter.</strong> Each sold card we saw showed the sold price, beds, baths, square footage, the listing brokerage and a line in the form &ldquo;Sold MM/DD/YY.&rdquo;<a class="fn" href="#fn2" id="fnref2-4" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a></li>
+</ol>
+
+<h2 id="read-page">2. What does a sold home&rsquo;s page tell you?</h2>
+
+<p>Open a card to reach the home&rsquo;s page. Zillow keeps a home&rsquo;s previous transactions and listing history in the <strong>Price and tax history</strong> section.<a class="fn" href="#fn7" id="fnref7-1" aria-label="Source 7, Zillow Help, How do I report an incorrect sales record?"><sup>7</sup></a> Look for three things there:</p>
+<ul>
+  <li><strong>The sale itself:</strong> the sold date and price, if Zillow has them.</li>
+  <li><strong>The listing history before it.</strong> If the home was listed, compare the last asking price with the sold price to see whether it sold above or below asking. The <a href="/guides/sale-to-list-price-ratio">sale-to-list price ratio guide</a> covers how to read that gap.</li>
+  <li><strong>Tax history,</strong> which comes from county records.<a class="fn" href="#fn8" id="fnref8-1" aria-label="Source 8, Zillow Help, Where does Zillow get the price and tax history data?"><sup>8</sup></a></li>
+</ul>
+
+<p>The parts of the page come from different places, which helps explain why they don&rsquo;t always line up:</p>
+
+<div class="table-scroll">
+<table>
+  <caption>Where Zillow says the data on a sold home&rsquo;s page comes from</caption>
+  <thead><tr><th scope="col">What you see</th><th scope="col">Zillow&rsquo;s description of the source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Price history</th><td>&ldquo;Internet Data Exchange (IDX) feeds sent to Zillow directly from the MLS&rdquo;<a class="fn" href="#fn8" id="fnref8-2" aria-label="Source 8, Zillow Help, Where does Zillow get the price and tax history data?"><sup>8</sup></a></td></tr>
+    <tr><th scope="row">Tax assessments</th><td>&ldquo;public county records, collected and aggregated by a third party data provider&rdquo;<a class="fn" href="#fn8" id="fnref8-3" aria-label="Source 8, Zillow Help, Where does Zillow get the price and tax history data?"><sup>8</sup></a></td></tr>
+    <tr><th scope="row">Recent sales</th><td>&ldquo;provided to us by the county via a third-party data provider&rdquo;<a class="fn" href="#fn4" id="fnref4-2" aria-label="Source 4, Zillow Help, Why is the most recent sale information missing?"><sup>4</sup></a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>If a sale on the page looks wrong, Zillow asks you to report it: open the More menu on the property page, click Report problem with listing and choose Price/tax history.<a class="fn" href="#fn7" id="fnref7-2" aria-label="Source 7, Zillow Help, How do I report an incorrect sales record?"><sup>7</sup></a></p>
+
+<h2 id="sold-prices">3. Does Zillow show sold prices?</h2>
+
+<p>Often, but not everywhere. Each of the cards on the Recently Sold search we loaded (one city) showed a sold price.<a class="fn" href="#fn2" id="fnref2-5" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a></p>
+
+<p>The gap is non-disclosure states, and Texas is one. Texas REALTORS explains that this status means &ldquo;governmental entities&mdash;including local appraisal districts&mdash;cannot force anyone to provide the sales price to those entities.&rdquo; The same article notes that &ldquo;MLS rules state that sales of listed property, including sales prices, shall be reported promptly to the MLS by listing brokers.&rdquo;<a class="fn" href="#fn3" id="fnref3-2" aria-label="Source 3, Texas REALTORS, Fact or Fiction: Must I report sales prices to the MLS?"><sup>3</sup></a> So in Texas and other non-disclosure states, a sold price may be missing from public records and from Zillow, while the MLS may still have it.</p>
+
+<p>Zillow&rsquo;s help center covers this only from the agent side: when agents add a past sale to their Zillow profile in those states, &ldquo;You are not able to view or enter the closing price in order to be compliant with your state&rsquo;s non-disclosure law.&rdquo;<a class="fn" href="#fn9" id="fnref9-1" aria-label="Source 9, Zillow Help, FAQ: Past Sales and Active Listing Management"><sup>9</sup></a></p>
+
+<p>Where the price is missing, an agent with MLS access is the best place to check. Don&rsquo;t fill the gap with the last asking price: that&rsquo;s what the seller wanted, not what the buyer paid.</p>
+
+<h2 id="missing">4. Why is a recent sale missing or late?</h2>
+
+<p>A few reasons, most of them about timing:</p>
+<ul>
+  <li><strong>The county hasn&rsquo;t reported it yet.</strong> Zillow says &ldquo;the timeline for transactions to appear on Zillow varies, as it depends on each county&rsquo;s process,&rdquo; and that &ldquo;while a sale may be recorded on your county&rsquo;s website, it can take longer to display on Zillow.&rdquo; It names delays &ldquo;especially in smaller, more rural areas.&rdquo;<a class="fn" href="#fn4" id="fnref4-3" aria-label="Source 4, Zillow Help, Why is the most recent sale information missing?"><sup>4</sup></a></li>
+  <li><strong>It was never reported publicly.</strong> Zillow says it is &ldquo;unable to manually add sales data that has not been reported publicly.&rdquo;<a class="fn" href="#fn10" id="fnref10-1" aria-label="Source 10, Zillow Help, How does Zillow receive price history information?"><sup>10</sup></a> One shortcut exists: if the seller&rsquo;s agent has a Zillow profile, Zillow says the agent can add the sale to the property, and it shows up right away.<a class="fn" href="#fn4" id="fnref4-4" aria-label="Source 4, Zillow Help, Why is the most recent sale information missing?"><sup>4</sup></a></li>
+  <li><strong>It hasn&rsquo;t actually closed.</strong> A pending or contingent home has an accepted offer, not a sale. See <a href="/guides/zillow-pending-vs-contingent">pending vs. contingent on Zillow</a>.</li>
+  <li><strong>Your search is hiding it.</strong> A price range, a home type or a drawn boundary can leave a sale out. Clear the filters and look again.</li>
+</ul>
+
+<p>If you know a home sold and Zillow doesn&rsquo;t show it, check the county recorder&rsquo;s or assessor&rsquo;s website, or ask an agent to look it up in the MLS.</p>
+
+<h2 id="to-comps">5. How do you turn recently sold homes into sales comps?</h2>
+
+<p>Sales comps are closed sales of homes similar to the one you&rsquo;re pricing, close by and recent. Fannie Mae&rsquo;s appraisal requirements point the same way. Fannie Mae&rsquo;s Selling Guide says &ldquo;a minimum of three closed comparables must be reported in the sales comparison approach,&rdquo; and that &ldquo;comparable sales that have closed within the last 12 months should be used,&rdquo; while adding that &ldquo;the best and most appropriate comparable sales may not always be the most recent sales.&rdquo;<a class="fn" href="#fn11" id="fnref11-1" aria-label="Source 11, Fannie Mae Selling Guide B4-1.3-08, Comparable Sales"><sup>11</sup></a></p>
+
+<p>The Sold search above gets you the raw list. Turning it into comps means matching on property type, bedrooms, size and age, keeping a tight boundary, and comparing price per square foot. That full method is in <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>. To see your comps around the home on the map, read <a href="/guides/how-to-see-zillow-comps-on-a-map">how to see Zillow comps on a map</a>; for a newly built home, see <a href="/guides/new-construction-comps-zillow">new construction comps</a>.</p>
+
+<h2 id="caza">6. Where does Caza fit?</h2>
+
+<p>Caza&rsquo;s Sales comps does the Sold search part for you. From a listing, it opens Zillow&rsquo;s Recently Sold search with the map centered on that home, reads the sold homes that page already shows, filters them against the home, and lists the matches in a drawer on the right side of the page. The drawer can also offer to widen the search to a larger radius.<a class="fn" href="#fn5" id="fnref5-2" aria-label="Source 5, Caza Chrome extension 2.15.0"><sup>5</sup></a></p>
+
+<p>Caza works from the sales Zillow&rsquo;s page shows. A sale that is missing or has no price on Zillow won&rsquo;t appear with one in Caza either.</p>
+
+<h2 id="limits">What this guide can&rsquo;t tell you</h2>
+<ul>
+  <li>Every non-disclosure state, or how Zillow shows each sale there</li>
+  <li>How long a sale in your county takes to reach Zillow</li>
+  <li>What a specific home is worth</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<div class="gfaq">
+  <h3 id="faq-sold-prices">Does Zillow show sold prices?</h3>
+  <p>Often, but not everywhere. Each of the cards on the Recently Sold search we loaded (one city) showed a sold price. In non-disclosure states such as Texas, government offices can&rsquo;t force anyone to report a sale price, so a sold price may be missing on Zillow. There, an agent with MLS access is the best place to check.<a class="fn" href="#fn2" id="fnref2-6" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a><a class="fn fn-next" href="#fn3" id="fnref3-3" aria-label="Source 3, Texas REALTORS, Fact or Fiction: Must I report sales prices to the MLS?"><sup>3</sup></a></p>
+  <h3 id="faq-missing">Why can&rsquo;t I find a home I know just sold?</h3>
+  <p>Zillow says county sale data reaches it through a third-party provider on each county&rsquo;s own timeline, so a sale can appear on the county&rsquo;s website before it appears on Zillow. Also check that your filters and any drawn boundary include the home.<a class="fn" href="#fn4" id="fnref4-5" aria-label="Source 4, Zillow Help, Why is the most recent sale information missing?"><sup>4</sup></a></p>
+  <h3 id="faq-pending">Are pending homes included in Sold results?</h3>
+  <p>Not on the search we loaded: every card was tagged &ldquo;Sold&rdquo; with a sold date. A pending or contingent home has an accepted offer, not a closed sale, so don&rsquo;t count it as a sale. Use closed sales for comps.<a class="fn" href="#fn2" id="fnref2-7" aria-label="Source 2, Zillow Recently Sold search page"><sup>2</sup></a></p>
+  <h3 id="faq-fix">Can I fix a wrong sold price on Zillow?</h3>
+  <p>You can report it. On the property page, open the More menu, click Report problem with listing and choose Price/tax history. Zillow says it will verify the transaction and make corrections as needed.<a class="fn" href="#fn7" id="fnref7-3" aria-label="Source 7, Zillow Help, How do I report an incorrect sales record?"><sup>7</sup></a></p>
+  <h3 id="faq-comp">Is a Zillow sold price good enough for a comp?</h3>
+  <p>It&rsquo;s a starting point. Fannie Mae&rsquo;s appraisal requirements call for at least three closed comparables and say sales that closed within the last 12 months should be used. Verify each sale in the MLS or county records before relying on it.<a class="fn" href="#fn11" id="fnref11-2" aria-label="Source 11, Fannie Mae Selling Guide B4-1.3-08, Comparable Sales"><sup>11</sup></a></p>
+</div>
+
+<p>You don&rsquo;t need Caza for any of this. Zillow&rsquo;s Sold filter, a home&rsquo;s price history and a check in the MLS or county records cover it.</p>
+
+<p>Caza is not affiliated with or endorsed by Zillow, Fannie Mae or any MLS. This guide is general information, not appraisal, legal, tax, lending, financial or real estate advice, and nothing here promises a particular outcome. Verify sales locally, in the MLS or county records.</p>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <ol>
+    <li id="fn1">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/203523760-How-do-I-search-for-homes">&ldquo;How do I search for homes?&rdquo;</a> Updated Aug. 6, 2026. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref1-1">Back to text</a></li>
+    <li id="fn2">Zillow, <a href="https://www.zillow.com/newport-beach-ca/sold/">Recently Sold search page for Newport Beach, CA</a> (used as an example of the Sold search layout; no individual sales are quoted here). Viewed Dec. 22, 2026. <a class="fn-back" href="#fnref2-1">Back to text</a></li>
+    <li id="fn3">Texas REALTORS, <em>Texas REALTOR</em> magazine, <a href="https://www.texasrealestate.com/magazine/april-2023/fact-or-fiction-must-i-report-sales-prices-to-the-mls">&ldquo;Fact or Fiction: Must I report sales prices to the MLS?&rdquo;</a> Apr. 1, 2023. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref3-1">Back to text</a></li>
+    <li id="fn4">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/215602217-I-just-bought-my-home-Why-is-the-most-recent-sale-information-missing-from-Zillow">&ldquo;I just bought my home. Why is the most recent sale information missing from Zillow?&rdquo;</a> Updated Apr. 17, 2024. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref4-1">Back to text</a></li>
+    <li id="fn5">Caza Chrome extension, version 2.15.0, as shipped (Sales comps: Recently Sold search centered on the home, results drawer, widen option). Reviewed by Caza Dec. 22, 2026. Available on the <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk">Chrome Web Store</a>. <a class="fn-back" href="#fnref5-1">Back to text</a></li>
+    <li id="fn6">Zillow, <a href="https://www.zillow.com/learn/zillow-advanced-search/">&ldquo;How to Use Zillow to Find a Home You&rsquo;ll Love.&rdquo;</a> June 17, 2025. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref6-1">Back to text</a></li>
+    <li id="fn7">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/203345364-How-do-I-report-an-incorrect-sales-record">&ldquo;How do I report an incorrect sales record?&rdquo;</a> Updated Sept. 1, 2026. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref7-1">Back to text</a></li>
+    <li id="fn8">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/212564748-Where-does-Zillow-get-the-price-and-tax-history-data-for-my-home">&ldquo;Where does Zillow get the price and tax history data for my home?&rdquo;</a> Updated July 12, 2026. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref8-1">Back to text</a></li>
+    <li id="fn9">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/15630245172755-FAQ-Past-Sales-and-Active-Listing-Management">&ldquo;FAQ: Past Sales and Active Listing Management.&rdquo;</a> Updated June 17, 2025. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref9-1">Back to text</a></li>
+    <li id="fn10">Zillow Help Center, <a href="https://zillow.zendesk.com/hc/en-us/articles/214908558-How-does-Zillow-receive-price-history-information">&ldquo;How does Zillow receive price history information?&rdquo;</a> Updated Apr. 29, 2024. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref10-1">Back to text</a></li>
+    <li id="fn11">Fannie Mae, <a href="https://selling-guide.fanniemae.com/sel/b4-1.3-08/comparable-sales"><em>Selling Guide</em>, B4-1.3-08, &ldquo;Comparable Sales&rdquo;</a> (06/04/2025). Guide published Dec. 9, 2026. Accessed Dec. 22, 2026. <a class="fn-back" href="#fnref11-1">Back to text</a></li>
+  </ol>
+</section>
+
+      <div class="post-cta">
+        <p><strong>Caza shows saves, views, days on market and sales comps on Zillow.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-how-to-see-recently-sold-homes-on-zillow" class="btn">Try Caza</a>
+      </div>
+      <div class="related">
+        <h3>Related guides</h3>
+        <p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow</a></p>
+        <p><a href="/blog">All guides</a> &middot; <a href="/tools">Free calculators</a></p>
+      </div>
+    </article>
+    <a class="back" href="/blog">Back to all guides</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>Demand, comps and investor numbers for Zillow listings. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/#features">Features</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/blog#renters">For renters</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms of sale</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="mailto:gus@usecaza.com">Contact</a>
+      <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script src="/m.js?v=20261217a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>
