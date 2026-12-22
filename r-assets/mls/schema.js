@@ -14,7 +14,7 @@
  *  - `toAgentProjection()` — render-time Agent Mode (UI + PDF only; xlsx/share ignore it).
  *  - `fromSampleParsed()` — adapter for sample-report-parsed.json (percent → fraction etc.).
  */
-import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS } from './redact.js';
+import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS, stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, mentionsPrivateRemarks } from './redact.js';
 
 export const SCHEMA_VERSION = 2;
 export const ARCHETYPES = ['single_property', 'multi_listing', 'cma', 'market_stats'];
@@ -401,12 +401,16 @@ function projectListingClient(l, tier2, overrides) {
     carrying_costs: clone(n.carrying_costs),
     regional_fields: n.regional_fields.filter((f) => f.client_visible).map((f) => ({ ...f })),
     sale_terms: tier2.sale_terms && n.sale_terms ? { ...n.sale_terms } : null,
-    public_remarks: n.public_remarks,
-    feature_bullets: [...n.feature_bullets],
+    // Private-remarks content never reaches client views (see redact.js PRIVATE_REMARKS_REF).
+    public_remarks: stripPrivateRemarksText(n.public_remarks),
+    feature_bullets: stripPrivateRemarksList([...n.feature_bullets]),
     photo: n.photo ? { ...n.photo } : null, // listing photos are public MLS marketing media (client-safe)
+    // Agent NAMES follow the same Tier 2 switch as their phone/email: with agent_contacts off (the client default) only
+    // the brokerage/office names stay (the MLS "Listing courtesy of <office>" attribution); the MLS disclaimer footer is
+    // rendered from source.mls_name and is unaffected.
     attribution: {
-      listing_agent: n.attribution.listing_agent, listing_office: n.attribution.listing_office,
-      buyer_agent: n.attribution.buyer_agent, buyer_office: n.attribution.buyer_office,
+      listing_agent: tier2.agent_contacts ? n.attribution.listing_agent : null, listing_office: n.attribution.listing_office,
+      buyer_agent: tier2.agent_contacts ? n.attribution.buyer_agent : null, buyer_office: n.attribution.buyer_office,
       ...(tier2.agent_contacts ? { listing_agent_phone: n.attribution.listing_agent_phone, listing_agent_email: n.attribution.listing_agent_email } : {}),
     },
     // agent_only: intentionally absent (Tier 1). Not null — absent, so share validators can reject the key.
@@ -452,7 +456,7 @@ export function toClientProjection(report) {
     created_at: report.created_at,
     title: titleMasked.text,
     archetype: report.archetype,
-    source: normalizeSource(report.source || {}),
+    source: clientSource(normalizeSource(report.source || {})),
     listings,
     cma,
     market: blocks.market,
@@ -473,7 +477,7 @@ export function toClientProjection(report) {
     // v2 allow-list entries (V2-PLAN §1 "Client-safe? Yes" rows). File names / hashes are stripped from sources[].
     sources: (Array.isArray(report.sources) && report.sources.length ? report.sources : [report.source || {}]).map((s) => {
       const n = normalizeSource(s || {});
-      return { input_class: n.input_class, page_count: n.page_count, row_count: n.row_count, mls_platform: n.mls_platform, mls_name: n.mls_name, report_type_label: n.report_type_label };
+      return { input_class: n.input_class, page_count: n.page_count, row_count: n.row_count, mls_platform: n.mls_platform, mls_name: n.mls_name, report_type_label: clientReportTypeLabel(n.report_type_label) };
     }),
     commentary,
     tour: report.tour && Array.isArray(report.tour.order) ? {
@@ -516,10 +520,15 @@ function projectCommentary(c, overrides, events) {
     if (!t) return '';
     const r = maskText(t, { listing_uid: 'report', field_path: `commentary.bullets.${i}`, overrides });
     events.push(...r.events);
-    return r.text;
+    return mentionsPrivateRemarks(r.text) ? '' : r.text;
   });
   if (!bullets.some(Boolean)) return null;
   return { bullets, source: oneOf(c.source, ['manual', 'ai_draft', 'ai_edited', 'auto_draft'], 'manual'), updated_at: str(c.updated_at, 40), grounded: c.grounded === true };
+}
+
+/** Client views: MLS agent-export prefixes ("AGENT FULL:" etc.) are dropped from the report type label. */
+function clientSource(src) {
+  return { ...src, report_type_label: clientReportTypeLabel(src.report_type_label) };
 }
 
 /** Agent Mode (render-time only: compiler UI + PDF). Full data, unmasked, agent_only kept. */

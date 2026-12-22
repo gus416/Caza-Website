@@ -4,7 +4,7 @@
  * Layer 1 of the 3-layer redaction: the share body is built ONLY from toClientProjection() output that has passed
  * assertClientSafe(), and then rebuilt again here from an explicit allow-list (SHARE_CONTRACT v1, mirrored — but
  * written separately — by supabase/functions/share-report/schema.ts with additionalProperties:false at every level).
- * Never included: agent_only, sale_terms, listing agent phone/email, cma.prepared_for (all Tier 1/Tier 2), source file
+ * Never included: agent_only, sale_terms, listing agent phone/email, listing/buyer agent NAMES (offices stay), cma.prepared_for (all Tier 1/Tier 2), source file
  * names, provenance, flags, edited fields, merge conflicts, source_index, owner tokens.
  * Images never travel inside the payload: photos/logo/headshot become `{asset:n}` references, uploaded separately as
  * JPEG/PNG/WebP bytes (≤ 300 KB, ≤ 40 per report).
@@ -13,6 +13,7 @@
  * for the shared views (mls/views/*).
  */
 import { normalizeListing, assertClientSafe, STATUSES, PROPERTY_TYPES } from './schema.js';
+import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel } from './redact.js';
 import { THEMES } from './themes.js';
 import { normalizeCommentary, hasCommentary } from './commentary.js';
 
@@ -79,7 +80,9 @@ function shareListing(l, assets, includePhotos) {
     public_remarks: s(l.public_remarks, 4000),
     feature_bullets: (l.feature_bullets || []).map((b) => s(b, 160)).filter(Boolean).slice(0, 4),
     photo,
-    attribution: { listing_agent: s(l.attribution?.listing_agent, 120), listing_office: s(l.attribution?.listing_office, 120), buyer_agent: s(l.attribution?.buyer_agent, 120), buyer_office: s(l.attribution?.buyer_office, 120) },
+    // Agent names are never shared: a share link is always a client link with agent contacts hidden (the viewer renders
+    // with tier2_visible.agent_contacts:false, and share-report nulls these two keys server-side too). Offices stay.
+    attribution: { listing_agent: null, listing_office: s(l.attribution?.listing_office, 120), buyer_agent: null, buyer_office: s(l.attribution?.buyer_office, 120) },
   };
 }
 
@@ -155,13 +158,16 @@ export function fromSharePayload(payload, assetUrls = {}) {
     const u = url(l.photo);
     if (u) nl.photo = { data_url: u, mime: 'image/jpeg', width: l.photo.width ?? null, height: l.photo.height ?? null, bytes: null, source: 'pdf', source_file: null, page: null, object_id: null };
     nl.origin = l.origin || 'mls';
+    // Defense in depth for links published before the client projection dropped private-remarks content.
+    nl.public_remarks = stripPrivateRemarksText(nl.public_remarks);
+    nl.feature_bullets = stripPrivateRemarksList(nl.feature_bullets);
     return nl;
   });
   return {
     schema_version: 2, id: 'shared', created_at: payload.compiled_on || null, title: payload.title, archetype: payload.archetype,
-    source: { file_name: '', file_sha256: '', input_class: 'csv', page_count: null, row_count: null, mls_platform: null, mls_name: payload.mls_name, report_type_label: payload.report_type_label, audience: 'client', printed_at: null },
+    source: { file_name: '', file_sha256: '', input_class: 'csv', page_count: null, row_count: null, mls_platform: null, mls_name: payload.mls_name, report_type_label: clientReportTypeLabel(payload.report_type_label), audience: 'client', printed_at: null },
     listings, cma: payload.cma ? { ...payload.cma, adjustments: [], prepared_for: null } : null, market: null,
-    commentary: payload.commentary ? { ...payload.commentary, source: 'manual', updated_at: null } : null,
+    commentary: payload.commentary ? { ...payload.commentary, bullets: stripPrivateRemarksList(payload.commentary.bullets || []), source: 'manual', updated_at: null } : null,
     tour: payload.tour ? { order: payload.tour.order, order_source: 'manual' } : null,
     redaction: { mode: 'client', tier2_visible: { sale_terms: false, agent_contacts: false, prepared_for: false }, events: [], reviewed_at: null, overrides: [] },
     compliance: [], extraction: { groups: [], model: null, billable_pages: 0 }, branding_overrides: null,

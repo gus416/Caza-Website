@@ -1,6 +1,7 @@
 /**
- * mls/views/multi-listing.js — multi-listing archetype (SPEC §4.1): brand header · KPI bar ·
- * map slot + sortable comp table · detail drawer per row · optional one-page-per-property appendix.
+ * mls/views/multi-listing.js — multi-listing archetype (SPEC §4.1): editorial masthead · Broker's Take · KPI strip ·
+ * listings section (status filter + Table | Cards toggle, full-width map band, sortable comp table with a detail drawer per
+ * row, or luxury property cards) · single footer · optional one-page-per-property appendix.
  * Shared by compiler (screen) and report-print (PDF). DOM-safe: no HTML-string sinks.
  */
 import { el } from './dom.js';
@@ -12,7 +13,8 @@ import { filterByGroups } from '../status-style.js';
 import { statusLegend } from './legend.js';
 import { cmaBlock, addSubjectCard } from './cma.js';
 import { commentaryBlock } from './commentary.js';
-import { tourCards } from './tour.js';
+import { tourCards, feedbackControls } from './tour.js';
+import { stopNumber } from '../tour.js';
 
 const bedsBaths = (l) => (l.beds == null && l.baths_total == null ? null : `${l.beds ?? '—'} / ${l.baths_total ?? '—'}`);
 
@@ -95,7 +97,10 @@ export function kpiBar(doc, listings, view = { propertyMode: 'multifamily', inve
       if (s.median_grm != null) tiles.push(['Median GRM', fmtRatio(s.median_grm)]);
     }
   }
-  return el(doc, 'section', { class: `kpi-bar kpi-${view.propertyMode}${view.investor ? ' kpi-investor' : ''}` }, tiles.map(([k, v]) => el(doc, 'div', { class: 'kpi' }, el(doc, 'div', { class: 'kpi-value', text: v }), el(doc, 'div', { class: 'kpi-label', text: k }))));
+  const PRIMARY = new Set(['Median price', 'Median $/SqFt']);
+  return el(doc, 'section', { class: `kpi-bar kpi-${view.propertyMode}${view.investor ? ' kpi-investor' : ''}`, dataset: { count: String(tiles.length) }, 'aria-label': 'Market summary' },
+    tiles.map(([k, v]) => el(doc, 'div', { class: `kpi${PRIMARY.has(k) ? ' primary' : ''}${v === '—' ? ' empty' : ''}` },
+      el(doc, 'div', { class: 'kpi-label', text: k }), el(doc, 'div', { class: 'kpi-value', text: v }))));
 }
 
 export function sortListings(listings, sort) {
@@ -183,11 +188,74 @@ export function v2Blocks(doc, report, ctx) {
   };
 }
 
+/** Four spec chips per card: investor multifamily → units · $/unit · cap · SqFt; otherwise bd · ba · SqFt · $/SqFt. */
+const cardSpecs = (l, d, view) => {
+  const out = [];
+  if (view.investor && view.propertyMode === 'multifamily') {
+    if (d.units != null) out.push(`${fmtNum(d.units)} units`);
+    if (d.price_per_unit != null) out.push(`${fmtUSD(d.price_per_unit)} / unit`);
+    if (d.implied_cap_rate != null) out.push(`Cap ${fmtPct(d.implied_cap_rate)}`);
+    else if (d.implied_grm != null) out.push(`GRM ${fmtRatio(d.implied_grm)}`);
+    if (l.sqft != null) out.push(`${fmtNum(l.sqft)} SqFt`);
+    return out;
+  }
+  if (l.beds != null) out.push(`${fmtNum(l.beds)} bd`);
+  if (l.baths_total != null) out.push(`${fmtNum(l.baths_total, l.baths_total % 1 ? 1 : 0)} ba`);
+  if (l.sqft != null) out.push(`${fmtNum(l.sqft)} SqFt`);
+  if (d.price_per_sqft != null) out.push(`${fmtUSD(d.price_per_sqft)} / SqFt`);
+  if (view.investor && d.implied_cap_rate != null) out.push(`Cap ${fmtPct(d.implied_cap_rate)}`);
+  return out.slice(0, 5);
+};
+
+/**
+ * Luxury property cards (screen only): large 16:10 photo, status badge, pin number (or tour stop), price, address,
+ * spec chips; Love / Maybe / Pass + note when Buyer Tour feedback is on. Cards carry data-uid like table rows, so the
+ * status filter and pin ↔ listing selection work the same way.
+ */
+export function propertyCards(doc, listings, ctx) {
+  const view = ctx.view || resolveView({ listings });
+  const tour = ctx.tourOn ? ctx.tour : null;
+  const fbOn = !!(tour && ctx.tourUi && ctx.tourUi.onFeedback);
+  return el(doc, 'div', { class: 'prop-grid', role: 'list' }, listings.map((l) => {
+    const d = deriveMetrics(l);
+    const n = tour ? stopNumber(tour, l.uid) : null;
+    const fb = fbOn ? (ctx.tourUi.feedback && ctx.tourUi.feedback[l.uid]) || {} : null;
+    return el(doc, 'article', {
+      class: ['prop-card', ctx.selectedUid === l.uid ? 'selected' : '', fb && fb.choice ? `fb-${fb.choice}` : ''].filter(Boolean).join(' '),
+      dataset: { uid: l.uid }, tabindex: '0', role: 'listitem', 'aria-label': `${displayAddress(l.address) || 'Listing'}, ${fmtUSD(d.price_basis)}`,
+      on: {
+        click: (e) => { const t = e && e.target; if (t && t.closest && ['.fb-wrap', 'a', 'button', 'textarea'].some((q) => t.closest(q))) return; ctx.onRowClick && ctx.onRowClick(l.uid); },
+        keydown: (e) => { if (e && (e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault && e.preventDefault(); ctx.onRowClick && ctx.onRowClick(l.uid); } },
+        mouseenter: () => ctx.onRowHover && ctx.onRowHover(l.uid),
+        mouseleave: () => ctx.onRowHover && ctx.onRowHover(null),
+      },
+    },
+    el(doc, 'div', { class: 'prop-media' },
+      listingThumb(doc, l, { cls: 'prop-photo' }),
+      el(doc, 'span', { class: `prop-pin${n != null ? ' stop' : ''}`, 'aria-label': n != null ? `Stop ${n}` : `Listing ${l.index}`, text: String(n != null ? n : l.index) }),
+      statusChip(doc, l.status)),
+    el(doc, 'div', { class: 'prop-body' },
+      el(doc, 'div', { class: 'prop-price', text: fmtUSD(d.price_basis) }),
+      el(doc, 'h3', { class: 'prop-addr', text: displayAddress(l.address) || '(no address)' }),
+      el(doc, 'div', { class: 'prop-city', text: cityStateZip(l.address) }),
+      el(doc, 'ul', { class: 'prop-specs' }, cardSpecs(l, d, view).map((t) => el(doc, 'li', { text: t }))),
+      fbOn ? feedbackControls(doc, l, fb, { ...ctx.tourUi }) : null));
+  }));
+}
+
+/** "Table | Cards" segmented control (client-side choice only). */
+export function listingViewToggle(doc, current, onChange) {
+  const btn = (v, label) => el(doc, 'button', { type: 'button', class: `view-btn${current === v ? ' on' : ''}`, 'aria-pressed': current === v ? 'true' : 'false', dataset: { view: v }, text: label,
+    on: { click: () => { if (current !== v) onChange(v); } } });
+  return el(doc, 'div', { class: 'view-toggle', role: 'group', 'aria-label': 'Listing layout' }, btn('table', 'Table'), btn('cards', 'Cards'));
+}
+
 /**
  * Full multi-listing view.
  * @param {Document} doc
  * @param {object} report projection (client or agent)
- * @param {object} ctx {mode, branding, compiledDate, tier, print, appendix, sort, selectedUid, handlers..., mapNode, + v2Blocks ctx}
+ * @param {object} ctx {mode, branding, compiledDate, tier, print, appendix, sort, selectedUid, handlers..., mapNode, + v2Blocks ctx,
+ *                      listingView:'table'|'cards', onListingView(v) (offered only when photos exist), footerNote}
  */
 export function renderMultiListing(doc, report, ctx0) {
   const ctx = { ...ctx0, view: ctx0.view || resolveView(report) };
@@ -196,20 +264,40 @@ export function renderMultiListing(doc, report, ctx0) {
   const shown = filtered.slice(0, 500);
   const blocks = v2Blocks(doc, report, ctx);
   const tourOn = !!(ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length);
+  const photos = listings.some((l) => l.photo);
+  const cards = !ctx.print && photos && ctx.listingView === 'cards';
+  const toggle = !ctx.print && photos && typeof ctx.onListingView === 'function' ? listingViewToggle(doc, cards ? 'cards' : 'table', ctx.onListingView) : null;
   const legend = ctx.palette ? statusLegend(doc, report.listings, ctx.palette, { filter: ctx.statusFilter, onToggle: ctx.onToggleStatus, print: ctx.print }) : null;
-  const toolbar = legend || ctx.toolbarExtra ? el(doc, 'div', { class: 'report-toolbar' }, legend, el(doc, 'div', { class: 'spacer' }), ctx.toolbarExtra || null) : null;
-  const left = tourOn && !ctx.print ? tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name }) : compTable(doc, shown, ctx);
-  return el(doc, 'div', { class: `report-view multi-listing mode-${ctx.mode} property-${ctx.view.propertyMode}${ctx.view.investor ? ' investor-on' : ' investor-off'}${tourOn ? ' tour-on' : ''}`, dataset: { propertyMode: ctx.view.propertyMode, investor: ctx.view.investor ? 'on' : 'off' } },
+  let pane;
+  if (tourOn && !ctx.print) {
+    const byUid = new Map(report.listings.map((l) => [l.uid, l]));
+    pane = cards ? propertyCards(doc, ctx.tour.order.map((u) => byUid.get(u)).filter(Boolean), { ...ctx, tourOn: true })
+      : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name }));
+  } else {
+    pane = cards ? propertyCards(doc, shown, ctx) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
+  }
+  const count = filtered.length === listings.length ? `${listings.length} listing${listings.length === 1 ? '' : 's'}` : `${filtered.length} of ${listings.length} listings shown`;
+  const mapBand = ctx.print ? (ctx.mapNode ? el(doc, 'div', { class: 'map-band print-map' }, ctx.mapNode) : null)
+    : el(doc, 'div', { class: 'map-band' },
+      el(doc, 'div', { class: 'split-map map-slot' }, ctx.mapNode || null),
+      ctx.palette ? el(doc, 'div', { class: 'map-legend', 'aria-hidden': 'true' }, statusLegend(doc, [...report.listings.filter((l) => l.role === 'subject'), ...filtered], ctx.palette, { print: true })) : null);
+  return el(doc, 'div', { class: `report-view multi-listing mode-${ctx.mode} property-${ctx.view.propertyMode}${ctx.view.investor ? ' investor-on' : ' investor-off'}${tourOn ? ' tour-on' : ''}${cards ? ' listing-cards' : ' listing-table'}`, dataset: { propertyMode: ctx.view.propertyMode, investor: ctx.view.investor ? 'on' : 'off' } },
     brandHeader(doc, report, ctx),
     blocks.take,
     kpiBar(doc, filtered, ctx.view), // KPIs follow the status filter (visible listings only)
     blocks.cma,
     listings.length > 500 ? el(doc, 'div', { class: 'notice', text: `Showing the first 500 of ${listings.length} listings. The Excel export includes all of them.` }) : null,
-    toolbar,
-    el(doc, 'div', { class: ctx.print ? 'print-map-table' : 'split' },
-      el(doc, 'div', { class: `split-table${tourOn && !ctx.print ? ' tour-pane' : ''}` }, left),
-      el(doc, 'div', { class: 'split-map map-slot' }, ctx.mapNode || null)),
-    tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, orderSource: ctx.tour.order_source }) : null,
+    el(doc, 'section', { class: 'listings-section' },
+      el(doc, 'div', { class: 'section-head' },
+        el(doc, 'div', { class: 'section-heading' },
+          el(doc, 'div', { class: 'section-eyebrow', text: tourOn ? 'Buyer tour' : 'The comparables' }),
+          el(doc, 'h2', { class: 'section-title', text: tourOn ? 'Your tour, stop by stop' : 'Comparable properties' }),
+          el(doc, 'div', { class: 'section-sub', text: count })),
+        toggle || ctx.toolbarExtra ? el(doc, 'div', { class: 'section-actions' }, toggle, ctx.toolbarExtra || null) : null),
+      legend ? el(doc, 'div', { class: 'report-toolbar' }, legend) : null,
+      mapBand,
+      pane,
+      tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, orderSource: ctx.tour.order_source }) : null),
     ctx.print && ctx.appendix ? el(doc, 'section', { class: 'appendix' },
       shown.map((l) => el(doc, 'div', { class: 'appendix-page' }, listingCard(doc, l, { ...ctx, showFlags: false })))) : null,
     brandFooter(doc, report, ctx));

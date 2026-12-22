@@ -27,7 +27,7 @@ const SLUG_RE = /^[0-9A-Za-z]{22}$/;
 const CK_KEY = 'caza_r_client_key';
 
 const $app = document.getElementById('app');
-const state = { slug: null, data: null, report: null, branding: null, map: null, filter: new Set(), showTour: true, feedback: {}, selected: null, sentEvents: new Set() };
+const state = { slug: null, data: null, report: null, branding: null, map: null, filter: new Set(), showTour: true, feedback: {}, selected: null, sentEvents: new Set(), listingView: 'table', expiry: '' };
 
 function slugFromUrl() {
   const m = /^\/r\/([0-9A-Za-z]{22})\/?$/.exec(location.pathname);
@@ -115,6 +115,9 @@ function render() {
     tourMode, tour: rep.tour,
     tourUi: { feedback: state.feedback, onFeedback: saveFeedback, onOpenMaps: (uid) => track('maps_click', uid), brokerName: state.branding.name },
     toolbarExtra: toggle,
+    // Table | Cards (offered only when the report has photos; client-side choice, nothing sent to the server)
+    listingView: state.listingView, onListingView: (v) => { state.listingView = v === 'cards' ? 'cards' : 'table'; render(); },
+    footerNote: state.expiry,
     selectedUid: state.selected,
     onRowClick: (uid) => { select(uid, false); track('listing_click', uid); },
     onRowHover: (uid) => state.map && state.map.highlight(uid),
@@ -137,16 +140,22 @@ function render() {
       onHover: () => {},
       onFallback: (a) => { state.map = a; },
     });
+    if (state.selected && state.map) state.map.highlight(state.selected);
+    // The full-width band settles after fonts/images load → let the map re-measure and re-fit once layout is final.
+    requestAnimationFrame(() => { if (state.map && state.map.resize) state.map.resize(); });
   }
-  for (const img of node.querySelectorAll('img.thumb, img.tour-photo, img.hero-photo')) img.addEventListener('click', () => { const uid = img.closest('[data-uid]')?.getAttribute('data-uid'); if (uid) track('photo_open', uid); });
+  for (const img of node.querySelectorAll('img.thumb, img.tour-photo, img.hero-photo, img.prop-photo')) img.addEventListener('click', () => { const uid = img.closest('[data-uid]')?.getAttribute('data-uid'); if (uid) track('photo_open', uid); });
 }
+
+const LISTING_SEL = '.comp-row, .prop-card, .tour-card';
 
 function select(uid, fromMap) {
   state.selected = state.selected === uid && !fromMap ? null : uid;
-  for (const tr of document.querySelectorAll('.comp-row')) tr.classList.toggle('selected', tr.getAttribute('data-uid') === state.selected);
+  for (const n of document.querySelectorAll(LISTING_SEL)) n.classList.toggle('selected', n.getAttribute('data-uid') === state.selected);
   for (const tr of document.querySelectorAll('.detail-row')) tr.hidden = tr.getAttribute('data-detail-for') !== state.selected;
-  if (state.selected && state.map && !fromMap) state.map.select(state.selected);
-  if (fromMap) document.querySelector(`[data-uid="${CSS.escape(uid)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (state.map) { if (state.selected && !fromMap) state.map.select(state.selected); else if (!state.selected) state.map.highlight(null); }
+  // Pin click → bring its row / card into view (never the pin itself, which also carries data-uid).
+  if (fromMap) document.querySelector(`:is(${LISTING_SEL})[data-uid="${CSS.escape(uid)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 async function boot() {
@@ -163,7 +172,7 @@ async function boot() {
   state.branding = brandingFromShare(res.body.branding, urls);
   for (const f of res.body.feedback || []) if (f && typeof f.listing_uid === 'string') state.feedback[f.listing_uid] = { choice: f.choice || null, note: typeof f.note === 'string' ? f.note : '' };
   document.title = `${state.report.title} · ${state.branding.name || 'Client report'}`;
-  if (res.body.expires_at) document.getElementById('viewer-expiry').textContent = `Link valid until ${new Date(res.body.expires_at).toLocaleDateString()}`;
+  if (res.body.expires_at) state.expiry = `Link valid until ${new Date(res.body.expires_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}`;
   render();
 }
 

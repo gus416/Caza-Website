@@ -1,36 +1,44 @@
 /*
- * print-core.css — shared report look for compiler.html (screen) and report-print.html (Print → PDF).
+ * print-core.css — shared report look for compiler.html (screen), report-print.html (Print → PDF) and the share viewer.
+ * Editorial brokerage-report system (v2.16 redesign): masthead · Broker's Take note · one KPI strip · listings section
+ * (filter + Table | Cards, full-width map band, comparison table or property cards) · ONE footer.
  * Letter portrait, 0.5in margins, break-inside: avoid on cards + rows, repeating table header.
  * Theme + brand colors arrive as CSS variables (mls/themes.js → --th-*, --brand-*), so switching themes needs no re-render.
- * Fonts: packaged Inter + Outfit (fonts/, OFL) and a system serif stack for editorial titles. Nothing remote.
+ * Fonts: packaged Inter + Outfit + Newsreader (fonts/, OFL). Nothing remote.
  */
 @font-face { font-family: "Caza Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("fonts/Inter-latin-wght400-600.woff2") format("woff2"); }
 @font-face { font-family: "Caza Outfit"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("fonts/Outfit-latin-wght600-700.woff2") format("woff2"); }
+@font-face { font-family: "Caza Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("fonts/Newsreader-latin-wght400-600.woff2") format("woff2"); }
 
 :root {
   --brand-primary: #0D1430;
   --brand-accent: #FF6F0C;
   --brand-on-primary: #FFFFFF;
   --brand-on-accent: #0D1430;
-  --ink: #0F172A;
-  --muted: #5B6475;
-  --line: #E3E7EE;
-  --tint: #F1F4F8;
+  --ink: #121722;
+  --muted: #5C6270;
+  --line: #E4E3DE;
+  --tint: #F2F2EE;
   --verify: #B45309;
   --agent-red: #B91C1C;
   /* theme surfaces (defaults = CAZA standard) */
   --th-header: #0D1430;
   --th-header-ink: #FFFFFF;
   --th-rule: #FF6F0C;
-  --th-canvas: #F6F7F9;
+  --th-canvas: #F5F5F2;
   --th-surface: #FFFFFF;
-  --th-tint: #F1F4F8;
+  --th-tint: #F2F2EE;
+  --th-paper: #FBFAF7;
   --th-pin: #0D1430;
   --th-logo-plate: #FFFFFF;
   --th-title-font: "Caza Outfit", "Caza Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font: "Caza Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-num: "Caza Outfit", "Caza Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --radius: 10px;
+  --font-num: "Caza Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-1: 0 1px 2px rgba(16, 20, 30, 0.04), 0 1px 3px rgba(16, 20, 30, 0.05);
+  --shadow-2: 0 2px 6px rgba(16, 20, 30, 0.05), 0 12px 28px rgba(16, 20, 30, 0.08);
+  --hairline: color-mix(in srgb, var(--line) 85%, transparent);
 }
 
 @page { size: letter portrait; margin: 0.5in; }
@@ -42,79 +50,161 @@ body.print-page { margin: 0; font: 9.5pt/1.45 var(--font); color: var(--ink); ba
 .report-view { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* Tabular lining numerals everywhere numbers line up */
-.kpi-value, .comp-table td, .comp-table th, .kv dd, .hero-price, .rent-roll, .agent-contact, .popup-stats, .upside-label, .pin-badge {
+.kpi-value, .comp-table td, .comp-table th, .kv dd, .hero-price, .rent-roll, .agent-contact, .popup-stats, .upside-label, .pin-badge, .prop-price, .prop-specs, .section-sub, .prop-pin {
   font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-/* ---------------------------------------------------------------- Report cover bar */
+/* ---------------------------------------------------------------- Masthead (editorial cover) */
 .brand-header {
-  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo agent" "title title";
+  gap: 26px 32px; align-items: center;
   background: var(--th-header); color: var(--th-header-ink);
-  padding: 18px 22px 20px; border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
+  padding: 30px 40px 34px; border-radius: var(--radius); margin-bottom: 20px; overflow: hidden;
 }
-.brand-header::after { /* accent hairline */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--th-rule);
+.brand-header.no-logo { grid-template-areas: "title agent"; align-items: end; }
+.brand-header.no-agent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "title"; }
+.brand-header.no-logo.no-agent { grid-template-areas: "title"; }
+.brand-header::after { /* architectural accent bar along the bottom edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--th-rule);
 }
-.brand-header.no-logo { grid-template-columns: minmax(0, 1fr) auto; }
-.brand-header.no-agent { grid-template-columns: auto minmax(0, 1fr); }
-.brand-header.no-logo.no-agent { grid-template-columns: minmax(0, 1fr); }
-[data-theme="monochrome"]:not([data-header="dark"]) .brand-header { border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
-[data-theme="monochrome"]:not([data-header="dark"]) .brand-header::after { height: 1px; }
-.brand-logo-plate { display: flex; align-items: center; justify-content: center; height: 60px; min-width: 60px; max-width: 200px; padding: 8px 12px; border-radius: 6px; background: var(--th-logo-plate); }
-.brand-logo { display: block; max-height: 44px; max-width: 176px; object-fit: contain; }
-.brand-title { min-width: 0; }
-.report-eyebrow { font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--th-rule); margin-bottom: 4px; }
-[data-theme="monochrome"]:not([data-header="dark"]) .report-eyebrow { color: var(--muted); }
-.report-title { margin: 0; font-family: var(--th-title-font); font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: 0.002em; overflow-wrap: anywhere; }
-.report-sub { margin-top: 5px; font-size: 11.5px; opacity: 0.72; letter-spacing: 0.01em; }
-.brand-agent { display: flex; gap: 14px; align-items: center; text-align: right; padding-left: 20px; border-left: 1px solid color-mix(in srgb, var(--th-header-ink) 18%, transparent); min-width: 0; }
-.brand-agent-text { display: grid; gap: 1px; font-size: 11px; line-height: 1.4; }
-.agent-name { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
-.agent-title { font-size: 10.5px; opacity: 0.72; }
-.agent-brokerage { font-size: 11px; font-weight: 500; margin-top: 3px; }
-.agent-contact, .agent-web { font-size: 10.5px; opacity: 0.82; white-space: nowrap; }
-.brand-photo-ring { flex: 0 0 auto; width: 66px; height: 66px; border-radius: 50%; padding: 2px; background: var(--th-rule); }
+.brand-logo-plate { grid-area: logo; justify-self: start; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 260px; padding: 10px 14px; border-radius: 6px; background: var(--th-logo-plate); }
+.brand-logo { display: block; max-height: 50px; max-width: 232px; object-fit: contain; }
+.brand-title { grid-area: title; min-width: 0; position: relative; }
+.brand-header.has-logo .brand-title, .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--th-header-ink) 16%, transparent); }
+.brand-header.has-logo .brand-title::before, .brand-header.has-agent:not(.no-logo) .brand-title::before { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 2px; background: var(--th-rule); }
+.report-eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--th-eyebrow, var(--th-rule)); margin-bottom: 10px; }
+.report-title { margin: 0; font-family: var(--th-title-font); font-size: clamp(30px, 3.3vw, 44px); font-weight: 500; line-height: 1.08; letter-spacing: -0.012em; overflow-wrap: anywhere; font-optical-sizing: auto; }
+.report-sub { margin-top: 12px; font-size: 12.5px; opacity: 0.72; letter-spacing: 0.01em; }
+/* agent card (right) */
+.brand-agent { grid-area: agent; justify-self: end; display: flex; gap: 16px; align-items: center; text-align: left; min-width: 0; }
+.brand-agent-text { display: grid; gap: 2px; font-size: 12px; line-height: 1.4; min-width: 0; }
+.agent-name { font-family: var(--th-title-font); font-size: 19px; font-weight: 600; letter-spacing: 0.002em; line-height: 1.2; }
+.agent-title { font-size: 11.5px; opacity: 0.72; }
+.agent-brokerage { font-size: 12px; font-weight: 600; margin-top: 4px; letter-spacing: 0.01em; }
+.agent-contact, .agent-web { font-size: 11.5px; opacity: 0.8; white-space: nowrap; }
+.brand-photo-ring { flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; padding: 2px; background: var(--th-rule); }
 .brand-photo { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--th-header); background: var(--th-header); }
+.brand-avatar { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-family: var(--th-title-font); font-size: 22px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--th-header-ink); background: color-mix(in srgb, var(--th-header-ink) 10%, var(--th-header)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--th-rule) 70%, transparent); }
 .mode-banner.agent { grid-column: 1 / -1; background: var(--agent-red); color: #fff; font-weight: 700; font-size: 11px; padding: 5px 10px; border-radius: 5px; text-align: center; letter-spacing: 0.04em; }
 
-/* ---------------------------------------------------------------- KPI cards */
-.kpi-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 0 0 14px; }
-.kpi { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; background: var(--th-surface); border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px 11px; break-inside: avoid; }
-.kpi::before { content: ""; position: absolute; left: -1px; top: 13px; width: 2px; height: 15px; background: var(--brand-accent); border-radius: 0 2px 2px 0; }
-.kpi-value { font-family: var(--font-num); font-size: 19px; font-weight: 600; letter-spacing: -0.005em; color: var(--ink); white-space: nowrap; }
-.kpi-label { color: var(--muted); font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ---------------------------------------------------------------- Header style: Light / Print-Friendly (any theme)
+ * Brand Studio "Header style" → data-header="light" on the root (compiler, report-print, share viewer).
+ * Warm off-white editorial paper, a fine border and the theme's accent rule; the logo sits directly on the paper with
+ * NO plate, sticker or pill box behind it (transparent), so dark brokerage logos print crisp and the cover saves toner.
+ * Dark Banner (data-header="dark") keeps the architectural band, with a white plate for dark logos. */
+[data-header="light"] .brand-header { background: var(--th-header); color: var(--th-header-ink); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+[data-header="light"] .brand-header::after { height: 0; }
+[data-header="light"] .brand-logo-plate { background: transparent; padding: 0; border-radius: 0; box-shadow: none; min-width: 0; justify-content: flex-start; }
+[data-header="light"] .brand-logo { max-height: 58px; max-width: 250px; }
+[data-header="light"] .report-sub, [data-header="light"] .agent-title, [data-header="light"] .agent-contact, [data-header="light"] .agent-web { color: var(--muted); opacity: 1; }
+[data-header="light"] .brand-header.has-logo .brand-title, [data-header="light"] .brand-header.has-agent:not(.no-logo) .brand-title { border-top-color: var(--line); }
+[data-header="light"] .brand-photo-ring { background: color-mix(in srgb, var(--th-rule) 75%, var(--th-header)); }
+[data-header="light"] .brand-photo { border-color: var(--th-header); background: var(--th-header); }
+[data-header="light"] .brand-avatar { color: var(--brand-primary); background: color-mix(in srgb, var(--th-rule) 14%, var(--th-header)); }
+[data-header="light"] .agent-name, [data-header="light"] .agent-brokerage { color: var(--ink); }
+[data-theme="monochrome"]:not([data-header="dark"]) .report-eyebrow { color: var(--muted); }
 
-/* ---------------------------------------------------------------- Map */
-.map-figure { margin: 0 0 12px; break-inside: avoid; }
-.map-figure svg { width: 100%; height: auto; aspect-ratio: 1000 / 640; border: 1px solid var(--line); border-radius: 8px; display: block; }
-.map-caption { color: var(--muted); font-size: 8pt; margin-top: 3px; }
+/* ---------------------------------------------------------------- KPI strip (one surface, hairline dividers) */
+.kpi-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 0; margin: 0 0 20px; background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+.kpi { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 18px 20px 17px; min-width: 0; box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); break-inside: avoid; }
+.kpi-label { color: var(--muted); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-value { font-family: var(--font-num); font-size: 23px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.kpi.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--brand-accent) 5%, var(--th-surface)), var(--th-surface) 70%); }
+.kpi.primary .kpi-value::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: var(--brand-accent); border-radius: 1px; }
+.kpi.empty .kpi-value { color: var(--muted); font-weight: 500; }
+
+/* ---------------------------------------------------------------- Listings section */
+.listings-section { margin-top: 30px; min-width: 0; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; flex-wrap: wrap; }
+.section-heading { min-width: 0; }
+.section-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.section-title { margin: 0; font-family: var(--th-title-font); font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -0.008em; }
+.section-sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.section-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.view-toggle { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--th-tint); border: 1px solid var(--line); }
+.view-btn { height: 30px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 12.5px/1 var(--font); cursor: pointer; letter-spacing: 0.01em; }
+.view-btn.on { background: var(--th-surface); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 20, 30, 0.10), 0 0 0 1px rgba(16, 20, 30, 0.04); }
+.view-btn:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 1px; }
+
+/* Full-width map band */
+.map-band { position: relative; margin: 0 0 18px; min-width: 0; }
+.map-band .map-slot { position: relative; min-width: 0; }
+.map-band .report-map { height: 380px; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.map-band.locator .report-map { height: 300px; }
+.map-band .svg-map svg { width: 100%; height: 100%; aspect-ratio: auto; }
+.map-legend { position: absolute; left: 14px; top: 14px; z-index: 4; pointer-events: none; max-width: calc(100% - 28px); }
+.map-legend .status-legend { gap: 12px; padding: 6px 12px 6px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 1px 2px rgba(16, 20, 30, 0.10), 0 6px 18px rgba(16, 20, 30, 0.12); }
+.map-legend .legend-chip { border: 0; background: transparent; padding: 0; gap: 6px; font-size: 11.5px; }
+.map-legend .legend-count { display: none; }
+.map-figure { margin: 0; break-inside: avoid; }
+.map-figure svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); display: block; }
+.map-caption { color: var(--muted); font-size: 8pt; margin-top: 4px; }
 .map-caption.small { font-size: 7pt; }
 
-/* ---------------------------------------------------------------- Comp table */
+/* ---------------------------------------------------------------- Comparison table */
+.table-wrap { background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-1); min-width: 0; }
 .comp-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
 .comp-table thead { display: table-header-group; }
-.comp-table th { background: transparent; color: var(--muted); text-align: left; padding: 8px 7px 7px; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--brand-primary); white-space: nowrap; }
-.comp-table td { border-bottom: 1px solid var(--line); padding: 8px 7px; vertical-align: middle; }
+.comp-table th { background: transparent; color: var(--muted); text-align: left; padding: 9px 8px 8px; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.comp-table td { border-bottom: 1px solid var(--hairline); padding: 9px 8px; vertical-align: middle; }
+.comp-table tbody tr:last-of-type td { border-bottom: 0; }
 .comp-table tr { break-inside: avoid; }
-.comp-table :is(td, th):is(.col-units, .col-sqft, .col-price, .col-ppsf, .col-ppu, .col-sl, .col-dom, .col-cap, .col-grm, .col-lot, .col-year, .col-hoa, .col-rent) { text-align: right; white-space: nowrap; }
-.comp-table td.col-price { font-weight: 600; }
+.comp-table :is(td, th):is(.col-units, .col-sqft, .col-price, .col-ppsf, .col-ppu, .col-sl, .col-dom, .col-cap, .col-grm, .col-lot, .col-year, .col-hoa, .col-rent, .col-bedsbaths) { text-align: right; white-space: nowrap; }
+.comp-table td.col-price { font-weight: 600; color: var(--ink); }
 .comp-table td.col-index, .comp-table th.col-index { color: var(--muted); width: 1%; }
 .comp-table .addr { font-weight: 600; line-height: 1.3; }
-.comp-table .addr-sub { color: var(--muted); font-size: 7.5pt; margin-top: 1px; }
+.comp-table .addr-sub { color: var(--muted); font-size: 7.5pt; margin-top: 2px; }
 .comp-table td.verify, .kv-value.verify { text-decoration: underline wavy var(--verify); text-underline-offset: 2px; }
 .comp-table td.edited::after, .kv-value.edited::after { content: " •"; color: var(--brand-accent); }
+.comp-table .addr-wrap { display: flex; gap: 12px; align-items: center; }
+.comp-table .addr-text { min-width: 0; }
 
-/* ---------------------------------------------------------------- Chips */
-.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.02em; background: var(--th-tint); color: var(--ink); border: 1px solid var(--line); white-space: nowrap; }
-.chip[class*="status-"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #94A3B8; }
-.chip.status-closed::before { background: var(--brand-primary); }
-.chip.status-active::before { background: #15803D; }
-.chip.status-pending::before, .chip.status-contingent::before { background: #B45309; }
-.chip.regional { margin: 2px 4px 2px 0; }
+/* ---------------------------------------------------------------- Status pills */
+:root { --st-active: #1E9E5A; --st-pending: #E0A100; --st-closed: var(--brand-primary); --st-other: #8A8F98; --st-subject: var(--brand-accent); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.02em; background: var(--th-tint); color: var(--ink); border: 1px solid transparent; white-space: nowrap; }
+.chip[class*="status-"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--st-other); flex: 0 0 auto; }
+.chip.status-active, .chip.status-coming_soon { background: color-mix(in srgb, var(--st-active) 11%, #fff); color: color-mix(in srgb, var(--st-active) 62%, #000); }
+.chip.status-pending, .chip.status-contingent { background: color-mix(in srgb, var(--st-pending) 15%, #fff); color: color-mix(in srgb, var(--st-pending) 48%, #000); }
+.chip.status-closed, .chip.status-leased { background: color-mix(in srgb, var(--st-closed) 9%, #fff); color: color-mix(in srgb, var(--st-closed) 85%, #000); }
+.chip.status-active::before, .chip.status-coming_soon::before { background: var(--st-active); }
+.chip.status-pending::before, .chip.status-contingent::before { background: var(--st-pending); }
+.chip.status-closed::before, .chip.status-leased::before { background: var(--st-closed); }
+.chip.regional { margin: 2px 4px 2px 0; border-color: var(--line); }
 .chip.sev-warning { border-color: var(--verify); }
 .chip.hidden-client { border-style: dashed; }
 .pin-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--th-pin); color: #fff; font-family: var(--font-num); font-weight: 600; box-shadow: 0 0 0 2px var(--th-surface), 0 0 0 3px var(--brand-accent); }
 .pin-badge.small { min-width: 20px; height: 20px; font-size: 8pt; }
+
+/* ---------------------------------------------------------------- Listing photos (data: / signed URLs) */
+.thumb { width: 64px; height: 48px; flex: 0 0 64px; object-fit: cover; border-radius: 6px; display: block; background: var(--th-tint); box-shadow: 0 0 0 1px rgba(16, 20, 30, 0.06), 0 2px 6px rgba(16, 20, 30, 0.08); }
+.thumb-ph { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; border: 1px solid var(--line); background: var(--th-tint); box-shadow: none; box-sizing: border-box; }
+.hero.has-photo { grid-template-columns: auto auto 1fr auto; }
+.hero-photo { width: 148px; height: 104px; object-fit: cover; border-radius: 8px; display: block; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 6px 16px rgba(15, 23, 42, 0.08); }
+.hero-photo.thumb-ph { font-size: 14pt; }
+
+/* ---------------------------------------------------------------- Property cards (Table | Cards) */
+.prop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.prop-card { position: relative; display: flex; flex-direction: column; background: var(--th-surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow-1); transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease; min-width: 0; }
+.prop-card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.prop-card.selected { border-color: var(--brand-accent); box-shadow: 0 0 0 1px var(--brand-accent), var(--shadow-2); }
+.prop-card:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+.prop-card.fb-pass { opacity: 0.72; }
+.prop-media { position: relative; aspect-ratio: 16 / 10; background: var(--th-tint); overflow: hidden; }
+.prop-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.prop-card:hover .prop-photo { transform: scale(1.025); }
+.prop-photo.thumb-ph { font-family: var(--th-title-font); font-size: 34px; font-weight: 500; letter-spacing: 0.08em; border: 0; }
+.prop-pin { position: absolute; left: 12px; top: 12px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: var(--th-pin); color: #fff; font: 600 12.5px/1 var(--font-num); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 2px 8px rgba(0, 0, 0, 0.25); }
+.prop-pin.stop { background: var(--st-active); }
+.prop-media .chip { position: absolute; right: 12px; top: 12px; font-size: 11px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.prop-body { padding: 16px 18px 18px; display: grid; gap: 2px; min-width: 0; }
+.prop-price { font: 600 22px/1.15 var(--font-num); letter-spacing: -0.015em; }
+.prop-addr { margin: 4px 0 0; font-family: var(--th-title-font); font-size: 18px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.prop-city { color: var(--muted); font-size: 12.5px; }
+.prop-specs { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.prop-specs li { font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 999px; background: var(--th-tint); color: var(--ink); white-space: nowrap; }
+.prop-card .fb-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); cursor: default; }
+.prop-card .fb-btn { min-width: 0; flex: 1 1 0; padding: 0 10px; }
 
 /* ---------------------------------------------------------------- Listing cards */
 .listing-card { background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 10px 0; break-inside: avoid; }
@@ -136,7 +226,7 @@ dl { margin: 0; }
 .rent-roll tfoot td { font-weight: 700; border-top: 1px solid var(--ink); }
 .upside-label { font-size: 9pt; margin-top: 8px; }
 .upside-bar { height: 6px; background: var(--th-tint); border-radius: 3px; overflow: hidden; margin-top: 3px; }
-.upside-fill { height: 100%; background: var(--brand-accent); }
+.upside-fill { height: 100%; width: var(--fill, 0%); background: var(--brand-accent); }
 .bullets { margin: 4px 0; padding-left: 18px; }
 .remarks { margin: 4px 0; }
 .listing-attribution { color: var(--muted); font-size: 7.5pt; margin-top: 8px; }
@@ -150,42 +240,49 @@ dl { margin: 0; }
 /* Appendix: one page per property */
 .appendix-page { break-before: page; }
 
-/* ---------------------------------------------------------------- Footer */
-.brand-footer { position: relative; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 9px; font-size: 8pt; color: var(--muted); display: grid; gap: 2px; }
-.brand-footer::before { content: ""; position: absolute; top: -1px; left: 0; width: 40px; height: 1px; background: var(--brand-accent); }
-.license-line { color: var(--ink); font-weight: 600; }
-.caza-footer { color: var(--muted); letter-spacing: 0.04em; }
-.footnote { color: var(--muted); font-size: 8pt; }
-.notice { background: #FFFBEB; border: 1px solid #FDE68A; padding: 6px 8px; border-radius: 6px; font-size: 9pt; }
 
-/* ---------------------------------------------------------------- Listing photos (data: URLs extracted locally) */
-.comp-table .addr-wrap { display: flex; gap: 10px; align-items: center; }
-.comp-table .addr-text { min-width: 0; }
-.thumb { width: 56px; height: 42px; flex: 0 0 56px; object-fit: cover; border-radius: 5px; display: block; background: var(--th-tint); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06); }
-.thumb-ph { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; border: 1px solid var(--line); background: var(--th-tint); box-shadow: none; box-sizing: border-box; }
-.hero.has-photo { grid-template-columns: auto auto 1fr auto; }
-.hero-photo { width: 148px; height: 104px; object-fit: cover; border-radius: 8px; display: block; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 6px 16px rgba(15, 23, 42, 0.08); }
-.hero-photo.thumb-ph { font-size: 14pt; }
-
-/* ---------------------------------------------------------------- v2: status colors (mls/status-style.js) */
-:root { --st-active: #1E9E5A; --st-pending: #E0A100; --st-closed: var(--brand-primary); --st-other: #8A8F98; --st-subject: var(--brand-accent); }
-.chip.status-active::before, .chip.status-coming_soon::before { background: var(--st-active); }
-.chip.status-pending::before, .chip.status-contingent::before { background: var(--st-pending); }
-.chip.status-closed::before, .chip.status-leased::before { background: var(--st-closed); }
+/* ---------------------------------------------------------------- Legend + filter chips */
 .range-num, .indicator-table td, .take-list li, .tour-price, .legend-count, .range-metrics dd, .comp-pick-price { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
-.section-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-
-/* Legend + filter chips */
-.report-toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; min-width: 0; flex-wrap: wrap; }
+.report-toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; min-width: 0; flex-wrap: wrap; }
 .report-toolbar .spacer { flex: 1; }
-.status-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
-.legend-label { font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
-.legend-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--th-surface); color: var(--ink); font: 600 11px/1.2 var(--font); white-space: nowrap; }
-button.legend-chip { cursor: pointer; }
-button.legend-chip.off { opacity: 0.45; background: transparent; }
+.status-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.legend-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.legend-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--th-surface); color: var(--ink); font: 600 12px/1.2 var(--font); white-space: nowrap; }
+button.legend-chip { cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease; }
+button.legend-chip:hover { background: var(--th-tint); }
+button.legend-chip.off { opacity: 0.5; background: transparent; }
 button.legend-chip.off .legend-text { text-decoration: line-through; }
-.legend-pin { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pin); color: #fff; font: 700 10px/1 var(--font-num); border: 1.5px solid #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--pin) 60%, transparent); }
+.legend-pin { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--pin); color: #fff; font: 700 10px/1 var(--font-num); border: 1.5px solid #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--pin) 60%, transparent); }
 .legend-count { color: var(--muted); font-weight: 500; }
+
+/* ---------------------------------------------------------------- Broker's Take (editorial market note) */
+.take-block { position: relative; background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px 14px 22px; margin: 0 0 20px; break-inside: avoid; overflow: hidden; }
+.take-block::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--brand-accent); }
+.take-block.take-note { background: color-mix(in srgb, var(--th-paper) 55%, var(--th-tint)); padding: 26px 34px 26px 38px; box-shadow: var(--shadow-1); }
+.take-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.take-note .take-head { align-items: flex-end; margin-bottom: 12px; }
+.take-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--th-eyebrow, var(--brand-accent)); margin-bottom: 4px; }
+[data-header="dark"] .take-eyebrow { color: var(--muted); }
+.take-title { margin: 0; font-family: var(--th-title-font); font-size: 15px; font-weight: 600; }
+.take-note .take-title { font-size: 22px; font-weight: 500; letter-spacing: -0.005em; }
+.take-by { font-size: 12px; color: var(--muted); font-style: italic; }
+.take-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.5; }
+.take-note .take-list { list-style: none; padding: 0; margin: 0; gap: 10px; font-size: 14.5px; line-height: 1.6; max-width: 96ch; }
+.take-note .take-list li { position: relative; padding-left: 22px; }
+.take-note .take-list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 10px; height: 1.5px; background: var(--brand-accent); }
+.take-list li::marker { color: var(--brand-accent); }
+.take-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.take-collapsed { padding: 10px 16px 10px 18px; }
+.take-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.take-badge { font-size: 10px; font-weight: 600; color: var(--st-active); letter-spacing: 0.02em; margin-right: 6px; }
+.take-fields { display: grid; gap: 6px; margin-top: 8px; }
+.take-field { display: grid; grid-template-columns: 18px minmax(0, 1fr) 54px; gap: 8px; align-items: start; }
+.take-num { font: 600 11px/26px var(--font-num); color: var(--muted); text-align: center; }
+.take-input { width: 100%; resize: vertical; min-height: 40px; font: 12.5px/1.45 var(--font); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; background: var(--th-surface); }
+.take-input:focus { outline: 2px solid color-mix(in srgb, var(--brand-accent) 50%, transparent); outline-offset: 0; }
+.take-count { font-size: 10px; color: var(--muted); padding-top: 7px; text-align: right; }
+.take-warnings { margin: 8px 0 0; padding-left: 18px; color: var(--verify); font-size: 11px; }
+
 
 /* Subject + Suggested Value Range */
 .cma-block { background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 10px; margin: 0 0 14px; break-inside: avoid; }
@@ -224,25 +321,6 @@ button.legend-chip.off .legend-text { text-decoration: line-through; }
 .cma-basis, .cma-note { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); }
 .cma-disclaimer { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
 
-/* Broker's Take */
-.take-block { position: relative; background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 12px 18px; margin: 0 0 14px; break-inside: avoid; }
-.take-block::before { content: ""; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 2px; background: var(--brand-accent); border-radius: 0 2px 2px 0; }
-.take-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.take-title { margin: 0; font-family: var(--th-title-font); font-size: 15px; font-weight: 600; }
-.take-by { font-size: 11px; color: var(--muted); }
-.take-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.5; }
-.take-list li::marker { color: var(--brand-accent); }
-.take-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.take-collapsed { padding: 10px 16px 10px 18px; }
-.take-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
-.take-badge { font-size: 10px; font-weight: 600; color: var(--st-active); letter-spacing: 0.02em; margin-right: 6px; }
-.take-fields { display: grid; gap: 6px; margin-top: 8px; }
-.take-field { display: grid; grid-template-columns: 18px minmax(0, 1fr) 54px; gap: 8px; align-items: start; }
-.take-num { font: 600 11px/26px var(--font-num); color: var(--muted); text-align: center; }
-.take-input { width: 100%; resize: vertical; min-height: 40px; font: 12.5px/1.45 var(--font); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; background: var(--th-surface); }
-.take-input:focus { outline: 2px solid color-mix(in srgb, var(--brand-accent) 50%, transparent); outline-offset: 0; }
-.take-count { font-size: 10px; color: var(--muted); padding-top: 7px; text-align: right; }
-.take-warnings { margin: 8px 0 0; padding-left: 18px; color: var(--verify); font-size: 11px; }
 
 /* Buyer Tour cards (mobile-first; tap targets ≥ 44 px) */
 .tour-block { padding: 12px; }
@@ -282,55 +360,121 @@ button.legend-chip.off .legend-text { text-decoration: line-through; }
   .cma-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------------------------------------------------------------- Print (report-print.html) */
-/* Cover bar on paper: brokerage logo + agent block on top, the report title full width beneath a fine rule. */
-.print-page .brand-header { border-radius: 8px; padding: 16px 20px 18px; gap: 14px 18px; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo agent" "title title"; }
-.print-page .brand-header.no-logo { grid-template-areas: "title agent"; }
-.print-page .brand-header.no-agent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "title"; }
-.print-page .brand-header.no-logo.no-agent { grid-template-areas: "title"; }
-.print-page .brand-logo-plate { grid-area: logo; justify-self: start; height: 52px; }
-.print-page .brand-agent { grid-area: agent; justify-self: end; }
-.print-page .brand-title { grid-area: title; }
-.print-page .brand-header.has-logo .brand-title, .print-page .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--th-header-ink) 16%, transparent); }
-.print-page .report-title { font-size: 21pt; }
-.print-page .brand-photo-ring { width: 58px; height: 58px; }
-.print-page .kpi { padding: 9px 10px 8px; }
-.print-page .kpi::before { top: 10px; height: 12px; }
+
+/* AGENT ONLY — Tier 1, Agent Mode only */
+.agent-only-block { border: 3px solid var(--agent-red); background: #FEF2F2; border-radius: 6px; padding: 8px 10px; margin: 8px 0; break-inside: avoid; }
+.agent-only-title { color: var(--agent-red); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 4px; }
+
+/* Appendix: one page per property */
+.appendix-page { break-before: page; }
+
+/* ---------------------------------------------------------------- The ONE footer */
+.brand-footer { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 0 6px; font-size: 11.5px; line-height: 1.5; color: var(--muted); break-inside: avoid; }
+.brand-footer::before { content: ""; position: absolute; top: -1px; left: 0; width: 48px; height: 2px; background: var(--brand-accent); }
+.footer-main { display: grid; gap: 2px; min-width: 0; }
+.footer-aside { display: grid; gap: 2px; text-align: right; flex: 0 0 auto; }
+.license-line { color: var(--ink); font-weight: 600; letter-spacing: 0.01em; }
+.footer-note { color: var(--muted); }
+.caza-footer { color: var(--muted); letter-spacing: 0.03em; text-decoration: none; }
+a.caza-footer:hover { color: var(--ink); }
+.footnote { color: var(--muted); font-size: 8pt; }
+.notice { background: #FFFBEB; border: 1px solid #FDE68A; padding: 6px 8px; border-radius: 6px; font-size: 9pt; }
+
+/* ---------------------------------------------------------------- Single property (screen) */
+.single-screen { display: grid; gap: 18px; }
+
+/* ---------------------------------------------------------------- Responsive (compiler + share viewer) */
+@media (max-width: 760px) {
+  .brand-header, .brand-header.no-logo, .brand-header.no-agent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "agent" "title"; gap: 18px; padding: 24px 22px 26px; }
+  .brand-header.no-logo { grid-template-areas: "agent" "title"; }
+  .brand-header.no-agent { grid-template-areas: "logo" "title"; }
+  .brand-header.no-logo .brand-title { padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--th-header-ink) 16%, transparent); }
+  .brand-header.no-logo.no-agent .brand-title { padding-top: 0; border-top: 0; }
+  .brand-agent { justify-self: start; }
+  .brand-logo { max-height: 44px; max-width: 200px; }
+  .brand-photo-ring { width: 58px; height: 58px; }
+  .brand-avatar { width: 54px; height: 54px; font-size: 19px; }
+  .agent-name { font-size: 17px; }
+  .agent-contact, .agent-web { white-space: normal; overflow-wrap: anywhere; }
+  .report-title { font-size: 30px; }
+  .brand-header.has-logo .brand-title, .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 18px; }
+  .kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { padding: 14px 16px 13px; }
+  .kpi-value { font-size: 20px; }
+  .take-block.take-note { padding: 20px 20px 20px 24px; }
+  .take-note .take-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .take-note .take-list { font-size: 14px; }
+  .section-title { font-size: 22px; }
+  .map-band .report-map { height: 260px; }
+  .map-legend { left: 10px; top: 10px; }
+  .map-legend .status-legend { gap: 8px; padding: 5px 10px 5px 6px; }
+  .brand-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-aside { text-align: left; }
+}
+
+/* ---------------------------------------------------------------- Print (report-print.html, letter paper) */
+.print-page .brand-header { padding: 20px 24px 22px; gap: 16px 20px; border-radius: 8px; margin-bottom: 12px; box-shadow: none; }
+.print-page .brand-header.has-logo .brand-title, .print-page .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 14px; }
+.print-page .brand-logo { max-height: 42px; max-width: 200px; }
+.print-page .brand-logo-plate { padding: 7px 10px; }
+.print-page[data-header="light"] .brand-logo-plate, [data-header="light"] .print-page .brand-logo-plate { padding: 0; }
+.print-page .report-eyebrow { font-size: 7pt; margin-bottom: 6px; }
+.print-page .report-title { font-size: 23pt; }
+.print-page .report-sub { font-size: 8.5pt; margin-top: 6px; }
+.print-page .brand-photo-ring { width: 54px; height: 54px; }
+.print-page .brand-avatar { width: 48px; height: 48px; font-size: 15pt; }
+.print-page .agent-name { font-size: 12.5pt; }
+.print-page .brand-agent-text { font-size: 8pt; }
+.print-page .agent-title, .print-page .agent-contact, .print-page .agent-web { font-size: 7.5pt; }
+.print-page .agent-brokerage { font-size: 8pt; }
+.print-page .take-block.take-note { padding: 12px 16px 12px 20px; margin-bottom: 12px; box-shadow: none; }
+.print-page .take-note .take-head { margin-bottom: 6px; }
+.print-page .take-note .take-title { font-size: 13pt; }
+.print-page .take-eyebrow { font-size: 6.5pt; margin-bottom: 2px; }
+.print-page .take-by { font-size: 8pt; }
+.print-page .take-note .take-list { font-size: 9pt; line-height: 1.5; gap: 4px; }
+.print-page .take-note .take-list li { padding-left: 16px; }
+.print-page .kpi-bar { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); margin-bottom: 12px; box-shadow: none; border-radius: 8px; }
+.print-page .kpi { padding: 9px 11px 9px; gap: 5px; }
 .print-page .kpi-value { font-size: 13pt; }
-.print-page .kpi-label { font-size: 6.6pt; letter-spacing: 0.07em; }
-.print-page .kpi-bar { gap: 6px; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); }
-.print-page .comp-table td { padding: 5px 4px; }
-.print-page .comp-table th { padding: 6px 4px; font-size: 6.6pt; letter-spacing: 0.06em; }
+.print-page .kpi.primary .kpi-value::after { margin-top: 5px; width: 18px; }
+.print-page .kpi-label { font-size: 6.2pt; letter-spacing: 0.08em; }
+.print-page .listings-section { margin-top: 14px; }
+.print-page .section-head { margin-bottom: 6px; }
+.print-page .section-eyebrow { font-size: 6.5pt; margin-bottom: 1px; }
+.print-page .section-title { font-size: 15pt; }
+.print-page .section-sub { font-size: 8pt; margin-top: 1px; }
+.print-page .report-toolbar { margin: 0 0 8px; }
+.print-page .legend-chip { font-size: 7.5pt; padding: 2px 8px 2px 3px; }
+.print-page .legend-pin { width: 15px; height: 15px; font-size: 7.5pt; }
+.print-page .map-band { margin-bottom: 10px; break-inside: avoid; }
+.print-page .map-caption.small { display: none; }
+.print-page .table-wrap { overflow: visible; box-shadow: none; border: 0; border-radius: 0; background: transparent; }
+.print-page .comp-table thead th { border-top: 1px solid var(--line); border-bottom-color: var(--brand-primary); }
+.print-page .comp-table tbody tr:last-of-type td { border-bottom: 1px solid var(--line); }
+.print-page .comp-table { font-size: 7.6pt; table-layout: auto; }
+.print-page .comp-table td { padding: 5px 3.5px; }
+.print-page .comp-table th { padding: 7px 3.5px 6px; font-size: 6pt; letter-spacing: 0.05em; }
+.print-page .comp-table :is(td, th):first-child { padding-left: 8px; }
+.print-page .comp-table :is(td, th):last-child { padding-right: 8px; }
 .print-page .comp-table .addr-sub { white-space: nowrap; }
-.print-page .comp-table .thumb { width: 50px; height: 37px; flex-basis: 50px; }
-.print-page .comp-table td.col-address { min-width: 1.85in; }
-.print-page .comp-table td.col-status .chip { background: transparent; border: 0; padding: 0; }
-.print-page .print-map-table .map-slot { margin-top: 12px; }
-.print-page .cma-block, .print-page .take-block { padding: 10px 12px 8px; }
+.print-page .comp-table .thumb { width: 40px; height: 30px; flex-basis: 40px; border-radius: 4px; }
+.print-page .comp-table .addr-wrap { gap: 7px; }
+.print-page .comp-table .addr { font-size: 7.8pt; }
+.print-page .comp-table .addr-sub { font-size: 6.6pt; }
+.print-page .comp-table td.col-address { min-width: 1.6in; }
+.print-page .comp-table .chip { font-size: 6.2pt; padding: 1px 6px 1px 4px; gap: 4px; }
+.print-page .comp-table .chip::before { width: 5px; height: 5px; }
+.print-page .cma-block { padding: 10px 12px 8px; }
 .print-page .range-val.mid .range-num { font-size: 16pt; }
 .print-page .range-num { font-size: 12pt; }
-.print-page .take-list { font-size: 9.5pt; }
-.print-page .report-toolbar { margin: 4px 0 6px; }
 .print-page .tour-block { break-before: page; padding: 0; }
-/* ---------------------------------------------------------------- Header style: Light / Print-Friendly (any theme)
- * Brand Studio "Header style" → data-header="light" on the root (compiler, report-print, share viewer).
- * White / ivory paper, a fine border and the theme's accent hairline; the logo sits directly on the paper with
- * NO plate, sticker or pill box behind it (transparent), so dark brokerage logos print crisp and the cover saves toner.
- * Dark Banner (data-header="dark") keeps the premium look above, with the white logo plate for dark logos. */
-[data-header="light"] .brand-header { background: var(--th-header); color: var(--th-header-ink); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
-[data-header="light"] .brand-header::after { height: 2px; }
-[data-header="light"] .brand-logo-plate { background: transparent; padding: 0; border-radius: 0; box-shadow: none; min-width: 0; justify-content: flex-start; }
-[data-header="light"] .brand-logo { max-height: 50px; max-width: 220px; }
-[data-header="light"] .report-eyebrow { color: var(--th-eyebrow, var(--th-rule)); }
-[data-header="light"] .report-sub, [data-header="light"] .agent-title, [data-header="light"] .agent-contact, [data-header="light"] .agent-web { color: var(--muted); opacity: 1; }
-[data-header="light"] .brand-agent { border-left-color: var(--line); }
-[data-header="light"] .brand-photo { border-color: var(--th-surface); background: var(--th-surface); }
-.print-page[data-header="light"] .brand-header, [data-header="light"] .print-page .brand-header { border-radius: 8px 8px 0 0; }
-[data-header="light"] .print-page .brand-logo-plate { height: 52px; }
-[data-header="light"] .print-page .brand-header.has-logo .brand-title, [data-header="light"] .print-page .brand-header.has-agent:not(.no-logo) .brand-title { border-top-color: var(--line); }
+.print-page .brand-footer { margin-top: 16px; padding-top: 9px; font-size: 7.5pt; }
+.print-page[data-header="light"] .brand-header, [data-header="light"] .print-page .brand-header { box-shadow: none; }
 
 @media print {
   .no-print { display: none !important; }
   a { color: inherit; text-decoration: none; }
-  .brand-header, .kpi, .chip, .pin-badge, .thumb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .brand-header, .kpi, .chip, .pin-badge, .thumb, .take-block, .legend-pin { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .listings-section .section-head, .map-band { break-after: avoid; }
 }

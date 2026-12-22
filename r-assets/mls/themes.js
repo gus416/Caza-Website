@@ -38,7 +38,8 @@ export function parseHexColor(v) {
   return /^#[0-9a-fA-F]{6}$/.test(t) ? t.toUpperCase() : null;
 }
 
-const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, P052, "Book Antiqua", Georgia, serif';
+// Editorial display serif: packaged OFL Newsreader (fonts/, @font-face in print-core.css), then system serifs.
+const SERIF = '"Caza Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, P052, "Book Antiqua", Georgia, serif';
 const SANS_DISPLAY = '"Caza Outfit", "Caza Inter", -apple-system, "Segoe UI", Roboto, sans-serif';
 
 /**
@@ -50,25 +51,25 @@ export const THEMES = Object.freeze({
     id: 'obsidian', label: 'Obsidian & Champagne', short: 'Obsidian',
     primary: '#111318', accent: '#C8A45D', header: '#111318', headerInk: '#F5F1E8', pin: '#111318',
     canvas: '#F6F4EF', surface: '#FFFEFB', tint: '#F3EFE6', ink: '#16171B', muted: '#6E6A62', line: '#E7E1D4',
-    serif: true, logoPlate: true,
+    serif: true, logoPlate: true, paper: '#FBF9F4',
   }),
   harbor: Object.freeze({
     id: 'harbor', label: 'Harbor Navy & Gold', short: 'Harbor',
     primary: '#0F223A', accent: '#D4AF37', header: '#0F223A', headerInk: '#FFFFFF', pin: '#0F223A',
     canvas: '#F3F5F8', surface: '#FFFFFF', tint: '#EDF1F6', ink: '#0F1C2E', muted: '#5A6A7E', line: '#DDE3EB',
-    serif: true, logoPlate: true,
+    serif: true, logoPlate: true, paper: '#FAFAF7',
   }),
   coastal: Object.freeze({
     id: 'coastal', label: 'Coastal Teal & Sand', short: 'Coastal',
     primary: '#0E4D5C', accent: '#D9B382', header: '#0E4D5C', headerInk: '#FFFFFF', pin: '#0E4D5C',
     canvas: '#F7F5F0', surface: '#FFFFFF', tint: '#F1ECE2', ink: '#112A30', muted: '#5D6E71', line: '#E5DFD3',
-    serif: true, logoPlate: true,
+    serif: true, logoPlate: true, paper: '#FBFAF6',
   }),
   forest: Object.freeze({
     id: 'forest', label: 'Forest & Brass', short: 'Forest',
     primary: '#123524', accent: '#C5A059', header: '#123524', headerInk: '#F4F1E6', pin: '#123524',
     canvas: '#F5F4EE', surface: '#FFFFFF', tint: '#EEEDE4', ink: '#15221B', muted: '#5F6B62', line: '#E0DFD3',
-    serif: true, logoPlate: true,
+    serif: true, logoPlate: true, paper: '#FAFAF5',
   }),
   monochrome: Object.freeze({
     id: 'monochrome', label: 'Minimal Monochrome', short: 'Monochrome',
@@ -82,7 +83,7 @@ export const THEMES = Object.freeze({
 export const THEME_ORDER = Object.freeze(['brand', 'obsidian', 'harbor', 'coastal', 'forest', 'monochrome']);
 export const THEME_LABELS = Object.freeze({ brand: 'My brand colors', caza: 'CAZA standard', ...Object.fromEntries(Object.values(THEMES).map((t) => [t.id, t.label])) });
 
-const NEUTRAL_SURFACES = { canvas: '#F6F7F9', surface: '#FFFFFF', tint: '#F1F4F8', ink: '#0F172A', muted: '#5B6475', line: '#E3E7EE' };
+const NEUTRAL_SURFACES = { canvas: '#F5F5F2', surface: '#FFFFFF', tint: '#F2F2EE', ink: '#121722', muted: '#5C6270', line: '#E4E3DE', paper: '#FBFAF7' };
 
 /** Normalize the stored compiler theme record (unknown ids → default; title trimmed to 80 chars, no control chars). */
 export function normalizeThemePrefs(raw) {
@@ -153,7 +154,7 @@ function build(id, p, colors, headerStyle = null, custom = false) {
   let header = p.header, headerInk = p.headerInk, rule = p.rule || null, eyebrow = null;
   if (style === 'light' && nativeDark) {
     // Light / Print-Friendly: crisp white/ivory paper, title in the theme's primary when it reads well, accent hairline.
-    header = p.surface;
+    header = p.paper || p.surface; // warm off-white editorial paper
     headerInk = HEX.test(colors.primary) && contrastRatio(colors.primary, header) >= 7 ? colors.primary : p.ink;
     rule = HEX.test(colors.accent) && contrastRatio(colors.accent, header) >= 1.35 ? colors.accent : (HEX.test(colors.primary) ? colors.primary : p.ink);
     eyebrow = readableOn(colors.accent, header, p.ink);
@@ -172,7 +173,7 @@ function build(id, p, colors, headerStyle = null, custom = false) {
     '--brand-primary': colors.primary, '--brand-accent': colors.accent,
     '--brand-on-primary': colors.onPrimary, '--brand-on-accent': colors.onAccent,
     '--th-header': header, '--th-header-ink': headerInk, '--th-rule': rule, '--th-eyebrow': eyebrow,
-    '--th-canvas': p.canvas, '--th-surface': p.surface, '--th-tint': p.tint,
+    '--th-canvas': p.canvas, '--th-surface': p.surface, '--th-tint': p.tint, '--th-paper': p.paper || p.surface,
     '--ink': p.ink, '--muted': p.muted, '--line': p.line, '--tint': p.tint,
     '--th-pin': p.pin, '--th-title-font': p.serif ? SERIF : SANS_DISPLAY,
     '--th-logo-plate': p.logoPlate && darkHeader ? '#FFFFFF' : 'transparent',

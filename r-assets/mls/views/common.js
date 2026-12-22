@@ -6,7 +6,7 @@
 import { el } from './dom.js';
 import { deriveMetrics, unitMixTable } from '../derive.js';
 import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtDate, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
-import { licenseLine, CAZA_FOOTER } from '../branding.js';
+import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
 import { attributionFooter } from '../regional.js';
 import { resolveView } from '../property-mode.js';
 
@@ -52,39 +52,64 @@ function reportEyebrow(report, ctx) {
   return [pm, kind].filter(Boolean).join(' · ');
 }
 
+/** "Maya Castillo" → "MC" (initials avatar when the agent has no headshot). */
+export function personInitials(name) {
+  const w = String(name || '').trim().split(/\s+/).filter((x) => /^[A-Za-z\u00C0-\u024F]/.test(x));
+  return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] || '').slice(0, 2)).toUpperCase();
+}
+
 /**
- * Report cover bar (screen + print): brokerage logo left · eyebrow / title / subtitle · agent contact block
- * with circular headshot right. Missing logo / headshot / contact → that element is simply not rendered.
+ * Editorial masthead (screen + print): brokerage logo (top left, no plate on Light paper) · agent card (top right:
+ * circular headshot or initials avatar, name, title/license, brokerage, phone/email, website) · fine accent rule ·
+ * eyebrow / serif display title / compiled line. Missing logo / headshot / contact → that element is simply not rendered.
  */
 export function brandHeader(doc, report, ctx) {
   const b = ctx.branding || {};
   const titleLine = agentTitleLine(b, ctx.agentTitle);
-  const contact = [b.phone, b.email].filter(Boolean).join('  ·  ');
-  const hasAgent = !!(b.name || b.brokerage || contact || b.website || titleLine || b.photo);
-  const cls = ['brand-header', b.logo ? 'has-logo' : 'no-logo', b.photo ? 'has-photo' : 'no-photo', hasAgent ? 'has-agent' : 'no-agent'].join(' ');
+  const hasAgent = !!(b.name || b.brokerage || b.phone || b.email || b.website || titleLine || b.photo);
+  const initials = !b.photo && b.name ? personInitials(b.name) : '';
+  const cls = ['brand-header', 'masthead', b.logo ? 'has-logo' : 'no-logo', b.photo ? 'has-photo' : 'no-photo', hasAgent ? 'has-agent' : 'no-agent'].join(' ');
   return el(doc, 'header', { class: cls },
     b.logo ? el(doc, 'div', { class: 'brand-logo-plate' }, el(doc, 'img', { class: 'brand-logo', src: b.logo, alt: b.brokerage || 'Logo' })) : null,
-    el(doc, 'div', { class: 'brand-title' },
-      el(doc, 'div', { class: 'report-eyebrow', text: reportEyebrow(report, ctx) }),
-      el(doc, 'h1', { class: 'report-title', text: report.title }),
-      el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate((ctx.compiledDate || report.created_at || '').slice(0, 10))}`].filter(Boolean).join(' · ') })),
     hasAgent ? el(doc, 'div', { class: 'brand-agent' },
+      b.photo ? el(doc, 'div', { class: 'brand-photo-ring' }, el(doc, 'img', { class: 'brand-photo', src: b.photo, alt: b.name || 'Agent' }))
+        : initials ? el(doc, 'div', { class: 'brand-avatar', 'aria-hidden': 'true', text: initials }) : null,
       el(doc, 'div', { class: 'brand-agent-text' },
         b.name ? el(doc, 'div', { class: 'agent-name', text: b.name }) : null,
         titleLine ? el(doc, 'div', { class: 'agent-title', text: titleLine }) : null,
         b.brokerage ? el(doc, 'div', { class: 'agent-brokerage', text: b.brokerage }) : null,
-        contact ? el(doc, 'div', { class: 'agent-contact', text: contact }) : null,
-        b.website ? el(doc, 'div', { class: 'agent-web', text: String(b.website).replace(/^https?:\/\//i, '').replace(/\/$/, '') }) : null),
-      b.photo ? el(doc, 'div', { class: 'brand-photo-ring' }, el(doc, 'img', { class: 'brand-photo', src: b.photo, alt: b.name || 'Agent' })) : null) : null,
+        b.phone || b.email ? el(doc, 'div', { class: 'agent-contact' },
+          b.phone ? el(doc, 'span', { class: 'agent-phone', text: b.phone }) : null,
+          b.phone && b.email ? el(doc, 'span', { class: 'agent-sep', 'aria-hidden': 'true', text: ' · ' }) : null,
+          b.email ? el(doc, 'span', { class: 'agent-email', text: b.email }) : null) : null,
+        b.website ? el(doc, 'div', { class: 'agent-web', text: String(b.website).replace(/^https?:\/\//i, '').replace(/\/$/, '') }) : null)) : null,
+    el(doc, 'div', { class: 'brand-title' },
+      el(doc, 'div', { class: 'report-eyebrow', text: reportEyebrow(report, ctx) }),
+      el(doc, 'h1', { class: 'report-title', text: report.title }),
+      el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate((ctx.compiledDate || report.created_at || '').slice(0, 10))}`].filter(Boolean).join(' · ') })),
     ctx.mode === 'agent' ? el(doc, 'div', { class: 'mode-banner agent', text: 'AGENT MODE — contains agent-only information. Do not send to clients.' }) : null);
 }
 
+/**
+ * The ONE report footer (screen, PDF and share link): agent license line + MLS attribution / disclaimers on the left;
+ * on the right a subtle "Prepared with Caza" ONLY on free / unbranded reports (showCazaFooter or free tier) and the
+ * share-link expiry (ctx.footerNote, viewer only). The agent's own branding stays in charge.
+ */
 export function brandFooter(doc, report, ctx) {
   const b = ctx.branding || {};
-  return el(doc, 'footer', { class: 'brand-footer' },
-    el(doc, 'div', { class: 'license-line', text: licenseLine(b) }),
-    el(doc, 'div', { class: 'attribution', text: attributionFooter(report.source?.mls_name) }),
-    (b.showCazaFooter || ctx.tier === 'free') ? el(doc, 'div', { class: 'caza-footer', text: CAZA_FOOTER }) : null);
+  const lic = licenseLine(b);
+  const credit = !!(b.showCazaFooter || ctx.tier === 'free');
+  const hasRange = !!(report.cma && report.listings && report.listings.some((l) => l.role === 'subject'));
+  const aside = credit || ctx.footerNote ? el(doc, 'div', { class: 'footer-aside' },
+    ctx.footerNote ? el(doc, 'div', { class: 'footer-note', text: ctx.footerNote }) : null,
+    credit ? (ctx.print ? el(doc, 'div', { class: 'caza-footer', text: CAZA_REPORT_CREDIT })
+      : el(doc, 'a', { class: 'caza-footer', href: 'https://usecaza.com/', target: '_blank', rel: 'noopener noreferrer', text: CAZA_REPORT_CREDIT })) : null) : null;
+  return el(doc, 'footer', { class: `brand-footer${aside ? ' has-aside' : ''}` },
+    el(doc, 'div', { class: 'footer-main' },
+      lic ? el(doc, 'div', { class: 'license-line', text: lic }) : null,
+      el(doc, 'div', { class: 'attribution', text: attributionFooter(report.source?.mls_name) }),
+      hasRange ? el(doc, 'div', { class: 'footer-disclaimer', text: 'Suggested value ranges are an opinion of value, not an appraisal.' }) : null),
+    aside);
 }
 
 const hasFlag = (l, path) => (l.flags || []).some((f) => f.severity === 'verify' && (f.field_path === path || f.field_path.startsWith(path + '.')));
@@ -149,7 +174,7 @@ export function investorCard(doc, l) {
     const pct = Math.max(0, Math.min(1, d.rent_upside));
     card.appendChild(el(doc, 'div', { class: 'upside' },
       el(doc, 'div', { class: 'upside-label', text: `Rent upside ${fmtUSD(d.actual_monthly_rent)} → ${fmtUSD(d.pro_forma_monthly_rent)} / mo (${fmtPct(d.rent_upside)})` }),
-      el(doc, 'div', { class: 'upside-bar' }, el(doc, 'div', { class: 'upside-fill', style: { width: `${(pct * 100).toFixed(1)}%` } }))));
+      el(doc, 'div', { class: 'upside-bar' }, el(doc, 'div', { class: 'upside-fill', style: { '--fill': `${(pct * 100).toFixed(1)}%` } }))));
   }
   return card;
 }

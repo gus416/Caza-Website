@@ -32,6 +32,9 @@ export const VIEW_W = 1000;
 export const VIEW_H = 640;
 export const PAD = 60; // px, matches fitBounds padding (SPEC §4.4)
 export const PIN_R = 20; // viewBox units (≈ 22–28 px on screen)
+/** Wide "band" frame for the full-width report map (print + offline fallback): about 2.4 : 1. */
+export const BAND_W = 1000;
+export const BAND_H = 420;
 const US_BOUNDS = { minLat: 24.5, maxLat: 49.5, minLng: -125, maxLng: -66.5 };
 
 /* ------------------------------------------------------------ projection */
@@ -62,7 +65,7 @@ export function createProjector(listings, w = VIEW_W, h = VIEW_H, pad = PAD) {
  * fanned out around their centroid so every number stays readable/clickable. Geo values are untouched.
  * @param {Array<{uid:string,x:number,y:number}>} pts
  */
-export function spreadPins(pts, minDist = PIN_R * 2.2) {
+export function spreadPins(pts, minDist = PIN_R * 2.2, w = VIEW_W, h = VIEW_H) {
   const clusters = [];
   for (const p of pts) {
     const c = clusters.find((k) => Math.hypot(k.cx - p.x, k.cy - p.y) < minDist);
@@ -77,15 +80,15 @@ export function spreadPins(pts, minDist = PIN_R * 2.2) {
     c.items.forEach((p, i) => {
       const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
       const m = PIN_R + 4; // keep fanned-out pins fully inside the frame
-      out.set(p.uid, { x: Math.min(VIEW_W - m, Math.max(m, c.cx + R * Math.cos(a))), y: Math.min(VIEW_H - m, Math.max(m, c.cy + R * Math.sin(a))), spread: true, ax: c.cx, ay: c.cy });
+      out.set(p.uid, { x: Math.min(w - m, Math.max(m, c.cx + R * Math.cos(a))), y: Math.min(h - m, Math.max(m, c.cy + R * Math.sin(a))), spread: true, ax: c.cx, ay: c.cy });
     });
   }
   return out;
 }
 
-function layout(listings, proj) {
+function layout(listings, proj, w = VIEW_W, h = VIEW_H) {
   const mapped = listings.filter((l) => l.geo);
-  return spreadPins(mapped.map((l) => ({ uid: l.uid, ...proj.project(l.geo.lat, l.geo.lng) })));
+  return spreadPins(mapped.map((l) => ({ uid: l.uid, ...proj.project(l.geo.lat, l.geo.lng) })), PIN_R * 2.2, w, h);
 }
 
 /* ------------------------------------------------------------ popup card */
@@ -127,24 +130,24 @@ function anchorDot(doc, pos, accent) {
   return pos.spread ? svgEl(doc, 'circle', { class: 'pin-anchor', cx: pos.ax.toFixed(1), cy: pos.ay.toFixed(1), r: '4', fill: accent }) : null;
 }
 
-function svgBase(doc, cls) {
-  const svg = svgEl(doc, 'svg', { class: cls, viewBox: `0 0 ${VIEW_W} ${VIEW_H}`, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Comparable listings map' });
-  svg.appendChild(svgEl(doc, 'rect', { class: 'map-bg', x: '0', y: '0', width: String(VIEW_W), height: String(VIEW_H), fill: '#EEF2F7' }));
-  for (let i = 1; i < 10; i++) svg.appendChild(svgEl(doc, 'line', { class: 'map-grid', x1: String(i * 100), y1: '0', x2: String(i * 100), y2: String(VIEW_H), stroke: '#DCE3EC', 'stroke-width': '1' }));
-  for (let j = 1; j < 7; j++) svg.appendChild(svgEl(doc, 'line', { class: 'map-grid', x1: '0', y1: String(j * 100), x2: String(VIEW_W), y2: String(j * 100), stroke: '#DCE3EC', 'stroke-width': '1' }));
+function svgBase(doc, cls, w = VIEW_W, h = VIEW_H) {
+  const svg = svgEl(doc, 'svg', { class: cls, viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Comparable listings map' });
+  svg.appendChild(svgEl(doc, 'rect', { class: 'map-bg', x: '0', y: '0', width: String(w), height: String(h), fill: '#EEF1F3' }));
+  for (let i = 1; i * 80 < w; i++) svg.appendChild(svgEl(doc, 'line', { class: 'map-grid', x1: String(i * 80), y1: '0', x2: String(i * 80), y2: String(h), stroke: '#E0E5EA', 'stroke-width': '1' }));
+  for (let j = 1; j * 80 < h; j++) svg.appendChild(svgEl(doc, 'line', { class: 'map-grid', x1: '0', y1: String(j * 80), x2: String(w), y2: String(j * 80), stroke: '#E0E5EA', 'stroke-width': '1' }));
   return svg;
 }
 
 /** Static SVG map for print/PDF. `palette` (statusPalette) → status-colored pins with glyphs. */
-export function renderStaticMap(doc, listings, { accent = '#FF6F0C', subjectUid = null, palette = null, pinLabel = null } = {}) {
+export function renderStaticMap(doc, listings, { accent = '#FF6F0C', subjectUid = null, palette = null, pinLabel = null, width = VIEW_W, height = VIEW_H } = {}) {
   const pinOpts = { accent, subjectUid, palette, pinLabel };
-  const svg = svgBase(doc, 'static-map');
-  const proj = createProjector(listings);
+  const svg = svgBase(doc, 'static-map', width, height);
+  const proj = createProjector(listings, width, height);
   const mapped = listings.filter((l) => l.geo);
-  const pos = layout(mapped, proj);
+  const pos = layout(mapped, proj, width, height);
   for (const l of mapped) { const lp = pos.get(l.uid); const ln = leader(doc, lp, accent); if (ln) svg.appendChild(ln); const ad = anchorDot(doc, lp, accent); if (ad) svg.appendChild(ad); }
   for (const l of mapped) svg.appendChild(svgPin(doc, l, pos.get(l.uid), pinOpts));
-  const wrap = el(doc, 'figure', { class: 'map-figure' }, svg);
+  const wrap = el(doc, 'figure', { class: `map-figure${width / height > 2 ? ' band' : ''}` }, svg);
   if (mapped.length < listings.length) wrap.appendChild(el(doc, 'figcaption', { class: 'map-caption', text: `${listings.length - mapped.length} listing(s) not shown on the map (no location).` }));
   wrap.appendChild(el(doc, 'figcaption', { class: 'map-caption small', text: 'Schematic map — pin positions to scale, basemap omitted.' }));
   return wrap;
@@ -158,14 +161,23 @@ function createSvgMap(container, opts) {
   const status = el(doc, 'div', { class: 'map-status', text: opts.statusText || 'Offline map (tiles unavailable) — pins and sync still work.' });
   const popup = el(doc, 'div', { class: 'map-popup', hidden: true });
   let svg, proj, pos;
+  let W = VIEW_W, H = VIEW_H;
   const pins = new Map();
+
+  /** Fit the viewBox to the container's aspect (full-width band) so the map fills it without letterboxing. */
+  function measure() {
+    const r = root.getBoundingClientRect ? root.getBoundingClientRect() : null;
+    if (r && r.width > 40 && r.height > 40) { H = VIEW_H; W = Math.max(VIEW_H, Math.round((H * r.width) / r.height)); }
+    else if (opts.band) { W = BAND_W; H = BAND_H; }
+  }
 
   function draw() {
     if (svg) root.removeChild(svg);
-    svg = svgBase(doc, 'interactive-map');
-    proj = createProjector(listings);
+    measure();
+    svg = svgBase(doc, 'interactive-map', W, H);
+    proj = createProjector(listings, W, H);
     pins.clear();
-    pos = layout(listings, proj);
+    pos = layout(listings, proj, W, H);
     for (const l of listings.filter((x) => x.geo)) { const lp = pos.get(l.uid); const ln = leader(doc, lp, opts.accent); if (ln) svg.appendChild(ln); const ad = anchorDot(doc, lp, opts.accent); if (ad) svg.appendChild(ad); }
     for (const l of listings.filter((x) => x.geo)) {
       const g = svgPin(doc, l, pos.get(l.uid), opts);
@@ -178,8 +190,8 @@ function createSvgMap(container, opts) {
     svg.addEventListener('click', (e) => {
       if (!locating) return;
       const r = svg.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / (r.width || VIEW_W)) * VIEW_W;
-      const y = ((e.clientY - r.top) / (r.height || VIEW_H)) * VIEW_H;
+      const x = ((e.clientX - r.left) / (r.width || W)) * W;
+      const y = ((e.clientY - r.top) / (r.height || H)) * H;
       const ll = proj.unproject(x, y);
       const uid = locating;
       locating = null;
@@ -194,6 +206,13 @@ function createSvgMap(container, opts) {
   root.appendChild(status);
   root.appendChild(popup);
   container.appendChild(root);
+  // Redraw when the band changes shape (window resize / rotate) so pins keep filling the frame.
+  let lastKey = '';
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const r = root.getBoundingClientRect();
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (key !== lastKey && r.width > 40) { lastKey = key; draw(); }
+  }) : null;
 
   const api = {
     mode: 'svg',
@@ -210,8 +229,8 @@ function createSvgMap(container, opts) {
       if (l && l.geo) {
         const pt = pos.get(l.uid) || proj.project(l.geo.lat, l.geo.lng);
         popup.appendChild(popupCard(doc, l, { investor: opts.investor !== false }));
-        popup.style.setProperty('left', `${((pt.x / VIEW_W) * 100).toFixed(2)}%`);
-        popup.style.setProperty('top', `${((pt.y / VIEW_H) * 100).toFixed(2)}%`);
+        popup.style.setProperty('left', `${((pt.x / W) * 100).toFixed(2)}%`);
+        popup.style.setProperty('top', `${((pt.y / H) * 100).toFixed(2)}%`);
         popup.removeAttribute('hidden');
       } else popup.setAttribute('hidden', '');
       if (fromMap && opts.onSelect) opts.onSelect(uid);
@@ -222,9 +241,11 @@ function createSvgMap(container, opts) {
       status.textContent = 'Click on the map to place this listing’s pin.';
     },
     update(next) { listings = next; draw(); },
-    destroy() { if (root.parentNode) root.parentNode.removeChild(root); },
+    resize() { draw(); },
+    destroy() { if (ro) ro.disconnect(); if (root.parentNode) root.parentNode.removeChild(root); },
   };
   draw();
+  if (ro) ro.observe(root);
   return api;
 }
 
@@ -275,6 +296,7 @@ function createMapLibreMap(container, opts) {
     if (failed || !opts.fallbackOnError) return;
     failed = true;
     clearTimeout(timer);
+    if (ro) ro.disconnect();
     try { map.remove(); } catch { /* ignore */ }
     if (root.parentNode) root.parentNode.removeChild(root);
     const svg = createSvgMap(container, { ...opts, statusText: FALLBACK_TEXT[reason] || FALLBACK_TEXT.error, fallbackReason: reason });
@@ -286,7 +308,28 @@ function createMapLibreMap(container, opts) {
   map.on('sourcedata', (e) => {
     if (e && e.tile && !tiles) { tiles = true; root.setAttribute('data-tiles', '1'); if (loaded) clearTimeout(timer); }
   });
-  map.on('load', () => { loaded = true; root.setAttribute('data-state', 'loaded'); if (tiles) clearTimeout(timer); draw(); });
+  /** Re-fit the pins after the container settles (full-width band: layout can change after the map is created). */
+  const fit = (animate = false) => {
+    const pts = listings.filter((x) => x.geo);
+    if (!pts.length) return;
+    const lng = pts.map((x) => x.geo.lng), lat = pts.map((x) => x.geo.lat);
+    const r = root.getBoundingClientRect();
+    const pad = Math.max(24, Math.min(PAD, Math.round(Math.min(r.width, r.height) / 5)));
+    // extra room top (legend pill) and bottom (attribution), so edge pins and fanned clusters stay clear of the overlays
+    const padding = { top: pad + 22, bottom: pad + 18, left: pad, right: pad };
+    try { map.fitBounds([[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]], { padding, maxZoom: 15.5, animate }); } catch { /* ignore */ }
+  };
+  let lastSize = '';
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const r = root.getBoundingClientRect();
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (key === lastSize || r.width < 40) return;
+    lastSize = key;
+    try { map.resize(); } catch { /* ignore */ }
+    if (!selected) fit(false);
+  }) : null;
+  if (ro) ro.observe(root);
+  map.on('load', () => { loaded = true; root.setAttribute('data-state', 'loaded'); if (tiles) clearTimeout(timer); map.resize(); fit(false); draw(); });
   map.on('webglcontextlost', () => degrade('webgl'));
 
   function pinEl(l) {
@@ -307,7 +350,18 @@ function createMapLibreMap(container, opts) {
       markers.set(l.uid, m);
     }
     if (selected) api.highlight(selected);
+    fan();
   }
+  /** Fan out markers that would overlap at the current zoom (same block / adjacent parcels), like the SVG map does. */
+  function fan() {
+    const pts = [];
+    for (const [uid, m] of markers) { const ll = m.getLngLat(); const p = map.project(ll); pts.push({ uid, x: p.x, y: p.y }); }
+    if (!pts.length) return;
+    const c = map.getContainer();
+    const pos = spreadPins(pts, 32, c.clientWidth || VIEW_W, c.clientHeight || VIEW_H);
+    for (const p of pts) { const q = pos.get(p.uid); const m = markers.get(p.uid); if (q && m) m.setOffset(q.spread ? [q.x - p.x, q.y - p.y] : [0, 0]); }
+  }
+  map.on('zoomend', () => { if (loaded) fan(); });
   const api = {
     mode: 'maplibre', map,
     get pinCount() { return markers.size; },
@@ -328,13 +382,14 @@ function createMapLibreMap(container, opts) {
       const m = new ml.Marker({ draggable: true, color: opts.accent }).setLngLat(c).addTo(map);
       m.on('dragend', () => { const ll = m.getLngLat(); m.remove(); opts.onLocate && opts.onLocate(uid, { lat: ll.lat, lng: ll.lng }); });
     },
-    update(next) { listings = next; if (loaded) draw(); },
+    update(next) { listings = next; if (loaded) { draw(); fit(true); } },
+    resize() { try { map.resize(); } catch { /* ignore */ } fit(false); },
     /** PNG of the map canvas for the PDF (requires preserveDrawingBuffer). */
     async capture() {
       await new Promise((r) => (map.loaded() ? r() : map.once('idle', r)));
       return map.getCanvas().toDataURL('image/png');
     },
-    destroy() { clearTimeout(timer); failed = true; try { map.remove(); } catch { /* ignore */ } if (root.parentNode) root.parentNode.removeChild(root); },
+    destroy() { clearTimeout(timer); failed = true; if (ro) ro.disconnect(); try { map.remove(); } catch { /* ignore */ } if (root.parentNode) root.parentNode.removeChild(root); },
   };
   return api;
 }
