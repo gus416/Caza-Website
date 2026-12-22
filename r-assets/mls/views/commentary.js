@@ -23,10 +23,13 @@ export function commentaryBlock(doc, report, ctx = {}) {
   const interactive = !!ctx.interactive && !ctx.print;
   if (!interactive) {
     if (!has) return null;
-    return el(doc, 'section', { class: 'take-block' },
+    // Read-only (PDF / share link): editorial market note with the agent's attribution.
+    return el(doc, 'section', { class: 'take-block take-note', 'aria-label': LABEL },
       el(doc, 'div', { class: 'take-head' },
-        el(doc, 'h2', { class: 'take-title', text: LABEL }),
-        ctx.brokerName ? el(doc, 'span', { class: 'take-by', text: ctx.brokerName }) : null),
+        el(doc, 'div', { class: 'take-heading' },
+          el(doc, 'div', { class: 'take-eyebrow', text: 'Market commentary' }),
+          el(doc, 'h2', { class: 'take-title', text: LABEL })),
+        ctx.brokerName ? el(doc, 'span', { class: 'take-by', text: `Prepared by ${ctx.brokerName}` }) : null),
       el(doc, 'ul', { class: 'take-list' }, c.bullets.filter((b) => b && b.trim()).map((b) => el(doc, 'li', { text: b }))));
   }
   if (!has && !ctx.editing) {

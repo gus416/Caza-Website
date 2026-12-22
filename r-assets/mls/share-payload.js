@@ -4,7 +4,7 @@
  * Layer 1 of the 3-layer redaction: the share body is built ONLY from toClientProjection() output that has passed
  * assertClientSafe(), and then rebuilt again here from an explicit allow-list (SHARE_CONTRACT v1, mirrored — but
  * written separately — by supabase/functions/share-report/schema.ts with additionalProperties:false at every level).
- * Never included: agent_only, sale_terms, listing agent phone/email, cma.prepared_for (all Tier 1/Tier 2), source file
+ * Never included: agent_only, sale_terms, listing agent phone/email, listing/buyer agent NAMES (offices stay), cma.prepared_for (all Tier 1/Tier 2), source file
  * names, provenance, flags, edited fields, merge conflicts, source_index, owner tokens.
  * Images never travel inside the payload: photos/logo/headshot become `{asset:n}` references, uploaded separately as
  * JPEG/PNG/WebP bytes (≤ 300 KB, ≤ 40 per report).
@@ -79,7 +79,9 @@ function shareListing(l, assets, includePhotos) {
     public_remarks: s(l.public_remarks, 4000),
     feature_bullets: (l.feature_bullets || []).map((b) => s(b, 160)).filter(Boolean).slice(0, 4),
     photo,
-    attribution: { listing_agent: s(l.attribution?.listing_agent, 120), listing_office: s(l.attribution?.listing_office, 120), buyer_agent: s(l.attribution?.buyer_agent, 120), buyer_office: s(l.attribution?.buyer_office, 120) },
+    // Agent names are never shared: a share link is always a client link with agent contacts hidden (the viewer renders
+    // with tier2_visible.agent_contacts:false, and share-report nulls these two keys server-side too). Offices stay.
+    attribution: { listing_agent: null, listing_office: s(l.attribution?.listing_office, 120), buyer_agent: null, buyer_office: s(l.attribution?.buyer_office, 120) },
   };
 }
 

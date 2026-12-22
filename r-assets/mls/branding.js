@@ -112,3 +112,5 @@ export function licenseLine(b) {
 }
 
 export const CAZA_FOOTER = 'Made with CAZA · usecaza.com';
+/** Report footer credit (PDF + share link), shown only on free / unbranded reports (showCazaFooter or free tier). */
+export const CAZA_REPORT_CREDIT = 'Prepared with Caza';

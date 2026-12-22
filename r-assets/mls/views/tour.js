@@ -61,7 +61,8 @@ function tourCard(doc, l, n, total, ctx) {
   return card;
 }
 
-function feedbackControls(doc, l, fb, ctx) {
+/** Love / Maybe / Pass + note (share viewer). Also used by the property cards grid when Buyer Tour is on. */
+export function feedbackControls(doc, l, fb, ctx) {
   const group = el(doc, 'div', { class: 'fb-choices', role: 'group', 'aria-label': 'Your rating' });
   const note = el(doc, 'textarea', { class: 'fb-note', rows: '2', maxlength: String(NOTE_MAX), placeholder: 'Add a note for your agent', 'aria-label': 'Note for your agent' });
   note.value = fb.note || '';

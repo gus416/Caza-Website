@@ -404,9 +404,12 @@ function projectListingClient(l, tier2, overrides) {
     public_remarks: n.public_remarks,
     feature_bullets: [...n.feature_bullets],
     photo: n.photo ? { ...n.photo } : null, // listing photos are public MLS marketing media (client-safe)
+    // Agent NAMES follow the same Tier 2 switch as their phone/email: with agent_contacts off (the client default) only
+    // the brokerage/office names stay (the MLS "Listing courtesy of <office>" attribution); the MLS disclaimer footer is
+    // rendered from source.mls_name and is unaffected.
     attribution: {
-      listing_agent: n.attribution.listing_agent, listing_office: n.attribution.listing_office,
-      buyer_agent: n.attribution.buyer_agent, buyer_office: n.attribution.buyer_office,
+      listing_agent: tier2.agent_contacts ? n.attribution.listing_agent : null, listing_office: n.attribution.listing_office,
+      buyer_agent: tier2.agent_contacts ? n.attribution.buyer_agent : null, buyer_office: n.attribution.buyer_office,
       ...(tier2.agent_contacts ? { listing_agent_phone: n.attribution.listing_agent_phone, listing_agent_email: n.attribution.listing_agent_email } : {}),
     },
     // agent_only: intentionally absent (Tier 1). Not null — absent, so share validators can reject the key.
