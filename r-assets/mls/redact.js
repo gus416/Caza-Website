@@ -195,3 +195,38 @@ export function maskDeep(value, rootPath, opts = {}) {
 }
 
 function clonePlain(v) { return v == null || typeof v !== 'object' ? v : JSON.parse(JSON.stringify(v)); }
+
+/**
+ * Private-remarks references in PUBLIC text (client views only). Extraction can paraphrase agent-only private remarks
+ * into a public highlight (e.g. "Private remarks reveal: initially under contract at ..."). A sentence that names private /
+ * confidential / agent / broker / office remarks is treated as private-remarks content and removed from client output.
+ * Applied in toClientProjection() and again by the share viewer (fromSharePayload) for links published earlier.
+ */
+export const PRIVATE_REMARKS_REF = /\b(?:private|confidential|agent(?:'s|s')?|broker(?:'s|s')?|office)\s+(?:only\s+)?remarks?\b|\bremarks?\s*\(\s*(?:private|confidential|agent)\s*\)/i;
+
+export function mentionsPrivateRemarks(text) {
+  return typeof text === 'string' && PRIVATE_REMARKS_REF.test(text);
+}
+
+/** Remove sentences that reference private remarks from a free-text value. Returns null when nothing is left. */
+export function stripPrivateRemarksText(text) {
+  if (typeof text !== 'string' || !mentionsPrivateRemarks(text)) return text;
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/);
+  const kept = parts.filter((p) => !mentionsPrivateRemarks(p)).join(' ').trim();
+  return kept || null;
+}
+
+/** Drop list items (feature bullets, commentary bullets) that reference private remarks. */
+export function stripPrivateRemarksList(list) {
+  return Array.isArray(list) ? list.filter((b) => !mentionsPrivateRemarks(b)) : list;
+}
+
+/**
+ * MLS export names such as "AGENT FULL: Residential Income" are agent-facing labels. Client reports show just the
+ * report type ("Residential Income"). Returns null when nothing is left.
+ */
+export function clientReportTypeLabel(label) {
+  if (typeof label !== 'string') return label ?? null;
+  const out = label.replace(/^\s*agent\s+(?:full|detail|single[\s-]?line|report)\s*[:\-\u2013\u2014]?\s*/i, '').trim();
+  return out || null;
+}

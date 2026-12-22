@@ -13,6 +13,7 @@
  * for the shared views (mls/views/*).
  */
 import { normalizeListing, assertClientSafe, STATUSES, PROPERTY_TYPES } from './schema.js';
+import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel } from './redact.js';
 import { THEMES } from './themes.js';
 import { normalizeCommentary, hasCommentary } from './commentary.js';
 
@@ -157,13 +158,16 @@ export function fromSharePayload(payload, assetUrls = {}) {
     const u = url(l.photo);
     if (u) nl.photo = { data_url: u, mime: 'image/jpeg', width: l.photo.width ?? null, height: l.photo.height ?? null, bytes: null, source: 'pdf', source_file: null, page: null, object_id: null };
     nl.origin = l.origin || 'mls';
+    // Defense in depth for links published before the client projection dropped private-remarks content.
+    nl.public_remarks = stripPrivateRemarksText(nl.public_remarks);
+    nl.feature_bullets = stripPrivateRemarksList(nl.feature_bullets);
     return nl;
   });
   return {
     schema_version: 2, id: 'shared', created_at: payload.compiled_on || null, title: payload.title, archetype: payload.archetype,
-    source: { file_name: '', file_sha256: '', input_class: 'csv', page_count: null, row_count: null, mls_platform: null, mls_name: payload.mls_name, report_type_label: payload.report_type_label, audience: 'client', printed_at: null },
+    source: { file_name: '', file_sha256: '', input_class: 'csv', page_count: null, row_count: null, mls_platform: null, mls_name: payload.mls_name, report_type_label: clientReportTypeLabel(payload.report_type_label), audience: 'client', printed_at: null },
     listings, cma: payload.cma ? { ...payload.cma, adjustments: [], prepared_for: null } : null, market: null,
-    commentary: payload.commentary ? { ...payload.commentary, source: 'manual', updated_at: null } : null,
+    commentary: payload.commentary ? { ...payload.commentary, bullets: stripPrivateRemarksList(payload.commentary.bullets || []), source: 'manual', updated_at: null } : null,
     tour: payload.tour ? { order: payload.tour.order, order_source: 'manual' } : null,
     redaction: { mode: 'client', tier2_visible: { sale_terms: false, agent_contacts: false, prepared_for: false }, events: [], reviewed_at: null, overrides: [] },
     compliance: [], extraction: { groups: [], model: null, billable_pages: 0 }, branding_overrides: null,
