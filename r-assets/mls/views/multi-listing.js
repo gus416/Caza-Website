@@ -202,7 +202,7 @@ export function renderMultiListing(doc, report, ctx0) {
   return el(doc, 'div', { class: `report-view multi-listing mode-${ctx.mode} property-${ctx.view.propertyMode}${ctx.view.investor ? ' investor-on' : ' investor-off'}${tourOn ? ' tour-on' : ''}`, dataset: { propertyMode: ctx.view.propertyMode, investor: ctx.view.investor ? 'on' : 'off' } },
     brandHeader(doc, report, ctx),
     blocks.take,
-    kpiBar(doc, listings, ctx.view),
+    kpiBar(doc, filtered, ctx.view), // KPIs follow the status filter (visible listings only)
     blocks.cma,
     listings.length > 500 ? el(doc, 'div', { class: 'notice', text: `Showing the first 500 of ${listings.length} listings. The Excel export includes all of them.` }) : null,
     toolbar,
