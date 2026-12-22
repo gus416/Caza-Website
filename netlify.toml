@@ -151,6 +151,16 @@
     Cache-Control = "no-store"
     Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' data: blob: https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; connect-src https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
+# Pretty URL /report serves report.html but header rules match the request path, so repeat the same headers.
+[[headers]]
+  for = "/report"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' data: blob: https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; connect-src https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 [[headers]]
   for = "/r-assets/*"
   [headers.values]
