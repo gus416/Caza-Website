@@ -1,0 +1,216 @@
+/**
+ * mls/views/multi-listing.js — multi-listing archetype (SPEC §4.1): brand header · KPI bar ·
+ * map slot + sortable comp table · detail drawer per row · optional one-page-per-property appendix.
+ * Shared by compiler (screen) and report-print (PDF). DOM-safe: no HTML-string sinks.
+ */
+import { el } from './dom.js';
+import { brandHeader, brandFooter, listingCard, statusChip, agentOnlyBlock, listingThumb } from './common.js';
+import { deriveMetrics, marketSummary, hoaMonthly } from '../derive.js';
+import { fmtUSD, fmtNum, fmtPct, fmtRatio, displayAddress, cityStateZip } from '../format.js';
+import { resolveView } from '../property-mode.js';
+import { filterByGroups } from '../status-style.js';
+import { statusLegend } from './legend.js';
+import { cmaBlock, addSubjectCard } from './cma.js';
+import { commentaryBlock } from './commentary.js';
+import { tourCards } from './tour.js';
+
+const bedsBaths = (l) => (l.beds == null && l.baths_total == null ? null : `${l.beds ?? '—'} / ${l.baths_total ?? '—'}`);
+
+/**
+ * Multifamily layout (unchanged from Phase 1) — `investor` columns are hidden when Investor Mode is OFF.
+ * `income` columns additionally need NOI/GSI data on at least one listing.
+ */
+export const TABLE_COLUMNS = [
+  { key: 'index', label: '#', get: (l) => l.index, fmt: (v) => String(v) },
+  { key: 'address', label: 'Address', get: (l) => displayAddress(l.address), fmt: (v) => v, path: 'address.line1' },
+  { key: 'status', label: 'Status', get: (l) => l.status },
+  { key: 'units', label: 'Units', get: (l, d) => d.units, fmt: (v) => fmtNum(v), investor: true },
+  { key: 'sqft', label: 'SqFt', get: (l) => l.sqft, fmt: (v) => fmtNum(v), path: 'sqft', editable: 'number' },
+  { key: 'price', label: 'Price', get: (l, d) => d.price_basis, fmt: (v) => fmtUSD(v), path: 'prices.close', editable: 'number' },
+  { key: 'ppsf', label: '$/SqFt', get: (l, d) => d.price_per_sqft, fmt: (v) => fmtUSD(v, 2), path: 'prices.printed_price_per_sqft' },
+  { key: 'ppu', label: '$/Unit', get: (l, d) => d.price_per_unit, fmt: (v) => fmtUSD(v), investor: true },
+  { key: 'sl', label: 'Sale/List', get: (l, d) => d.sale_to_list, fmt: (v) => fmtPct(v, 1) },
+  { key: 'dom', label: 'DOM', get: (l) => l.dom, fmt: (v) => fmtNum(v), path: 'dom', editable: 'number' },
+  { key: 'cap', label: 'Cap', get: (l, d) => d.implied_cap_rate, fmt: (v) => fmtPct(v), income: true, investor: true, path: 'income.noi' },
+  { key: 'grm', label: 'GRM', get: (l, d) => d.implied_grm, fmt: (v) => fmtRatio(v), income: true, investor: true, path: 'income.gsi' },
+];
+
+/** SFR / condo columns (Investor Mode OFF). */
+export const SFR_COLUMNS = [
+  TABLE_COLUMNS[0], TABLE_COLUMNS[1], TABLE_COLUMNS[2],
+  { key: 'bedsbaths', label: 'Bd / Ba', get: (l) => bedsBaths(l), fmt: (v) => v ?? '—' },
+  TABLE_COLUMNS[4],
+  { key: 'lot', label: 'Lot SqFt', get: (l) => l.lot_sqft, fmt: (v) => fmtNum(v), path: 'lot_sqft', editable: 'number' },
+  { key: 'year', label: 'Built', get: (l) => l.year_built, fmt: (v) => (v == null ? '—' : String(v)), path: 'year_built' },
+  TABLE_COLUMNS[5], TABLE_COLUMNS[6], TABLE_COLUMNS[8], TABLE_COLUMNS[9],
+  { key: 'hoa', label: 'HOA / mo', get: (l) => hoaMonthly(l), fmt: (v) => fmtUSD(v), optional: 'hoa' },
+];
+
+/** Extra investor columns appended to the SFR layout when Investor Mode is ON (shown where data exists). */
+export const SFR_INVESTOR_COLUMNS = [
+  { ...TABLE_COLUMNS[3], optional: 'units' },
+  { ...TABLE_COLUMNS[7], optional: 'units' },
+  { key: 'rent', label: 'Rent / mo', get: (l, d) => d.actual_monthly_rent, fmt: (v) => fmtUSD(v), investor: true, optional: 'rent' },
+  TABLE_COLUMNS[10], TABLE_COLUMNS[11],
+];
+
+const ALL_COLUMNS = [...TABLE_COLUMNS, ...SFR_COLUMNS, ...SFR_INVESTOR_COLUMNS];
+
+/**
+ * Columns for a view. Multifamily + Investor ON = the Phase 1 layout exactly.
+ * @param {object[]} listings
+ * @param {{propertyMode:'multifamily'|'sfr', investor:boolean}} view
+ */
+export function columnsFor(listings, view = { propertyMode: 'multifamily', investor: true }) {
+  const income = listings.some((l) => l.income && (l.income.noi != null || l.income.gsi != null));
+  const has = {
+    hoa: listings.some((l) => hoaMonthly(l) != null),
+    units: listings.some((l) => deriveMetrics(l).units != null),
+    rent: listings.some((l) => deriveMetrics(l).actual_monthly_rent != null),
+  };
+  // Investor OFF → SFR layout (no Units, $/Unit, Cap, GRM, rent) whatever the property mode.
+  const cols = !view.investor ? SFR_COLUMNS
+    : view.propertyMode === 'multifamily' ? TABLE_COLUMNS : [...SFR_COLUMNS, ...SFR_INVESTOR_COLUMNS];
+  return cols.filter((c) => (!c.income || income) && (!c.optional || has[c.optional]));
+}
+
+export function kpiBar(doc, listings, view = { propertyMode: 'multifamily', investor: true }) {
+  const s = marketSummary(listings);
+  let tiles;
+  if (view.propertyMode === 'multifamily' && view.investor) {
+    tiles = [
+      ['Listings', String(s.count)], ['Median price', fmtUSD(s.median_price)], ['Average price', fmtUSD(s.avg_price)],
+      ['Median $/SqFt', fmtUSD(s.median_ppsf, 2)], ['Median DOM', fmtNum(s.median_dom, s.median_dom % 1 ? 1 : 0)],
+    ];
+    if (s.median_cap != null) tiles.push(['Median cap rate', fmtPct(s.median_cap)]);
+  } else {
+    tiles = [
+      ['Listings', String(s.count)], ['Median price', fmtUSD(s.median_price)], ['Average price', fmtUSD(s.avg_price)],
+      ['Median $/SqFt', fmtUSD(s.median_ppsf, 2)], ['Median sale/list', fmtPct(s.median_sale_to_list, 1)],
+      ['Median DOM', fmtNum(s.median_dom, s.median_dom % 1 ? 1 : 0)],
+      s.avg_year_built != null ? ['Avg year built', String(Math.round(s.avg_year_built))] : ['Median lot SqFt', fmtNum(s.median_lot)],
+    ];
+    if (view.investor) {
+      if (s.median_cap != null) tiles.push(['Median cap rate', fmtPct(s.median_cap)]);
+      if (s.median_grm != null) tiles.push(['Median GRM', fmtRatio(s.median_grm)]);
+    }
+  }
+  return el(doc, 'section', { class: `kpi-bar kpi-${view.propertyMode}${view.investor ? ' kpi-investor' : ''}` }, tiles.map(([k, v]) => el(doc, 'div', { class: 'kpi' }, el(doc, 'div', { class: 'kpi-value', text: v }), el(doc, 'div', { class: 'kpi-label', text: k }))));
+}
+
+export function sortListings(listings, sort) {
+  if (!sort || !sort.key) return [...listings];
+  const col = ALL_COLUMNS.find((c) => c.key === sort.key);
+  if (!col) return [...listings];
+  const dir = sort.dir === 'desc' ? -1 : 1;
+  return [...listings].sort((a, b) => {
+    const va = col.get(a, deriveMetrics(a)), vb = col.get(b, deriveMetrics(b));
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb))) * dir;
+  });
+}
+
+/**
+ * Comp table. Rows carry data-uid (map sync), verify underline on flagged cells, edited dot.
+ * @param {object} ctx {mode, sort, print, selectedUid, onSort, onRowClick, onRowHover, onEdit}
+ */
+export function compTable(doc, listings, ctx) {
+  const view = ctx.view || resolveView({ listings });
+  const cols = columnsFor(listings, view);
+  const photos = listings.some((l) => l.photo);
+  const sorted = sortListings(listings, ctx.sort);
+  const thead = el(doc, 'thead', {}, el(doc, 'tr', {}, cols.map((c) => el(doc, 'th', {
+    scope: 'col', dataset: { sort: c.key }, class: [`col-${c.key}`, ctx.sort?.key === c.key ? `sorted ${ctx.sort.dir || 'asc'}` : ''].filter(Boolean).join(' '),
+    on: ctx.onSort ? { click: () => ctx.onSort(c.key) } : null, text: c.label,
+  }))));
+  const tbody = el(doc, 'tbody', {});
+  for (const l of sorted) {
+    const d = deriveMetrics(l);
+    const tr = el(doc, 'tr', {
+      class: ['comp-row', ctx.selectedUid === l.uid ? 'selected' : ''].filter(Boolean).join(' '), dataset: { uid: l.uid }, tabindex: ctx.print ? null : '0',
+      on: ctx.print ? null : {
+        click: () => ctx.onRowClick && ctx.onRowClick(l.uid),
+        mouseenter: () => ctx.onRowHover && ctx.onRowHover(l.uid),
+        mouseleave: () => ctx.onRowHover && ctx.onRowHover(null),
+      },
+    });
+    for (const c of cols) {
+      const v = c.get(l, d);
+      const flagged = c.path && (l.flags || []).some((f) => f.severity === 'verify' && (f.field_path === c.path || f.field_path.startsWith(c.path)));
+      const edited = c.path && (l.edited_fields || []).includes(c.path);
+      const td = el(doc, 'td', { class: [`col-${c.key}`, flagged ? 'verify' : '', edited ? 'edited' : ''].filter(Boolean).join(' '), dataset: c.editable && !ctx.print ? { edit: c.path, kind: c.editable } : null });
+      if (c.key === 'status') td.appendChild(statusChip(doc, v));
+      else if (c.key === 'address') {
+        const box = photos ? el(doc, 'div', { class: 'addr-text' }) : td;
+        box.appendChild(el(doc, 'div', { class: 'addr', text: v || '(no address)' }));
+        box.appendChild(el(doc, 'div', { class: 'addr-sub', text: cityStateZip(l.address) }));
+        if (!ctx.print && ctx.dupUids && ctx.dupUids.has(l.uid)) box.appendChild(el(doc, 'span', { class: 'dup-chip', title: 'Possible duplicate: same address as another listing with a different MLS number. Review it in the notice above.', text: 'Duplicate?' }));
+        // "Locate" is a broker action: only offered where a handler exists (compiler), never in the client share viewer.
+        if (!l.geo && !ctx.print && ctx.onLocate) box.appendChild(el(doc, 'button', { type: 'button', class: 'locate-btn', dataset: { locate: l.uid }, text: 'Locate', on: { click: (e) => { e.stopPropagation?.(); ctx.onLocate(l.uid); } } }));
+        if (photos) td.appendChild(el(doc, 'div', { class: 'addr-wrap' }, listingThumb(doc, l, { cls: 'thumb' }), box));
+      } else td.textContent = c.fmt ? c.fmt(v) : String(v ?? '—');
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+    if (!ctx.print) {
+      // Detail drawer row (opened by selecting the row)
+      const drawer = el(doc, 'tr', { class: 'detail-row', dataset: { detailFor: l.uid }, hidden: ctx.selectedUid !== l.uid },
+        el(doc, 'td', { colspan: String(cols.length) }, listingCard(doc, l, { ...ctx, showFlags: true })));
+      tbody.appendChild(drawer);
+    } else if (ctx.mode === 'agent' && l.agent_only) {
+      // In print, agent-only blocks follow their row inside the table (red block, Agent Mode only)
+      const blk = agentOnlyBlock(doc, l, ctx);
+      if (blk) tbody.appendChild(el(doc, 'tr', { class: 'agent-only-row' }, el(doc, 'td', { colspan: String(cols.length) }, blk)));
+    }
+  }
+  return el(doc, 'table', { class: 'comp-table' }, thead, tbody);
+}
+
+/**
+ * v2 report blocks shared by every view: Broker's Take (top), Subject + Suggested Value Range, status legend.
+ * All are opt-in through ctx (absent → nothing rendered, so v1 output is unchanged).
+ *   ctx.take      → commentaryBlock ctx (compiler: interactive editor; print/viewer: read-only, hidden when empty)
+ *   ctx.cmaUi     → cmaBlock ctx (compiler: comp picker, manual range, edit/remove subject; onAddSubject → add card)
+ *   ctx.palette   → statusPalette(); turns on the legend (+ filter chips when ctx.onToggleStatus is set)
+ *   ctx.statusFilter (Set of groups shown; empty = all), ctx.tourMode + ctx.tour (+ ctx.tourUi) → Buyer Tour cards
+ */
+export function v2Blocks(doc, report, ctx) {
+  const hasSubject = report.listings.some((l) => l.role === 'subject');
+  return {
+    take: commentaryBlock(doc, report, { print: ctx.print, brokerName: ctx.branding && ctx.branding.name, ...(ctx.take || {}) }),
+    cma: hasSubject && report.cma ? cmaBlock(doc, report, { print: ctx.print, ...(ctx.cmaUi || {}) })
+      : !ctx.print && ctx.cmaUi && ctx.cmaUi.onAddSubject ? addSubjectCard(doc, ctx.cmaUi) : null,
+  };
+}
+
+/**
+ * Full multi-listing view.
+ * @param {Document} doc
+ * @param {object} report projection (client or agent)
+ * @param {object} ctx {mode, branding, compiledDate, tier, print, appendix, sort, selectedUid, handlers..., mapNode, + v2Blocks ctx}
+ */
+export function renderMultiListing(doc, report, ctx0) {
+  const ctx = { ...ctx0, view: ctx0.view || resolveView(report) };
+  const listings = report.listings.filter((l) => l.role !== 'subject');
+  const filtered = ctx.statusFilter && ctx.statusFilter.size ? filterByGroups(listings, ctx.statusFilter) : listings;
+  const shown = filtered.slice(0, 500);
+  const blocks = v2Blocks(doc, report, ctx);
+  const tourOn = !!(ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length);
+  const legend = ctx.palette ? statusLegend(doc, report.listings, ctx.palette, { filter: ctx.statusFilter, onToggle: ctx.onToggleStatus, print: ctx.print }) : null;
+  const toolbar = legend || ctx.toolbarExtra ? el(doc, 'div', { class: 'report-toolbar' }, legend, el(doc, 'div', { class: 'spacer' }), ctx.toolbarExtra || null) : null;
+  const left = tourOn && !ctx.print ? tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name }) : compTable(doc, shown, ctx);
+  return el(doc, 'div', { class: `report-view multi-listing mode-${ctx.mode} property-${ctx.view.propertyMode}${ctx.view.investor ? ' investor-on' : ' investor-off'}${tourOn ? ' tour-on' : ''}`, dataset: { propertyMode: ctx.view.propertyMode, investor: ctx.view.investor ? 'on' : 'off' } },
+    brandHeader(doc, report, ctx),
+    blocks.take,
+    kpiBar(doc, listings, ctx.view),
+    blocks.cma,
+    listings.length > 500 ? el(doc, 'div', { class: 'notice', text: `Showing the first 500 of ${listings.length} listings. The Excel export includes all of them.` }) : null,
+    toolbar,
+    el(doc, 'div', { class: ctx.print ? 'print-map-table' : 'split' },
+      el(doc, 'div', { class: `split-table${tourOn && !ctx.print ? ' tour-pane' : ''}` }, left),
+      el(doc, 'div', { class: 'split-map map-slot' }, ctx.mapNode || null)),
+    tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, orderSource: ctx.tour.order_source }) : null,
+    ctx.print && ctx.appendix ? el(doc, 'section', { class: 'appendix' },
+      shown.map((l) => el(doc, 'div', { class: 'appendix-page' }, listingCard(doc, l, { ...ctx, showFlags: false })))) : null,
+    brandFooter(doc, report, ctx));
+}

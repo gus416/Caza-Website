@@ -123,3 +123,36 @@
 
 # Old single-page blog anchors (/blog#how-to-see-zillow-saves etc.) are handled
 # client-side in blog.html, since fragments never reach the server.
+
+# ---------------------------------------------------------------------------
+# Shareable Client Reports (CAZA MLS Report Compiler v2): usecaza.com/r/<slug>
+# Rendered client-side by /report.html + /report.js from the share-report Edge Function.
+# Staged only: needs a PR + Deploy Preview + Gustavo's yes before it goes live.
+[[redirects]]
+  from = "/r/*"
+  to = "/report.html"
+  status = 200
+
+[[headers]]
+  for = "/r/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' data: blob: https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; connect-src https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/report.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' data: blob: https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; connect-src https://spdwunmcrbeifocsqmib.supabase.co https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/r-assets/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=3600, must-revalidate"
