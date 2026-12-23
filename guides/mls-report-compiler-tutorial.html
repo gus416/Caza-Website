@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLS Report Compiler Tutorial: Branded Client Reports Step by Step | Caza Guides</title>
+<meta name="description" content="Step by step: export comps from your MLS, compile them in Caza, add your branding, save a PDF or share a client link with Buyer Tour, and track client feedback.">
+<link rel="canonical" href="https://usecaza.com/guides/mls-report-compiler-tutorial">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/guides/mls-report-compiler-tutorial">
+<meta property="og:title" content="MLS Report Compiler tutorial: from MLS export to client report in five steps">
+<meta property="og:description" content="Step by step: export comps from your MLS, compile them in Caza, add your branding, save a PDF or share a client link with Buyer Tour, and track client feedback.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="MLS Report Compiler tutorial: from MLS export to client report in five steps">
+<meta name="twitter:description" content="Step by step: export comps from your MLS, compile them in Caza, add your branding, save a PDF or share a client link with Buyer Tour, and track client feedback.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=20261217a">
+<style>
+.gfaq h3{font-size:18px;margin:18px 0 6px}
+a.fn{font-weight:700;text-decoration:none;white-space:nowrap}
+a.fn sup{font-size:.75em;line-height:0}
+a.fn.fn-next sup::before{content:", "}
+.post-page h2,.post-page h3{scroll-margin-top:24px}
+.post-page .table-scroll{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 22px;overscroll-behavior-x:contain}
+.post-page .table-scroll table{width:100%;min-width:100%;margin:0}
+.post-page .table-scroll.wide table{min-width:40rem}
+.post-page .table-scroll th,.post-page .table-scroll td{white-space:normal;text-align:left;padding:10px 16px 10px 0;vertical-align:top}
+.post-page .table-scroll th:last-child,.post-page .table-scroll td:last-child{text-align:left;white-space:normal;padding-right:2px}
+.post-page .table-scroll .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.post-page .table-scroll tr.total th,.post-page .table-scroll tr.total td{font-weight:700}
+.post-page .table-scroll th.num{text-align:right;white-space:normal}
+.post-page .table-scroll td.num:last-child{white-space:nowrap;text-align:right}
+.post-page .table-scroll caption{caption-side:top;text-align:left;font-size:15px;font-weight:600;color:var(--ink);padding:0 0 8px}
+@media (max-width:760px){
+  .post-page .table-scroll.wide{overflow:visible}
+  .post-page .table-scroll.wide table{min-width:0;width:100%}
+  .post-page .table-scroll.wide thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .post-page .table-scroll.wide tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0 10px}
+  .post-page .table-scroll.wide th,.post-page .table-scroll.wide td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:auto;border:0;padding:4px 0;text-align:left;white-space:normal}
+  .post-page .table-scroll.wide th:last-child,.post-page .table-scroll.wide td:last-child{text-align:right;white-space:normal;padding-right:0}
+  .post-page .table-scroll.wide th[scope="row"]{display:block;font-size:16px;padding-bottom:6px}
+  .post-page .table-scroll.wide td[data-label]{flex-wrap:wrap}
+  .post-page .table-scroll.wide td[data-label]::before{content:attr(data-label);flex:1 1 8rem;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--sub);text-align:left}
+  .post-page .table-scroll.wide .num{margin-left:auto;text-align:right;white-space:nowrap}
+  .post-page .table-scroll.wide td.txt{text-align:left}
+  .post-page .table-scroll.wide caption{display:block;width:auto;max-width:100%}
+}
+.sources{margin-top:8px}
+.sources ol{margin-left:22px}
+.sources li{overflow-wrap:anywhere}
+.sources .fn-back{display:inline-block;margin-top:4px}
+
+.post-page figure.tut-shot{margin:18px 0 26px}
+.post-page figure.tut-shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff;box-shadow:0 14px 34px rgba(13,20,48,.10)}
+.post-page figure.tut-shot.narrow img{max-width:380px}
+.post-page figure.tut-shot.page img{max-width:760px}
+.post-page figure.tut-shot figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.post-page .toc{margin:0 0 26px;padding:16px 20px;border:1px solid var(--rule);border-radius:12px;background:var(--vellum)}
+.post-page .toc p{margin:0 0 8px;font-weight:700}
+.post-page .toc ol{margin:0 0 0 22px}
+.post-page .toc li{margin:4px 0}
+.post-page .step-list li{margin-bottom:8px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://usecaza.com/#org",
+   "name": "Caza",
+   "url": "https://usecaza.com/"
+  },
+  {
+   "@type": "Article",
+   "inLanguage": "en-US",
+   "image": "https://usecaza.com/og-image.png",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://usecaza.com/#org",
+    "name": "Caza",
+    "url": "https://usecaza.com/"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://usecaza.com/blog#blog",
+    "name": "Caza Guides",
+    "url": "https://usecaza.com/blog"
+   },
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "@id": "https://usecaza.com/guides/mls-report-compiler-tutorial#article",
+   "url": "https://usecaza.com/guides/mls-report-compiler-tutorial",
+   "mainEntityOfPage": "https://usecaza.com/guides/mls-report-compiler-tutorial",
+   "headline": "MLS Report Compiler tutorial: from MLS export to client report in five steps",
+   "description": "Step by step: export comps from your MLS, compile them in Caza, add your branding, save a PDF or share a client link with Buyer Tour, and track client feedback.",
+   "wordCount": 1071,
+   "articleSection": "Tutorial for agents",
+   "keywords": "MLS Report Compiler, MLS comps report, branded client report, shareable client link, Buyer Tour, Caza"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://usecaza.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "MLS Report Compiler tutorial: from MLS export to client report in five steps",
+     "item": "https://usecaza.com/guides/mls-report-compiler-tutorial"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to make a branded MLS client report with Caza",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Export from your MLS",
+     "text": "Export your comps from the MLS as a PDF, CSV or TSV file.",
+     "url": "https://usecaza.com/guides/mls-report-compiler-tutorial#step-1"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Open the MLS Report Compiler and drop your file",
+     "text": "Open the Caza popup, click Compile MLS Report, and drop your file in.",
+     "url": "https://usecaza.com/guides/mls-report-compiler-tutorial#step-2"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Set your branding, theme and optional Agent Notes",
+     "text": "Open Brand Studio to add your logo, headshot, contact details and theme, and type Agent Notes if you want them.",
+     "url": "https://usecaza.com/guides/mls-report-compiler-tutorial#step-3"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Save as PDF or publish a shareable client link",
+     "text": "Click Export PDF, or click Share, choose an expiry, turn on Buyer Tour Mode if you want it, and publish the link.",
+     "url": "https://usecaza.com/guides/mls-report-compiler-tutorial#step-4"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Track opens, ratings and notes in Shared links",
+     "text": "Open Shared links to see opens, client Favorite, Maybe and Pass choices, and client notes.",
+     "url": "https://usecaza.com/guides/mls-report-compiler-tutorial#step-5"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which MLS exports does the compiler read?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. If your MLS exports Excel, save it as CSV first. Members can export a compiled report to Excel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my client need an account to open a share link?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens in the browser on a phone or computer with no login, until it expires or you revoke it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my client see private remarks or lockbox details?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not in the client-ready version. Client-Ready mode removes agent-only fields such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. Check the Redactions list before you send."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a share link last?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "30 days by default, or 7 or 90 days if you choose. You can revoke a link earlier from Shared links."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are there no Favorite, Maybe or Pass buttons on some listings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In Buyer Tour Mode, only Active and Coming Soon listings are tour stops with feedback buttons. Closed and Pending comps are there for reference."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-mls-report-compiler-tutorial">Add to Chrome</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/blog">Guides</a> · Tutorial for agents</p>
+    <h1>MLS Report Compiler tutorial: from MLS export to client report in five steps</h1>
+    <p class="lede">A short walkthrough for agents who use Caza: export from your MLS, compile the report, brand it, send it as a PDF or a share link, and see what your client thought.</p>
+  </div></div>
+
+  <div class="wrap">
+    <article class="post post-page">
+      <div class="post-meta"><span class="tag">Tutorial for agents</span><span id="read-time">5 min read</span><span>Last updated <time datetime="2026-12-22">December 22, 2026</time></span></div>
+
+<p><strong>Short answer:</strong> Export your comps from the MLS as a PDF, CSV or TSV file, open <strong>Compile MLS Report</strong> from the Caza popup, and drop the file in. Check the listings, set your branding in Brand Studio, then save the report as a PDF or publish a shareable client link. For a list of homes to show a buyer, turn on Buyer Tour Mode before you publish, and check opens, ratings and notes later in Shared links.</p>
+
+<p>This walkthrough is for agents who already use Caza. The MLS Report Compiler comes with Caza 2.16.0. If you don&rsquo;t see <strong>Compile MLS Report</strong> in the popup yet, update Caza from the Chrome Web Store or wait for Chrome to update it.</p>
+
+<div class="toc">
+  <p>The five steps</p>
+  <ol>
+    <li><a href="#step-1">Export from your MLS</a></li>
+    <li><a href="#step-2">Open the MLS Report Compiler and drop your file</a></li>
+    <li><a href="#step-3">Set your branding, theme and optional Agent Notes</a></li>
+    <li><a href="#step-4">Save as PDF or publish a shareable client link</a></li>
+    <li><a href="#step-5">Track opens, ratings and notes in Shared links</a></li>
+  </ol>
+</div>
+
+<h2 id="step-1">Step 1: Export from your MLS</h2>
+<p>Run your comp search in the MLS the way you normally would, then export the results. The compiler reads:</p>
+<ul>
+  <li><strong>MLS PDFs</strong>, including Agent Full, Client Full, 1-Line, 3-Line and CMA reports. Scanned or image-only PDFs work too, such as some CRMLS Matrix printouts.</li>
+  <li><strong>CSV or TSV exports</strong> of the results grid.</li>
+</ul>
+<p>If your MLS exports Excel, save or export that spreadsheet as CSV first. You can drop several exports at once, for example Active, Pending and Sold, and the compiler merges them into one report. Files can be up to 40 MB.</p>
+<p>There is no board setup, IDX feed or MLS login inside Caza. It only reads the file you exported.</p>
+
+<h2 id="step-2">Step 2: Open the MLS Report Compiler and drop your file</h2>
+<ol class="step-list">
+  <li>Click the Caza icon in the Chrome toolbar to open the popup.</li>
+  <li>Click <strong>Compile MLS Report</strong>. The compiler opens in its own tab.</li>
+  <li>Drop your file on the page, or click <strong>Choose files&hellip;</strong></li>
+</ol>
+<figure class="tut-shot narrow">
+  <img src="/img/mls/mls-popup.webp" width="380" height="560" loading="lazy" alt="The Caza popup on version 2.16.0 with the Compile MLS Report button.">
+  <figcaption>The Caza popup. Compile MLS Report is the third button.</figcaption>
+</figure>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-dropzone.webp" width="1280" height="800" loading="lazy" alt="The MLS Report Compiler start screen: Drop an MLS PDF, CSV or TSV, with a Choose files button and a Recent reports list.">
+  <figcaption>The compiler before a file is added.</figcaption>
+</figure>
+<p>Caza pulls the listing details out of the export, takes the main photo for each listing from an MLS PDF, and places every comp on an interactive street map. When it finishes, check the listings against your export. If an address has no map pin, use the option to locate it.</p>
+<p>Before anything goes to a client, keep <strong>Client-Ready</strong> switched on. It removes agent-only content such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. Click <strong>Redactions</strong> to see exactly what was taken out. &ldquo;Listing courtesy of&rdquo; stays on Active and Pending listings and is left off Closed, Sold and Leased comps.</p>
+
+<h2 id="step-3">Step 3: Set your branding, theme and optional Agent Notes</h2>
+<p>Click <strong>Brand Studio</strong> in the top right of the compiler. With a membership you can add:</p>
+<ul>
+  <li>Your logo. Caza suggests brand colors from the logo, and <strong>Match Logo Colors</strong> applies them.</li>
+  <li>Your headshot, brokerage, phone, email and license number.</li>
+  <li>A color theme and a light or dark header style.</li>
+</ul>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-brand-studio.webp" width="1280" height="800" loading="lazy" alt="Brand Studio open beside a compiled report, showing theme choices, header style, primary and accent colors, and Match Logo Colors. Sample branding.">
+  <figcaption>Brand Studio, with sample branding.</figcaption>
+</figure>
+<p>Without a membership, reports use the standard Caza design with your name and phone in the header.</p>
+<p><strong>Agent Notes</strong> is the optional box near the top of the report. It stays hidden unless you type in it. Use it for a short note to the client, or for details worth remembering, like the trip they mentioned or the close date they need.</p>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-agent-notes.webp" width="1280" height="900" loading="lazy" alt="A compiled report in the compiler with the optional Agent Notes box filled in.">
+  <figcaption>Agent Notes only shows on the report, PDF and share link when it has text in it.</figcaption>
+</figure>
+
+<h2 id="step-4">Step 4: Save as PDF or publish a shareable client link</h2>
+<p><strong>Save as PDF.</strong> Click <strong>Export PDF</strong> to make a clean, print-ready PDF of the report with the map and the comps. Members can also click <strong>Export Excel</strong> for a spreadsheet of the client version.</p>
+<figure class="tut-shot page">
+  <img src="/img/mls/mls-pdf-report.webp" width="1190" height="1540" loading="lazy" alt="Page one of a branded MLS comps PDF: brokerage logo, agent name and contact details, summary figures, a numbered map of the comps and the comps table. Sample data.">
+  <figcaption>A branded PDF report with sample data.</figcaption>
+</figure>
+<p><strong>Publish a shareable client link.</strong> This is a membership feature.</p>
+<ol class="step-list">
+  <li>Click <strong>Share</strong>. The dialog shows what the link will include.</li>
+  <li>Pick when the link expires: 30 days by default, or 7 or 90 days.</li>
+  <li>Add an optional <strong>Client or link label</strong>, such as the client&rsquo;s name. Only you see it, in your Shared links list.</li>
+  <li>For buyers who are going to see homes, tick <strong>Buyer Tour Mode</strong>.</li>
+  <li>Click <strong>Publish link</strong>, then copy the link and send it.</li>
+</ol>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-share-dialog.webp" width="1280" height="800" loading="lazy" alt="The Share this report dialog listing what the client-ready link includes, an expiry choice and the Buyer Tour Mode checkbox. Sample data.">
+  <figcaption>The Share dialog, with sample data.</figcaption>
+</figure>
+<p>The link opens at usecaza.com/r/ and works on a phone or a computer with no login. It carries the client-ready version of the report and your branding.</p>
+<p><strong>Buyer Tour Mode</strong> puts the Active and Coming Soon listings first as tour stops. At each stop the client can tap <strong>Favorite</strong>, <strong>Maybe</strong> or <strong>Pass</strong>, add a note for you, and open the address in Maps. Closed and Pending comps have no feedback buttons. The client can still click <strong>Show all listings</strong> to see every comp with its full details.</p>
+<figure class="tut-shot page">
+  <img src="/img/mls/mls-buyer-tour.webp" width="1265" height="1330" loading="lazy" alt="A shared client link in Buyer Tour mode: the report header with sample agent branding, a map of the tour stops, and stop cards with Open in Maps, Favorite, Maybe, Pass and a note box.">
+  <figcaption>A Buyer Tour link as the client sees it, with sample data.</figcaption>
+</figure>
+
+<h2 id="step-5">Step 5: Track opens, ratings and notes in Shared links</h2>
+<p>Open the report in the compiler and go to <strong>Shared links</strong>. For each link you&rsquo;ll see:</p>
+<ul>
+  <li>Your private client or link label, and when the link expires.</li>
+  <li>How many times it was opened, how many unique viewers, and when it was last opened.</li>
+  <li><strong>Client feedback</strong>: each client&rsquo;s Favorite, Maybe and Pass choices and the notes they left, listed by stop.</li>
+</ul>
+<p><strong>Copy link</strong> copies it again, and <strong>Revoke</strong> turns a link off right away. Removing Caza does not turn off links you already published, so revoke them first if you need to.</p>
+
+<h2 id="plans">What each plan includes</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">MLS Report Compiler</th><th scope="col">Without a membership</th><th scope="col">Membership ($11.99/month or $99/year)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">CSV and TSV compiling</th><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><th scope="row">MLS PDF compiling</th><td>2 a month</td><td>40 a month</td></tr>
+    <tr><th scope="row">PDF export</th><td>Included</td><td>Included</td></tr>
+    <tr><th scope="row">Excel export</th><td>Not included</td><td>Included</td></tr>
+    <tr><th scope="row">Logo, headshot, colors and themes</th><td>Standard Caza design with your name and phone</td><td>Included</td></tr>
+    <tr><th scope="row">Shareable client links and Buyer Tour</th><td>Not included</td><td>Included</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="privacy">What leaves your browser</h2>
+<p>Your Zillow browsing in Caza stays in your browser. The MLS Report Compiler is different, and only when you use it: MLS PDFs are read with the help of Caza&rsquo;s servers, addresses without coordinates are looked up to place map pins, and a client-safe copy of a report is stored only when you publish a share link. CSV and TSV files are compiled on your device. The details are in the <a href="/privacy#mls-report-compiler">privacy policy</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="gfaq">
+  <h3>Which MLS exports does the compiler read?</h3>
+  <p>MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. If your MLS exports Excel, save it as CSV first. Members can export a compiled report to Excel.</p>
+  <h3>Does my client need an account to open a share link?</h3>
+  <p>No. The link opens in the browser on a phone or computer with no login, until it expires or you revoke it.</p>
+  <h3>Can my client see private remarks or lockbox details?</h3>
+  <p>Not in the client-ready version. Client-Ready mode removes agent-only fields such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. Check the Redactions list before you send.</p>
+  <h3>How long does a share link last?</h3>
+  <p>30 days by default, or 7 or 90 days if you choose. You can revoke a link earlier from Shared links.</p>
+  <h3>Why are there no Favorite, Maybe or Pass buttons on some listings?</h3>
+  <p>In Buyer Tour Mode, only Active and Coming Soon listings are tour stops with feedback buttons. Closed and Pending comps are there for reference.</p>
+</div>
+
+<p>Caza is not affiliated with or endorsed by Zillow Group or any MLS. MLS names are used only to say which exports the compiler reads. Check your MLS rules before you share MLS data with a client.</p>
+
+      <div class="post-cta">
+        <p><strong>Turn an MLS export into a branded client report with Caza.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-mls-report-compiler-tutorial" class="btn">Add to Chrome</a>
+      </div>
+      <div class="related">
+        <h3>Related</h3>
+        <p><a href="/guides/mls-report-compiler">New in Caza 2.16.0: MLS Report Compiler and branded client reports</a></p>
+        <p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow</a></p>
+        <p><a href="/blog">All guides</a> &middot; <a href="/privacy#mls-report-compiler">Privacy: MLS Report Compiler</a></p>
+      </div>
+    </article>
+    <a class="back" href="/blog">Back to all guides</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>Demand, comps and investor numbers for Zillow listings. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/#features">Features</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/blog#renters">For renters</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms of sale</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="mailto:gus@usecaza.com">Contact</a>
+      <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script src="/m.js?v=20261217a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>

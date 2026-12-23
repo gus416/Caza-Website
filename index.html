@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caza: Zillow Chrome extension for rent, cash flow and comps</title>
-<meta name="description" content="Zillow Chrome extension: rent estimate, cash flow, sales comps, cap rate and Demand Score. 3 sales and 3 rental comps reports/mo included without a membership.">
+<title>Caza: MLS client reports, Buyer Tours and Zillow comps in Chrome</title>
+<meta name="description" content="Agent and broker toolkit in Chrome: branded MLS client reports, shareable links and Buyer Tours from an MLS export, plus Zillow comps, Demand Score and cash flow.">
 <link rel="canonical" href="https://usecaza.com/">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/">
-<meta property="og:title" content="Caza: Zillow Chrome extension for rent, cash flow and comps">
-<meta property="og:description" content="A Chrome extension that shows a rent estimate and cash flow on Zillow listings, plus sales comps, cap rate, DSCR and a Demand Score. Demand Score, sorting and Investor numbers work without a membership; sales and rental comps include 3 reports a month each.">
+<meta property="og:title" content="Caza: MLS client reports, Buyer Tours and Zillow comps in Chrome">
+<meta property="og:description" content="An agent and broker toolkit in Chrome: branded MLS client reports, shareable links and Buyer Tours from an MLS export, plus Zillow comps, Demand Score and cash flow.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="Caza: Zillow Chrome extension for rent, cash flow and comps">
-<meta name="twitter:description" content="A Chrome extension that shows a rent estimate and cash flow on Zillow listings, plus sales comps, cap rate, DSCR and a Demand Score. Demand Score, sorting and Investor numbers work without a membership; sales and rental comps include 3 reports a month each.">
+<meta name="twitter:title" content="Caza: MLS client reports, Buyer Tours and Zillow comps in Chrome">
+<meta name="twitter:description" content="An agent and broker toolkit in Chrome: branded MLS client reports, shareable links and Buyer Tours from an MLS export, plus Zillow comps, Demand Score and cash flow.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,12 +64,12 @@
    "name": "Caza",
    "alternateName": "Caza: Real Estate Comps, Demand Score & Investor Numbers for Zillow",
    "url": "https://usecaza.com/",
-   "description": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. Included without a membership: Demand Score, sorting and Investor numbers, plus 3 sales comps and 3 rental comps reports a month. No Caza account, no Caza servers.",
+   "description": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. Included without a membership: Demand Score, sorting and Investor numbers, plus 3 sales comps and 3 rental comps reports a month. No Caza account. Zillow browsing stays in your browser.",
    "applicationCategory": "BrowserApplication",
    "applicationSubCategory": "Real estate",
    "operatingSystem": "Chrome (desktop)",
    "browserRequirements": "Requires Google Chrome on desktop",
-   "softwareVersion": "2.13.2",
+   "softwareVersion": "2.16.0",
    "installUrl": "https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk",
    "downloadUrl": "https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk",
    "screenshot": "https://usecaza.com/img/listing-card.webp",
@@ -83,7 +83,9 @@
     "0–100 Demand Score from saves, views and days on market",
     "All-in monthly rent for renters",
     "PDF comps report with your name and brokerage",
-    "Branded reports for members: your logo, headshot, brokerage and report color"
+    "Branded reports for members: your logo, headshot, brokerage and report color",
+    "MLS Report Compiler (from 2.16.0): branded client reports from MLS PDF, CSV or TSV exports",
+    "Shareable client links and Buyer Tour for members (from 2.16.0)"
    ],
    "offers": [
     {
@@ -129,7 +131,7 @@
      "name": "What is Caza?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe."
+      "text": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It has no Caza account. Its Zillow features run in your browser; the optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it. Memberships are paid through ExtensionPay and Stripe."
      }
     },
     {
@@ -211,6 +213,38 @@
       "@type": "Answer",
       "text": "No. Caza is independent and isn't affiliated with or endorsed by Zillow Group."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Caza MLS Report Compiler?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF, export Excel, or, with a membership, publish a shareable client link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the MLS Report Compiler need MLS board approval or an IDX feed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It reads the MLS PDF, CSV or TSV file you export yourself, so there is no board setup, IDX feed or MLS login inside Caza. Check your MLS rules before sharing MLS data with a client."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Buyer Tour Mode?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Buyer Tour Mode is an option on a shareable client link. Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for the agent, and opens each stop in Maps, with no login. The agent sees opens, ratings and notes in Shared links."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the MLS Report Compiler cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month, with your name and phone on the report. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding with your logo, and shareable client links with Buyer Tour."
+     }
     }
    ]
   }
@@ -240,12 +274,12 @@
 
 <section class="hero">
   <div class="wrap hero-head">
-    <a class="hero-try" href="/tools/demand-score-calculator"><span class="hero-try-k">No install</span> Try the Demand Score<span class="hero-try-long"> on any listing</span> <span aria-hidden="true">&rarr;</span></a>
-    <h1>Zillow comps, demand scores, and deal numbers <span class="h1-accent">in one click.</span></h1>
-    <p class="lede">Pull sales and rental comps, cap rate, cash flow, and a 0–100 Demand Score on any Zillow listing, and export branded PDF reports for clients.</p>
+    <a class="hero-try" href="#mls-reports"><span class="hero-try-k">New in 2.16.0</span> MLS Report Compiler<span class="hero-try-long"> for branded client reports</span> <span aria-hidden="true">&rarr;</span></a>
+    <h1>Client-ready MLS reports and Zillow comps, <span class="h1-accent">right in Chrome.</span></h1>
+    <p class="lede">Turn an MLS export into a branded PDF, a shareable client link or a mobile Buyer Tour, with no board setup or IDX feed. On Zillow, pull sales and rental comps, a 0&ndash;100 Demand Score and investor numbers in one click.</p>
     <div class="hero-cta">
       <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=home">Add to Chrome</a>
-      <a class="link link-light" href="#features">See what it adds</a>
+      <a class="link link-light" href="#mls-reports">See what it adds</a>
     </div>
     <p class="proof"><span>3 sales + 3 rental comps a month without a membership</span><span><span class="proof-long">Works on </span>Chrome desktop</span><span>No Caza account</span></p>
   </div>
@@ -349,7 +383,7 @@
   <div class="wrap">
     <div class="section-intro">
       <h2 id="features-h" class="section-h">What Caza adds to a listing</h2>
-      <p class="section-lede">Caza is a Chrome extension for Zillow. Open any listing and it adds four things on the page you're already looking at: a Demand Score, sales comps, rental comps and investor numbers. No tabs to switch, nothing to export.</p>
+      <p class="section-lede">On Zillow, Caza works right on the page you're already looking at. Open any listing and it adds four things on the page you're already looking at: a Demand Score, sales comps, rental comps and investor numbers. No tabs to switch, nothing to export.</p>
     </div>
 
     <article class="feature feature-wide">
@@ -415,6 +449,45 @@
         <p class="fine">Not an appraisal. Sale prices can be missing in some states, and Caza says so. Check your MLS before client use.</p>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section class="band" id="mls-reports" aria-labelledby="mls-h">
+  <div class="wrap">
+    <article class="feature">
+      <div class="feature-text">
+        <p class="kicker">New in 2.16.0: MLS Report Compiler</p>
+        <h3 id="mls-h">Turn an MLS export into a branded client report</h3>
+        <p>Open Compile MLS Report from the Caza popup and drop in an MLS PDF, CSV or TSV export. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and puts every comp on an interactive street map. There is no board setup or IDX feed, so it works with any MLS that lets you export.</p>
+        <ul class="specs">
+          <li>Reads MLS PDFs, including scanned ones, plus CSV and TSV exports</li>
+          <li>Client-Ready mode strips private remarks, lockbox and showing instructions, compensation and listing agent contacts</li>
+          <li>Members add their logo, headshot, colors and optional Agent Notes in Brand Studio</li>
+          <li>Save a PDF, export Excel, or publish a shareable client link</li>
+        </ul>
+        <p class="fine" style="margin-top:18px"><a href="/guides/mls-report-compiler">What&rsquo;s new in the MLS Report Compiler</a> &middot; <a href="/guides/mls-report-compiler-tutorial">Step-by-step tutorial</a></p>
+      </div>
+      <div class="feature-shot">
+        <img src="/img/mls/mls-pdf-report.webp" width="1190" height="1540" loading="lazy" alt="Page one of a branded MLS comps report made with Caza: brokerage logo, agent details, summary figures, a numbered street map of the comps and the comps table. Sample data.">
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="feature-text">
+        <p class="kicker">Shareable client links and Buyer Tour</p>
+        <h3>Send a link, and see what your buyer thought</h3>
+        <p>Members can publish a client link at usecaza.com/r/ that opens on a phone or computer with no login. With Buyer Tour Mode on, the Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for you, and opens each stop in Maps.</p>
+        <ul class="specs">
+          <li>Links expire after 30 days by default, or 7 or 90 if you choose, and you can revoke one earlier</li>
+          <li>Add a private client label that only you see</li>
+          <li>See opens, client ratings and notes in Shared links</li>
+        </ul>
+      </div>
+      <div class="feature-shot">
+        <img src="/img/mls/mls-buyer-tour.webp" width="1265" height="1330" loading="lazy" alt="A shared Caza client link in Buyer Tour mode: a map of the tour stops and stop cards with Open in Maps, Favorite, Maybe, Pass and a note box for the agent. Sample data.">
+      </div>
+    </article>
   </div>
 </section>
 
@@ -552,7 +625,7 @@
     </dl>
     <div class="privacy-note">
       <h3>Private by design</h3>
-      <p>The extension has no Caza account and no Caza servers; if you buy a membership, ExtensionPay and Stripe handle your email and payment. It reads Zillow pages in your browser and does not send listing data to Caza. If you turn on rental comps inside Investor numbers, it also loads Zillow rentals searches in the background. Its settings stay in your browser. It loads pages from zillow.com; a few optional or click-only exceptions are listed in the policy, and usage counts go to Google Analytics only if you turn them on. This website uses Google Analytics. <a href="/privacy">Read the privacy policy</a>.</p>
+      <p>The extension has no Caza account. On Zillow, it reads listing pages in your browser and does not send Zillow listing data to Caza. The optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it, to read MLS PDFs, look up addresses for map pins, and store a client-safe copy of a report when you publish a share link. If you buy a membership, ExtensionPay and Stripe handle your email and payment. If you turn on rental comps inside Investor numbers, it also loads Zillow rentals searches in the background. Its settings stay in your browser. It loads pages from zillow.com; a few optional or click-only exceptions are listed in the policy, and usage counts go to Google Analytics only if you turn them on. This website uses Google Analytics. <a href="/privacy">Read the privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -564,6 +637,7 @@
       <p class="section-lede">How to get the same numbers by hand, and where they go wrong. Each guide works without Caza.</p>
     </div>
     <div class="guides-home">
+      <a href="/guides/mls-report-compiler-tutorial"><p class="kicker">Tutorial for agents</p><h3>MLS Report Compiler tutorial</h3><p>From an MLS export to a branded client report, a share link and Buyer Tour, in five steps.</p></a>
       <a href="/guides/how-to-pull-comps-on-zillow"><p class="kicker">For agents</p><h3>How to pull comps on Zillow</h3><p>The Sold filter, a drawn boundary, four matching rules and the median price per square foot.</p></a>
       <a href="/guides/zillow-rental-comps-estimate-rent"><p class="kicker">For investors and landlords</p><h3>How to estimate rent with rental comps</h3><p>Active asking rents, the median, concessions and stale listings.</p></a>
       <a href="/guides/cap-rate-cash-flow-zillow-listing"><p class="kicker">For investors</p><h3>Cap rate and cash flow on a listing</h3><p>NOI, cap rate, cash flow and DSCR in five minutes, with a worked example.</p></a>
@@ -600,7 +674,7 @@
     <div class="faq">
       <details>
         <summary>What is Caza?</summary>
-        <p>Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It runs in your browser with no Caza account and no Caza servers; memberships are paid through ExtensionPay and Stripe.</p>
+        <p>Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It has no Caza account. Its Zillow features run in your browser; the optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it. Memberships are paid through ExtensionPay and Stripe.</p>
       </details>
       <details>
         <summary>Which listings does Caza work on?</summary>
@@ -642,6 +716,22 @@
         <summary>Is Caza made by Zillow?</summary>
         <p>No. Caza is independent and isn't affiliated with or endorsed by Zillow Group.</p>
       </details>
+      <details>
+        <summary>What is the Caza MLS Report Compiler?</summary>
+        <p>The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF, export Excel, or, with a membership, publish a shareable client link.</p>
+      </details>
+      <details>
+        <summary>Does the MLS Report Compiler need MLS board approval or an IDX feed?</summary>
+        <p>No. It reads the MLS PDF, CSV or TSV file you export yourself, so there is no board setup, IDX feed or MLS login inside Caza. Check your MLS rules before sharing MLS data with a client.</p>
+      </details>
+      <details>
+        <summary>What is Buyer Tour Mode?</summary>
+        <p>Buyer Tour Mode is an option on a shareable client link. Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for the agent, and opens each stop in Maps, with no login. The agent sees opens, ratings and notes in Shared links.</p>
+      </details>
+      <details>
+        <summary>What does the MLS Report Compiler cost?</summary>
+        <p>Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month, with your name and phone on the report. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding with your logo, and shareable client links with Buyer Tour.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -662,7 +752,7 @@
   <div class="wrap foot-row">
     <div class="foot-brand">
       <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
-      <p>Rent estimate, cash flow and comps for Zillow listings. A Chrome extension.</p>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="#features">Features</a>
