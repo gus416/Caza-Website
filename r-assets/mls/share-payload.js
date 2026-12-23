@@ -16,6 +16,7 @@ import { normalizeListing, assertClientSafe, STATUSES, PROPERTY_TYPES } from './
 import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel } from './redact.js';
 import { THEMES } from './themes.js';
 import { normalizeCommentary, hasCommentary } from './commentary.js';
+import { localDateISO } from './format.js';
 
 export const SHARE_PAYLOAD_VERSION = 1;
 export const SHARE_MAX_LISTINGS = 60;
@@ -115,7 +116,7 @@ export function toSharePayload(projection, opts = {}) {
     v: SHARE_PAYLOAD_VERSION,
     title: s(projection.title, 200) || 'MLS Report',
     archetype: projection.archetype === 'single_property' ? 'single_property' : 'multi_listing',
-    compiled_on: d(String(projection.created_at || '').slice(0, 10)),
+    compiled_on: d(projection.created_at ? localDateISO(projection.created_at) : ''), // the agent's local calendar date
     mls_name: s(projection.source?.mls_name, 80),
     report_type_label: s(projection.source?.report_type_label, 120),
     view: { investor: !!opts.investor, tour_mode: !!opts.tourMode && tourOrder.length > 0 },

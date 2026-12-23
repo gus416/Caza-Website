@@ -20,7 +20,7 @@ import { pinStyle } from './status-style.js';
  * with a glyph badge (A / P / C / – / ★) so color is never the only signal. `opts.palette` (statusPalette()) turns this
  * on; without it every pin uses `accent` as before. `opts.pinLabel(l)` overrides the number (Buyer Tour stop numbers).
  */
-function pinLook(l, opts) {
+export function pinLook(l, opts) {
   const subject = l.role === 'subject' || l.uid === opts.subjectUid;
   if (!opts.palette) return { color: opts.accent, glyph: null, label: subject ? '★' : String(l.index), group: null };
   const st = pinStyle(subject ? { ...l, role: 'subject' } : l, opts.palette);

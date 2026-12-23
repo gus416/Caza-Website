@@ -141,7 +141,9 @@ export function compTable(doc, listings, ctx) {
     });
     for (const c of cols) {
       const v = c.get(l, d);
-      const flagged = c.path && (l.flags || []).some((f) => f.severity === 'verify' && (f.field_path === c.path || f.field_path.startsWith(c.path)));
+      // Verify marks are an agent aid: on screen a subtle dotted underline; in Agent print a small superscript * (+ footnote);
+      // never on a client PDF.
+      const flagged = !(ctx.print && ctx.mode !== 'agent') && c.path && (l.flags || []).some((f) => f.severity === 'verify' && (f.field_path === c.path || f.field_path.startsWith(c.path)));
       const edited = c.path && (l.edited_fields || []).includes(c.path);
       const td = el(doc, 'td', { class: [`col-${c.key}`, flagged ? 'verify' : '', edited ? 'edited' : ''].filter(Boolean).join(' '), dataset: c.editable && !ctx.print ? { edit: c.path, kind: c.editable } : null });
       if (c.key === 'status') td.appendChild(statusChip(doc, v));
@@ -277,7 +279,10 @@ export function renderMultiListing(doc, report, ctx0) {
     pane = cards ? propertyCards(doc, shown, ctx) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
   }
   const count = filtered.length === listings.length ? `${listings.length} listing${listings.length === 1 ? '' : 's'}` : `${filtered.length} of ${listings.length} listings shown`;
-  const mapBand = ctx.print ? (ctx.mapNode ? el(doc, 'div', { class: 'map-band print-map' }, ctx.mapNode) : null)
+  // Print: the status legend rides on the map (top-left pill, like the screen) instead of taking its own line on page 1.
+  const printLegendOnMap = !!(ctx.print && ctx.mapNode && legend);
+  const mapBand = ctx.print ? (ctx.mapNode ? el(doc, 'div', { class: 'map-band print-map' }, ctx.mapNode,
+    printLegendOnMap ? el(doc, 'div', { class: 'map-legend' }, legend) : null) : null)
     : el(doc, 'div', { class: 'map-band' },
       el(doc, 'div', { class: 'split-map map-slot' }, ctx.mapNode || null),
       ctx.palette ? el(doc, 'div', { class: 'map-legend', 'aria-hidden': 'true' }, statusLegend(doc, [...report.listings.filter((l) => l.role === 'subject'), ...filtered], ctx.palette, { print: true })) : null);
@@ -294,11 +299,15 @@ export function renderMultiListing(doc, report, ctx0) {
           el(doc, 'h2', { class: 'section-title', text: tourOn ? 'Your tour, stop by stop' : 'Comparable properties' }),
           el(doc, 'div', { class: 'section-sub', text: count })),
         toggle || ctx.toolbarExtra ? el(doc, 'div', { class: 'section-actions' }, toggle, ctx.toolbarExtra || null) : null),
-      legend ? el(doc, 'div', { class: 'report-toolbar' }, legend) : null,
+      legend && !printLegendOnMap ? el(doc, 'div', { class: 'report-toolbar' }, legend) : null,
       mapBand,
       pane,
+      ctx.print && ctx.mode === 'agent' && !tourOn && pane.querySelector && pane.querySelector('td.verify')
+        ? el(doc, 'p', { class: 'footnote verify-note', text: '* Agent check: value flagged to verify against the MLS source (not shown on client copies).' }) : null,
       tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, orderSource: ctx.tour.order_source }) : null),
+    // Appendix: compact cards flow two per page (print CSS); the first follows the table when it fits (no half-empty page 2).
     ctx.print && ctx.appendix ? el(doc, 'section', { class: 'appendix' },
+      el(doc, 'div', { class: 'section-eyebrow appendix-eyebrow', text: 'Property details' }),
       shown.map((l) => el(doc, 'div', { class: 'appendix-page' }, listingCard(doc, l, { ...ctx, showFlags: false })))) : null,
     brandFooter(doc, report, ctx));
 }

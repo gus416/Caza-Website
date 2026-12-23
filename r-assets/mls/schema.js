@@ -14,6 +14,7 @@
  *  - `toAgentProjection()` — render-time Agent Mode (UI + PDF only; xlsx/share ignore it).
  *  - `fromSampleParsed()` — adapter for sample-report-parsed.json (percent → fraction etc.).
  */
+import { displayTitle } from './report-title.js';
 import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS, stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, mentionsPrivateRemarks } from './redact.js';
 
 export const SCHEMA_VERSION = 2;
@@ -360,7 +361,7 @@ export function computeRedactionEvents(report) {
     }
   }
   events.push(...maskReportBlocks(report, overrides).events);
-  events.push(...maskText(str(report.title, 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides }).events);
+  events.push(...maskText(str(displayTitle(report), 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides }).events);
   projectCommentary(report.commentary, overrides, events);
   return events;
 }
@@ -445,7 +446,8 @@ export function toClientProjection(report) {
   });
   const blocks = maskReportBlocks(report, overrides);
   events.push(...blocks.events);
-  const titleMasked = maskText(str(report.title, 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides });
+  // Display title: a stored file-name title ("gustavo-mls-test.pdf") is replaced by the derived market title.
+  const titleMasked = maskText(str(displayTitle(report), 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides });
   events.push(...titleMasked.events);
   const cma = report.cma ? projectCma(report.cma, blocks.cma, tier2) : null;
   const commentary = projectCommentary(report.commentary, overrides, events);
@@ -535,6 +537,7 @@ function clientSource(src) {
 export function toAgentProjection(report) {
   const out = clone(report);
   out.listings = (out.listings || []).map((l) => normalizeListing(l));
+  out.title = str(displayTitle(out), 200) || 'MLS Report';
   out.redaction = { ...createRedactionState(), ...(out.redaction || {}), mode: 'agent', events: computeRedactionEvents(report) };
   return out;
 }

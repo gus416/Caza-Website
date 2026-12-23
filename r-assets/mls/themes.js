@@ -116,7 +116,9 @@ export function themeOptsFromPrefs(prefs) {
 export function resolveTheme({ tier, themeId, branding, autoHex, headerStyle, custom } = {}) {
   if (tier === 'free') {
     const colors = resolveBrandColors(branding, { tier: 'free' });
-    return build('caza', { primary: CAZA_NAVY, accent: CAZA_ORANGE, header: CAZA_NAVY, headerInk: '#FFFFFF', pin: CAZA_NAVY, ...NEUTRAL_SURFACES, serif: false, logoPlate: true }, colors);
+    // CAZA standard (free plan) uses the same editorial Newsreader display serif as the member themes (v2.16 redesign);
+    // it was the sans display face before, which is why the owner's free-plan PDF title printed in a plain sans.
+    return build('caza', { primary: CAZA_NAVY, accent: CAZA_ORANGE, header: CAZA_NAVY, headerInk: '#FFFFFF', pin: CAZA_NAVY, ...NEUTRAL_SURFACES, serif: true, logoPlate: true }, colors);
   }
   const t = Object.prototype.hasOwnProperty.call(THEMES, themeId) ? THEMES[themeId] : null;
   if (t) {

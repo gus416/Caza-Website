@@ -67,3 +67,32 @@ test('netlify.toml: /r/* → /report.html (200) + noindex / no-referrer / strict
   assert.ok(!/from = "\/d\//.test(t), 'share-deal /d/* rules are not part of this change');
   assert.match(t, /from = "https:\/\/www\.usecaza\.com\/\*"/, 'existing redirects kept');
 });
+
+test('print output: background print-size street map (mls/print-map.js) shown only in print; no top/bottom page margin, cloned padding; CSP allows the data: image + tiles', () => {
+  const js = readFileSync(resolve(SITE, 'report.js'), 'utf8');
+  assert.match(js, /import \{ buildPrintMap \} from '\.\/r-assets\/mls\/print-map\.js';/);
+  assert.match(js, /preparePrintMap\(slot\.closest\('\.map-band'\), ls,/);
+  assert.match(js, /out\.mode !== 'tiles'/, 'only a real tile capture replaces the live map in print');
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  assert.match(css, /\.print-only-map \{ display: none; \}/);
+  assert.match(css, /@media print \{[\s\S]*\.map-band\.has-print-map \.map-slot \{ display: none !important; \}[\s\S]*\.map-band\.has-print-map \.print-only-map \{ display: block; \}/);
+  assert.match(css, /\.viewer-main \{ max-width: none; padding: 0\.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; \}/);
+  const man = JSON.parse(readFileSync(resolve(SITE, 'r-assets/MANIFEST.json'), 'utf8'));
+  assert.ok(man.files['mls/print-map.js'] && man.files['mls/report-title.js']);
+  assert.match(readFileSync(resolve(SITE, 'r-assets/print-core.css'), 'utf8'), /@page \{ size: letter portrait; margin: 0 0\.5in; \}/);
+  const csp = /for = "\/r\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/.exec(readFileSync(resolve(SITE, 'netlify.toml'), 'utf8'))[1];
+  assert.match(csp, /img-src [^;]*data:/);
+  assert.match(csp, /connect-src [^;]*https:\/\/tiles\.openfreemap\.org/);
+});
+
+test('print output (review round): no "SHOW" status filter, title + count on one line, compact page 1, phone layouts screen-only', () => {
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  const print = css.slice(css.indexOf('@media print {'));
+  assert.match(print, /\.listings-section > \.report-toolbar \{ display: none !important; \}/, 'interactive status filter hidden in print');
+  assert.match(print, /\.section-heading \{ display: grid; grid-template-columns: auto auto; grid-template-areas: "eyebrow eyebrow" "title sub";/);
+  assert.match(print, /\.map-band\.has-print-map \.map-legend \{ display: block !important;/, 'static legend rides on the print map');
+  assert.match(print, /\.report-title \{ font-size: 21pt;/);
+  assert.match(print, /\.comp-table \{ font-size: 7\.6pt;/);
+  for (const w of ['900', '760', '420']) assert.ok(css.includes(`@media screen and (max-width: ${w}px)`), `max-width ${w} is screen-only (a letter page is 720 px wide)`);
+  assert.ok(!/@media \(max-width/.test(css));
+});

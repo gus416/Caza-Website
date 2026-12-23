@@ -18,6 +18,7 @@ import { statusPalette, legendItems, statusGroup } from './r-assets/mls/status-s
 import { createReportMap } from './r-assets/mls/report-map.js';
 import { stopNumber } from './r-assets/mls/tour.js';
 import { resolveView } from './r-assets/mls/property-mode.js';
+import { buildPrintMap } from './r-assets/mls/print-map.js';
 
 const PROD_API = `${MLS_CONFIG.SUPABASE_URL}/functions/v1/share-report`;
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -27,7 +28,7 @@ const SLUG_RE = /^[0-9A-Za-z]{22}$/;
 const CK_KEY = 'caza_r_client_key';
 
 const $app = document.getElementById('app');
-const state = { slug: null, data: null, report: null, branding: null, map: null, filter: new Set(), showTour: true, feedback: {}, selected: null, sentEvents: new Set(), listingView: 'table', expiry: '' };
+const state = { slug: null, data: null, report: null, branding: null, map: null, printMap: { key: '', node: null, timer: null, seq: 0 }, filter: new Set(), showTour: true, feedback: {}, selected: null, sentEvents: new Set(), listingView: 'table', expiry: '' };
 
 function slugFromUrl() {
   const m = /^\/r\/([0-9A-Za-z]{22})\/?$/.exec(location.pathname);
@@ -141,10 +142,41 @@ function render() {
       onFallback: (a) => { state.map = a; },
     });
     if (state.selected && state.map) state.map.highlight(state.selected);
+    preparePrintMap(slot.closest('.map-band'), ls, {
+      accent: theme.pin, palette: pal, subjectUid: subject ? subject.uid : null,
+      pinLabel: tourMode ? (l) => { const n = stopNumber(rep.tour, l.uid); return n == null ? null : String(n); } : null,
+      maplibre: ml, styleUrl: MLS_CONFIG.MAP_STYLE_URL, online: navigator.onLine !== false, timeoutMs: MLS_CONFIG.MAP_LOAD_TIMEOUT_MS,
+    }, `${theme.id}|${tourMode ? 'tour' : 'all'}|${ls.map((l) => l.uid).join(',')}`);
     // The full-width band settles after fonts/images load → let the map re-measure and re-fit once layout is final.
     requestAnimationFrame(() => { if (state.map && state.map.resize) state.map.resize(); });
   }
   for (const img of node.querySelectorAll('img.thumb, img.tour-photo, img.hero-photo, img.prop-photo')) img.addEventListener('click', () => { const uid = img.closest('[data-uid]')?.getAttribute('data-uid'); if (uid) track('photo_open', uid); });
+}
+
+/**
+ * Print output (Ctrl+P / window.print): the live WebGL map can't be resized to the page or waited for inside
+ * 'beforeprint', so a print-size street map (MapLibre tiles captured at 2x + crisp SVG pins, mls/print-map.js) is
+ * built in the background shortly after render and shown ONLY in print (report.css). Cached per listing set + theme.
+ * If tiles are unavailable the live map simply prints as before.
+ */
+function preparePrintMap(band, ls, opts, key) {
+  if (!band) return;
+  const pm = state.printMap;
+  clearTimeout(pm.timer);
+  const attach = (node) => {
+    if (!band.isConnected) return;
+    band.querySelector('.print-only-map')?.remove();
+    band.appendChild(el(document, 'div', { class: 'print-only-map', 'aria-hidden': 'true' }, node.cloneNode(true)));
+    band.classList.add('has-print-map');
+  };
+  if (pm.key === key && pm.node) { attach(pm.node); return; }
+  const seq = ++pm.seq;
+  pm.timer = setTimeout(async () => {
+    const out = await buildPrintMap(document, ls, opts).catch(() => null);
+    if (seq !== pm.seq || !out || out.mode !== 'tiles' || !out.node) return;
+    pm.key = key; pm.node = out.node;
+    attach(out.node);
+  }, 1200);
 }
 
 const LISTING_SEL = '.comp-row, .prop-card, .tour-card';

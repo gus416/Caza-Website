@@ -2,7 +2,7 @@
  * print-core.css — shared report look for compiler.html (screen), report-print.html (Print → PDF) and the share viewer.
  * Editorial brokerage-report system (v2.16 redesign): masthead · Broker's Take note · one KPI strip · listings section
  * (filter + Table | Cards, full-width map band, comparison table or property cards) · ONE footer.
- * Letter portrait, 0.5in margins, break-inside: avoid on cards + rows, repeating table header.
+ * Letter portrait, 0.5in side margins + 0.45in cloned top/bottom padding (no browser header/footer), break-inside: avoid on cards + rows, repeating table header.
  * Theme + brand colors arrive as CSS variables (mls/themes.js → --th-*, --brand-*), so switching themes needs no re-render.
  * Fonts: packaged Inter + Outfit + Newsreader (fonts/, OFL). Nothing remote.
  */
@@ -41,7 +41,12 @@
   --hairline: color-mix(in srgb, var(--line) 85%, transparent);
 }
 
-@page { size: letter portrait; margin: 0.5in; }
+/* Page model (Print → PDF): NO top/bottom page margin, so Chrome's print dialog has no room for (and does not offer)
+ * its own date / title / URL / page-number header & footer (print_preview model.ts isHeaderFooterAvailable_: Default
+ * margins + document top & bottom margins of 0 → unavailable). Side margins stay native (0.5in), and the top/bottom
+ * 0.45in are padding on the report root, cloned onto EVERY page fragment (box-decoration-break: clone), so table
+ * continuation pages and appendix pages keep clean margins too. */
+@page { size: letter portrait; margin: 0 0.5in; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -155,7 +160,7 @@ body.print-page { margin: 0; font: 9.5pt/1.45 var(--font); color: var(--ink); ba
 .comp-table td.col-index, .comp-table th.col-index { color: var(--muted); width: 1%; }
 .comp-table .addr { font-weight: 600; line-height: 1.3; }
 .comp-table .addr-sub { color: var(--muted); font-size: 7.5pt; margin-top: 2px; }
-.comp-table td.verify, .kv-value.verify { text-decoration: underline wavy var(--verify); text-underline-offset: 2px; }
+.comp-table td.verify, .kv-value.verify { text-decoration: underline dotted color-mix(in srgb, var(--verify) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; } /* agent aid: a subtle dotted hint on screen (no squiggle) */
 .comp-table td.edited::after, .kv-value.edited::after { content: " •"; color: var(--brand-accent); }
 .comp-table .addr-wrap { display: flex; gap: 12px; align-items: center; }
 .comp-table .addr-text { min-width: 0; }
@@ -212,6 +217,7 @@ body.print-page { margin: 0; font: 9.5pt/1.45 var(--font); color: var(--ink); ba
 .hero .address { margin: 0; font-family: var(--th-title-font); font-size: 15pt; font-weight: 600; }
 .hero .city, .hero .meta { color: var(--muted); font-size: 9pt; }
 .hero .meta { margin-top: 3px; }
+.hero .meta .mls-id { white-space: nowrap; }
 .hero-price { font-family: var(--font-num); font-size: 17pt; font-weight: 600; color: var(--ink); }
 dl { margin: 0; }
 .spec-strip, .price-block, .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 14px; margin: 12px 0; }
@@ -237,7 +243,7 @@ dl { margin: 0; }
 .agent-only-block { border: 3px solid var(--agent-red); background: #FEF2F2; border-radius: 6px; padding: 8px 10px; margin: 8px 0; break-inside: avoid; }
 .agent-only-title { color: var(--agent-red); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 4px; }
 
-/* Appendix: one page per property */
+/* Appendix base rule; report-print overrides it below (.print-page .appendix-page: compact cards, two per page) */
 .appendix-page { break-before: page; }
 
 
@@ -365,7 +371,7 @@ button.legend-chip.off .legend-text { text-decoration: line-through; }
 .agent-only-block { border: 3px solid var(--agent-red); background: #FEF2F2; border-radius: 6px; padding: 8px 10px; margin: 8px 0; break-inside: avoid; }
 .agent-only-title { color: var(--agent-red); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 4px; }
 
-/* Appendix: one page per property */
+/* Appendix base rule; report-print overrides it below (.print-page .appendix-page: compact cards, two per page) */
 .appendix-page { break-before: page; }
 
 /* ---------------------------------------------------------------- The ONE footer */
@@ -383,8 +389,9 @@ a.caza-footer:hover { color: var(--ink); }
 /* ---------------------------------------------------------------- Single property (screen) */
 .single-screen { display: grid; gap: 18px; }
 
-/* ---------------------------------------------------------------- Responsive (compiler + share viewer) */
-@media (max-width: 760px) {
+/* ---------------------------------------------------------------- Responsive (compiler + share viewer)
+ * screen only: a letter page is 7.5in = 720 CSS px wide, so without `screen` the PDF got the stacked phone masthead. */
+@media screen and (max-width: 760px) {
   .brand-header, .brand-header.no-logo, .brand-header.no-agent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "logo" "agent" "title"; gap: 18px; padding: 24px 22px 26px; }
   .brand-header.no-logo { grid-template-areas: "agent" "title"; }
   .brand-header.no-agent { grid-template-areas: "logo" "title"; }
@@ -412,69 +419,136 @@ a.caza-footer:hover { color: var(--ink); }
   .footer-aside { text-align: left; }
 }
 
-/* ---------------------------------------------------------------- Print (report-print.html, letter paper) */
-.print-page .brand-header { padding: 20px 24px 22px; gap: 16px 20px; border-radius: 8px; margin-bottom: 12px; box-shadow: none; }
-.print-page .brand-header.has-logo .brand-title, .print-page .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 14px; }
-.print-page .brand-logo { max-height: 42px; max-width: 200px; }
-.print-page .brand-logo-plate { padding: 7px 10px; }
+/* ---------------------------------------------------------------- Print (report-print.html, letter paper)
+ * Page 1 budget (10.1in usable): masthead · Broker's Take · KPI strip · section head · REAL street map band (252 px)
+ * · table header · 4–6 comp rows (more without a Broker's Take). */
+.print-page main { max-width: 7.5in; margin: 0 auto; }
+.print-page .brand-header { padding: 14px 20px 15px; gap: 10px 18px; border-radius: 8px; margin-bottom: 10px; box-shadow: none; }
+.print-page .brand-header.has-logo .brand-title, .print-page .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 10px; }
+.print-page .brand-logo { max-height: 36px; max-width: 190px; }
+.print-page .brand-logo-plate { padding: 6px 9px; }
 .print-page[data-header="light"] .brand-logo-plate, [data-header="light"] .print-page .brand-logo-plate { padding: 0; }
-.print-page .report-eyebrow { font-size: 7pt; margin-bottom: 6px; }
-.print-page .report-title { font-size: 23pt; }
-.print-page .report-sub { font-size: 8.5pt; margin-top: 6px; }
-.print-page .brand-photo-ring { width: 54px; height: 54px; }
-.print-page .brand-avatar { width: 48px; height: 48px; font-size: 15pt; }
-.print-page .agent-name { font-size: 12.5pt; }
-.print-page .brand-agent-text { font-size: 8pt; }
-.print-page .agent-title, .print-page .agent-contact, .print-page .agent-web { font-size: 7.5pt; }
-.print-page .agent-brokerage { font-size: 8pt; }
-.print-page .take-block.take-note { padding: 12px 16px 12px 20px; margin-bottom: 12px; box-shadow: none; }
-.print-page .take-note .take-head { margin-bottom: 6px; }
-.print-page .take-note .take-title { font-size: 13pt; }
-.print-page .take-eyebrow { font-size: 6.5pt; margin-bottom: 2px; }
-.print-page .take-by { font-size: 8pt; }
-.print-page .take-note .take-list { font-size: 9pt; line-height: 1.5; gap: 4px; }
-.print-page .take-note .take-list li { padding-left: 16px; }
-.print-page .kpi-bar { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); margin-bottom: 12px; box-shadow: none; border-radius: 8px; }
-.print-page .kpi { padding: 9px 11px 9px; gap: 5px; }
-.print-page .kpi-value { font-size: 13pt; }
-.print-page .kpi.primary .kpi-value::after { margin-top: 5px; width: 18px; }
-.print-page .kpi-label { font-size: 6.2pt; letter-spacing: 0.08em; }
-.print-page .listings-section { margin-top: 14px; }
-.print-page .section-head { margin-bottom: 6px; }
-.print-page .section-eyebrow { font-size: 6.5pt; margin-bottom: 1px; }
-.print-page .section-title { font-size: 15pt; }
-.print-page .section-sub { font-size: 8pt; margin-top: 1px; }
-.print-page .report-toolbar { margin: 0 0 8px; }
-.print-page .legend-chip { font-size: 7.5pt; padding: 2px 8px 2px 3px; }
-.print-page .legend-pin { width: 15px; height: 15px; font-size: 7.5pt; }
-.print-page .map-band { margin-bottom: 10px; break-inside: avoid; }
+[data-header="light"] .print-page .brand-logo { max-height: 40px; }
+.print-page .report-eyebrow { font-size: 6.8pt; margin-bottom: 4px; letter-spacing: 0.2em; }
+.print-page .report-title { font-size: 21pt; line-height: 1.08; }
+.print-page .report-sub { font-size: 8pt; margin-top: 4px; }
+.print-page .brand-photo-ring { width: 50px; height: 50px; }
+.print-page .brand-avatar { width: 44px; height: 44px; font-size: 14pt; }
+.print-page .brand-agent { gap: 12px; }
+.print-page .agent-name { font-size: 12pt; }
+.print-page .brand-agent-text { font-size: 8pt; gap: 1px; }
+.print-page .agent-title, .print-page .agent-contact, .print-page .agent-web { font-size: 7.3pt; }
+.print-page .agent-brokerage { font-size: 7.8pt; margin-top: 2px; }
+.print-page .take-block.take-note { padding: 9px 14px 9px 18px; margin-bottom: 10px; box-shadow: none; }
+.print-page .take-note .take-head { margin-bottom: 4px; }
+.print-page .take-note .take-title { font-size: 12pt; }
+.print-page .take-eyebrow { font-size: 6.3pt; margin-bottom: 1px; }
+.print-page .take-by { font-size: 7.6pt; }
+.print-page .take-note .take-list { font-size: 8.6pt; line-height: 1.42; gap: 2px; max-width: none; }
+.print-page .take-note .take-list li { padding-left: 14px; }
+.print-page .take-note .take-list li::before { width: 8px; }
+.print-page .kpi-bar { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); margin-bottom: 10px; box-shadow: none; border-radius: 8px; }
+.print-page .kpi { padding: 7px 10px 7px; gap: 3px; }
+.print-page .kpi-value { font-size: 12.5pt; }
+.print-page .kpi.primary .kpi-value::after { margin-top: 4px; width: 18px; }
+.print-page .kpi-label { font-size: 6pt; letter-spacing: 0.08em; }
+.print-page .listings-section { margin-top: 10px; }
+.print-page .section-head { margin-bottom: 6px; align-items: baseline; }
+.print-page .section-heading { display: grid; grid-template-columns: auto auto; grid-template-areas: "eyebrow eyebrow" "title sub"; align-items: baseline; column-gap: 10px; }
+.print-page .section-eyebrow { grid-area: eyebrow; font-size: 6.3pt; margin-bottom: 0; }
+.print-page .section-title { grid-area: title; font-size: 14pt; }
+.print-page .section-sub { grid-area: sub; font-size: 8pt; margin-top: 0; }
+.print-page .report-toolbar { margin: 0 0 6px; }
+.print-page .legend-chip { font-size: 7.2pt; padding: 2px 8px 2px 3px; gap: 5px; }
+.print-page .legend-pin { width: 14px; height: 14px; font-size: 7pt; border-width: 1px; }
+.print-page .map-band { margin-bottom: 8px; break-inside: avoid; }
+.print-page .map-band .map-legend { left: 8px; top: 8px; }
+.print-page .map-band .map-legend .status-legend { gap: 8px; padding: 3px 9px 3px 4px; box-shadow: 0 1px 2px rgba(16, 20, 30, 0.12), 0 2px 6px rgba(16, 20, 30, 0.10); }
+.print-page .map-band .map-legend .legend-chip { font-size: 7pt; padding: 0; gap: 4px; }
+.print-page .map-figure svg { border-radius: 8px; }
 .print-page .map-caption.small { display: none; }
 .print-page .table-wrap { overflow: visible; box-shadow: none; border: 0; border-radius: 0; background: transparent; }
 .print-page .comp-table thead th { border-top: 1px solid var(--line); border-bottom-color: var(--brand-primary); }
 .print-page .comp-table tbody tr:last-of-type td { border-bottom: 1px solid var(--line); }
 .print-page .comp-table { font-size: 7.6pt; table-layout: auto; }
-.print-page .comp-table td { padding: 5px 3.5px; }
-.print-page .comp-table th { padding: 7px 3.5px 6px; font-size: 6pt; letter-spacing: 0.05em; }
+.print-page .comp-table td { padding: 4px 3.5px; }
+.print-page .comp-table th { padding: 6px 3.5px 5px; font-size: 6pt; letter-spacing: 0.05em; }
 .print-page .comp-table :is(td, th):first-child { padding-left: 8px; }
 .print-page .comp-table :is(td, th):last-child { padding-right: 8px; }
 .print-page .comp-table .addr-sub { white-space: nowrap; }
-.print-page .comp-table .thumb { width: 40px; height: 30px; flex-basis: 40px; border-radius: 4px; }
+.print-page .comp-table .thumb { width: 40px; height: 30px; flex-basis: 40px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16, 20, 30, 0.08); }
 .print-page .comp-table .addr-wrap { gap: 7px; }
 .print-page .comp-table .addr { font-size: 7.8pt; }
-.print-page .comp-table .addr-sub { font-size: 6.6pt; }
+.print-page .comp-table .addr-sub { font-size: 6.6pt; margin-top: 1px; }
 .print-page .comp-table td.col-address { min-width: 1.6in; }
 .print-page .comp-table .chip { font-size: 6.2pt; padding: 1px 6px 1px 4px; gap: 4px; }
 .print-page .comp-table .chip::before { width: 5px; height: 5px; }
-.print-page .cma-block { padding: 10px 12px 8px; }
+/* Verify marks never print as squiggles: none on client copies; a small superscript * in Agent print (+ footnote). */
+.print-page .comp-table td.verify, .print-page .kv-value.verify { text-decoration: none; }
+.print-page .mode-agent .comp-table td.verify::after { content: "*"; color: var(--verify); font-size: 0.8em; font-weight: 700; vertical-align: super; line-height: 0; margin-left: 1px; }
+.print-page .verify-note { margin: 4px 0 0; font-size: 6.8pt; }
+.print-page .cma-block { padding: 10px 12px 8px; margin-bottom: 10px; }
 .print-page .range-val.mid .range-num { font-size: 16pt; }
 .print-page .range-num { font-size: 12pt; }
 .print-page .tour-block { break-before: page; padding: 0; }
-.print-page .brand-footer { margin-top: 16px; padding-top: 9px; font-size: 7.5pt; }
+.print-page .brand-footer { margin-top: 14px; padding-top: 8px; font-size: 7.5pt; }
 .print-page[data-header="light"] .brand-header, [data-header="light"] .print-page .brand-header { box-shadow: none; }
+.print-page .appendix { margin-top: 14px; }
+.print-page .appendix-eyebrow { margin-bottom: 6px; break-after: avoid; }
+/* Appendix: compact property cards that FLOW (no forced page per property): two per letter page, the first one right after
+ * the table when it fits. Each card is break-inside: avoid, so a card too tall to pair (e.g. long Agent Mode blocks) simply
+ * takes its own page instead of splitting. */
+.print-page .appendix-page { break-before: auto; break-inside: avoid; }
+.print-page .appendix-page + .appendix-page { margin-top: 12px; }
+.print-page .appendix .listing-card { margin: 0; padding: 11px 14px 9px; box-shadow: none; }
+.print-page .appendix .hero { gap: 12px; }
+.print-page .appendix .hero.has-photo { grid-template-columns: auto auto 1fr auto; }
+.print-page .appendix .hero-photo { width: calc(var(--ph, 78px) * 1.4872); height: var(--ph, 78px); border-radius: 6px; box-shadow: 0 0 0 1px rgba(16, 20, 30, 0.08); } /* 116×78; mls/print-appendix.js grows --ph to fill the page */
+/* mls/print-appendix.js (just before window.print): cards after the table flow on its page; the rest are grouped one
+ * PAIR per page (or a lone card too tall to pair). Without that script the plain flow above still pairs them. */
+.print-page .appendix-sheet { break-before: page; break-inside: avoid; }
+.print-page .appendix-sheet .appendix-eyebrow { margin-top: 0; }
+.print-page .appendix .pin-badge { min-width: 22px; height: 22px; font-size: 8pt; }
+.print-page .appendix .hero .address { font-size: 13pt; line-height: 1.2; }
+.print-page .appendix .hero .city, .print-page .appendix .hero .meta { font-size: 7.8pt; }
+.print-page .appendix .hero .meta .chip { font-size: 6.6pt; padding: 1px 7px 1px 5px; }
+.print-page .appendix .hero-price { font-size: 14pt; }
+.print-page .appendix :is(.spec-strip, .price-block, .kv-grid) { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px 10px; margin: 8px 0; }
+.print-page .appendix .kv dt { font-size: 5.8pt; line-height: 1.3; letter-spacing: 0.06em; }
+.print-page .appendix .kv dd { font-size: 8.4pt; line-height: 1.3; }
+.print-page .appendix .card { padding-top: 6px; margin-top: 6px; }
+.print-page .appendix .card h3 { font-size: 6.4pt; margin-bottom: 2px; }
+.print-page .appendix .card .kv-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 4px 0 2px; } /* investor/carrying rows: 2-line labels */
+.print-page .appendix .rent-roll { font-size: 7.4pt; }
+.print-page .appendix :is(.remarks, .bullets) { font-size: 8pt; line-height: 1.42; margin: 2px 0; }
+.print-page .appendix .regional-chips { margin: 6px 0 0; }
+.print-page .appendix .regional-chips .chip { font-size: 6.6pt; }
+.print-page .appendix .listing-attribution { font-size: 6.6pt; margin-top: 5px; }
+/* AGENT ONLY blocks in print (table rows + appendix cards): same red frame, tighter (no tall empty box). */
+.print-page .agent-only-block { border-width: 2px; padding: 4px 9px 5px; margin: 6px 0 2px; font-size: 7.8pt; }
+.print-page .agent-only-title { font-size: 7.2pt; margin-bottom: 1px; }
+.print-page .agent-only-block .kv-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3px 14px; margin: 2px 0 0; }
+.print-page .agent-only-block .kv dt { font-size: 5.8pt; }
+.print-page .agent-only-block .kv dd { font-size: 7.8pt; }
+.print-page .comp-table tr.agent-only-row { break-before: avoid; }
+.print-page .comp-table tr.agent-only-row > td { padding: 0 8px 5px; }
+.print-page .comp-table tr.agent-only-row .agent-only-block { margin: 0; }
+
+/* Real street map for print (mls/print-map.js): captured MapLibre tiles + an SVG pin overlay at exact projected positions */
+.print-street-map { margin: 0; break-inside: avoid; }
+.print-map-frame { position: relative; width: 100%; aspect-ratio: var(--pm-ratio, 720 / 252); overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: #EEF1F3; }
+.print-map-tiles { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; }
+.print-street-map svg.print-map-pins { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; border: 0; border-radius: 0; } /* beats .map-figure svg */
+.print-map-pins text { font-family: var(--font-num); }
+.print-map-attrib { position: absolute; right: 0; bottom: 0; z-index: 2; padding: 1px 6px 1px 7px; border-top-left-radius: 5px; background: rgba(255, 255, 255, 0.86); color: #2F3440; font: 500 6.3pt/1.35 var(--font); letter-spacing: 0.01em; }
+.print-map-host { contain: strict; }
 
 @media print {
   .no-print { display: none !important; }
   a { color: inherit; text-decoration: none; }
-  .brand-header, .kpi, .chip, .pin-badge, .thumb, .take-block, .legend-pin { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .brand-header, .kpi, .chip, .pin-badge, .thumb, .take-block, .legend-pin, .print-map-frame { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .listings-section .section-head, .map-band { break-after: avoid; }
+  /* page margins: 0.45in top/bottom on EVERY page (see @page above); sides come from @page */
+  .print-page main { max-width: none; margin: 0; padding: 0.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .print-page .take-block, .print-page .kpi-bar, .print-page .cma-block, .print-page .brand-header { break-inside: avoid; }
 }
