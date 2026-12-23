@@ -1,6 +1,6 @@
 {
  "source": "extension-staging (CAZA MLS Report Compiler v2)",
- "synced_at": "2026-12-23T02:45:39.485Z",
+ "synced_at": "2026-12-23T04:45:45.373Z",
  "files": {
   "mls/branding.js": "2e06babcaf03b5faa9c676a28003bc4ece18f1833897e3b7d68dc1dbcf9c4717",
   "mls/cma.js": "d2596ec98ff5f6381d8698551597467f6248ffab1c54768df13d864495befa63",
@@ -22,7 +22,7 @@
   "mls/tour.js": "a0b5bf99a8083ea8f0d78754fd25e451f7abf602cb6e5f473c8fa076bbfdf19f",
   "mls/views/cma.js": "0dc04f0f3f8847f67afd192b04908119b5fd8504ea21babe0ad474600a504087",
   "mls/views/commentary.js": "7a2aa3be5b391fe4905b93ce506d53f5ec882261d536f168ef4287e8beafcde7",
-  "mls/views/common.js": "85ccc34827b7ee0326a1fad1301a56fcf5440e0c147813e6260069a5e567148f",
+  "mls/views/common.js": "2a6feda9ea533aca1f32d68c50dda0e298ae5f51f9d4612a3511bae0831990d7",
   "mls/views/dom.js": "8e3d2a37b8a15dfbb1c0cebca71bd5a4cedb74a8ba737d0e6bcb73b0f3598f4c",
   "mls/views/legend.js": "1ee62a2ef98f090eeb8a9cc25a2e6ea794bf0699cd63b7fb126a7e85518b68c1",
   "mls/views/multi-listing.js": "557e56639a15ae83626dd58d3db602874b491ce9864c6e92a07e869a37af7ee1",

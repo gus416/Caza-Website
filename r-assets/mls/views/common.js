@@ -9,6 +9,7 @@ import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtDate, localDateISO, statusLabel, p
 import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
 import { attributionFooter } from '../regional.js';
 import { resolveView } from '../property-mode.js';
+import { GROUP_OF_STATUS } from '../status-style.js';
 
 /** Two-letter placeholder from the street name ("1813 Evergreen St" → "ES"). */
 export function addressInitials(addr) {
@@ -260,5 +261,7 @@ export function listingCard(doc, l, ctx) {
     saleTermsBlock(doc, l),
     remarksBlock(doc, l),
     agentOnlyBlock(doc, l, ctx),
-    el(doc, 'div', { class: 'listing-attribution', text: ['Listing courtesy of', l.attribution.listing_office || 'the listing brokerage', l.attribution.listing_agent ? `(${l.attribution.listing_agent})` : ''].filter(Boolean).join(' ') }));
+    // Closed / sold (and leased) listings omit "Listing courtesy of" (owner decision, Dec 22, 2026); on-market listings keep it.
+    GROUP_OF_STATUS[l.status] === 'closed' ? null
+      : el(doc, 'div', { class: 'listing-attribution', text: ['Listing courtesy of', l.attribution.listing_office || 'the listing brokerage', l.attribution.listing_agent ? `(${l.attribution.listing_agent})` : ''].filter(Boolean).join(' ') }));
 }
