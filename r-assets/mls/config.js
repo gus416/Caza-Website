@@ -22,7 +22,9 @@ export const MLS_CONFIG = Object.freeze({
  *  - CSV/TSV compiles are unlimited for everyone.
  *  - PDF compiles per calendar month (local month): free / pro.
  *  - Excel export and custom branding are Pro only (free gets the standard CAZA-branded output).
- *  - LEGACY_IS_PRO: installs from before memberships (caza_pay.state 'legacy') are treated as Pro in the compiler.
+ *  - LEGACY_IS_PRO: false = installs from before memberships (caza_pay.state 'legacy') are treated as Free in the MLS compiler
+ *    (2 PDF compiles a month, unlimited CSV/TSV, standard CAZA branding, no Excel export or share links). Their
+ *    grandfathered Zillow features are untouched: that entitlement lives in background.js / membership.js, not here.
  *  - FREE_KEEPS_NAME_PHONE: free reports may still show the agent's name and phone (like the free Property Report).
  *  - HONOR_ENFORCE_OFF: caza_pay.enforce === false (the existing remote "metering off" switch) lifts the PDF count.
  */
@@ -31,7 +33,7 @@ export const MLS_LIMITS = Object.freeze({
   PDF_PER_MONTH: Object.freeze({ free: 2, pro: 40 }),
   XLSX_PRO_ONLY: true,
   BRANDING_PRO_ONLY: true,
-  LEGACY_IS_PRO: true,
+  LEGACY_IS_PRO: false,
   FREE_KEEPS_NAME_PHONE: true,
   HONOR_ENFORCE_OFF: true,
 });

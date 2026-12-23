@@ -1,11 +1,11 @@
 {
  "source": "extension-staging (CAZA MLS Report Compiler v2)",
- "synced_at": "2026-12-23T04:45:45.373Z",
+ "synced_at": "2026-12-23T04:52:59.783Z",
  "files": {
   "mls/branding.js": "2e06babcaf03b5faa9c676a28003bc4ece18f1833897e3b7d68dc1dbcf9c4717",
   "mls/cma.js": "d2596ec98ff5f6381d8698551597467f6248ffab1c54768df13d864495befa63",
   "mls/commentary.js": "3c43976fa01c60ce15bbc3647da249ce77d5040e0acf1dc97a2adcc6ed1f4cd6",
-  "mls/config.js": "368f5bc7ebc84c8f5f98126404105f1e2b88c83121c7080eb62e6fb5066e7183",
+  "mls/config.js": "dcefed0d72f43fde032a9ca25e12e75f6717f088f6fa19128822cb9a2a4a0dcc",
   "mls/derive.js": "b347ec0305204fb63fd82d28c18a73afce9f9be4c0bc9346412a9148a4383c3c",
   "mls/format.js": "de069c1c7cf705c2318da3d1cbf4579b83c43bb5b190f1e40ffb8b5d067a2a68",
   "mls/grounding.js": "59237c0188d90dbf6d2ecf1f2a05fe44bacc482a94f7d899b3e022de363df456",
