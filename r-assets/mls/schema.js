@@ -3,7 +3,7 @@
  *
  * v2 (all new fields optional): report.sources[] (source === sources[0]), listing.origin / source_index /
  * merge_conflicts, extended cma block (indicators, comps_used, basis_note, manual/printed price), report.commentary
- * (Broker's Take), report.tour + view_prefs.tour_mode (Buyer Tour Mode), report.possible_duplicates (merge review).
+ * (Agent Notes), report.tour + view_prefs.tour_mode (Buyer Tour Mode), report.possible_duplicates (merge review).
  * `migrateReport(v1)` upgrades stored v1 reports in place; a v1 report renders identically after migration.
  *
  *  - constructors with null-for-unknown defaults
@@ -15,6 +15,7 @@
  *  - `fromSampleParsed()` — adapter for sample-report-parsed.json (percent → fraction etc.).
  */
 import { displayTitle } from './report-title.js';
+import { isGeneratedCommentary } from './commentary.js';
 import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS, stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, mentionsPrivateRemarks } from './redact.js';
 
 export const SCHEMA_VERSION = 2;
@@ -514,9 +515,12 @@ function projectCma(raw, masked, tier2) {
   };
 }
 
-/** Broker's Take: plain text, max 3 × 220 chars, pattern-masked like every other public string. */
+/**
+ * Agent Notes: plain text, max 3 × 220 chars, pattern-masked like every other public string.
+ * Legacy generated filler ('auto_draft' / 'ai_draft') is dropped here, like empty notes (see mls/commentary.js).
+ */
 function projectCommentary(c, overrides, events) {
-  if (!c || typeof c !== 'object' || !Array.isArray(c.bullets)) return null;
+  if (!c || typeof c !== 'object' || !Array.isArray(c.bullets) || isGeneratedCommentary(c)) return null;
   const bullets = c.bullets.slice(0, 3).map((b, i) => {
     const t = str(b, 220) || '';
     if (!t) return '';
@@ -539,6 +543,7 @@ export function toAgentProjection(report) {
   out.listings = (out.listings || []).map((l) => normalizeListing(l));
   out.title = str(displayTitle(out), 200) || 'MLS Report';
   out.redaction = { ...createRedactionState(), ...(out.redaction || {}), mode: 'agent', events: computeRedactionEvents(report) };
+  if (out.commentary && isGeneratedCommentary(out.commentary)) out.commentary = null; // legacy filler is never shown
   return out;
 }
 

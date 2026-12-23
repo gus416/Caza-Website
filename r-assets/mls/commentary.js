@@ -1,14 +1,14 @@
 /**
- * mls/commentary.js — Broker's Take model + fact sheet (V2-PLAN §2.5). PURE: no DOM, no chrome.*.
+ * mls/commentary.js — Agent Notes model (report.commentary) + the legacy fact sheet. PURE: no DOM, no chrome.*.
  *
- *  - `buildFactSheet(projection)` takes the CLIENT projection (toClientProjection output) and returns numbers and
- *    enum labels ONLY: counts by status, min/median/max of price, $/SqFt, $/Unit, cap rate and DOM, subject metrics,
- *    the suggested range and precomputed differences. No remarks, no addresses, no names, no free text — so prompt
- *    injection from listing text is impossible and agent_only can never reach the model on this path.
- *  - `draftTake(sheet)` is the deterministic, offline draft: three bullets written ONLY from fact-sheet values, so
- *    every figure passes the grounding check by construction. The optional AI draft (mls-extract `draft_take`) receives
- *    the same fact sheet.
- *  - `normalizeCommentary()` cleans the stored block: max 3 bullets × 220 chars, plain text.
+ *  - Agent Notes are optional, typed by the agent, and blank by default. A compiled report never gets notes filled
+ *    in automatically. Stored shape (unchanged, backward compatible): { bullets: [≤ 3 × 220 chars], source, updated_at,
+ *    grounded }. Each entry is one paragraph (one line of the editor's textarea).
+ *  - Notes written by the old "Draft from report numbers" / "Draft with AI" buttons (source 'auto_draft' / 'ai_draft')
+ *    count as EMPTY everywhere: normalizeCommentary() returns null and hasCommentary() returns false, so the screen,
+ *    the PDF, the share payload and the editor all agree. Text the agent typed or edited ('manual', 'ai_edited') is kept.
+ *  - `buildFactSheet()` / `draftTake()` stay for the backend parity tests and the agent-name privacy test only; no UI
+ *    path uses them to fill notes any more.
  */
 import { deriveMetrics } from './derive.js';
 import { statusGroup } from './status-style.js';
@@ -18,6 +18,10 @@ import { checkGrounding } from './grounding.js';
 export const MAX_BULLETS = 3;
 export const MAX_BULLET_CHARS = 220;
 export const COMMENTARY_SOURCES = ['manual', 'ai_draft', 'ai_edited', 'auto_draft'];
+/** Sources of machine-written filler from earlier versions: treated as empty notes. */
+export const GENERATED_SOURCES = ['auto_draft', 'ai_draft'];
+/** Character cap of the whole Agent Notes text (3 paragraphs × 220 chars + 2 line breaks). */
+export const MAX_NOTES_CHARS = MAX_BULLETS * MAX_BULLET_CHARS + (MAX_BULLETS - 1);
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const sorted = (a) => a.filter(isNum).sort((x, y) => x - y);
@@ -31,11 +35,20 @@ function mmm(values, round = r0) {
   return { min: round(v[0]), median: round(median(v)), max: round(v[v.length - 1]), n: v.length };
 }
 
-/** Clean a stored commentary block. */
+/** True for notes the old drafting buttons wrote (auto or AI filler): they are hidden and dropped. */
+export function isGeneratedCommentary(c) {
+  return !!(c && typeof c === 'object' && GENERATED_SOURCES.includes(c.source));
+}
+
+/**
+ * Clean a stored Agent Notes block: max 3 paragraphs × 220 chars, plain text.
+ * Returns null for empty notes and for legacy generated filler ('auto_draft' / 'ai_draft').
+ */
 export function normalizeCommentary(c) {
-  if (!c || typeof c !== 'object') return null;
+  if (!c || typeof c !== 'object' || isGeneratedCommentary(c)) return null;
   const bullets = (Array.isArray(c.bullets) ? c.bullets : []).slice(0, MAX_BULLETS)
     .map((b) => (typeof b === 'string' ? b.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_BULLET_CHARS) : ''));
+  if (!bullets.some(Boolean)) return null;
   while (bullets.length < MAX_BULLETS) bullets.push('');
   return {
     bullets,
@@ -45,9 +58,32 @@ export function normalizeCommentary(c) {
   };
 }
 
-/** True when the block has at least one non-empty bullet (empty blocks are hidden everywhere). */
+/** True when the block has agent-written text (empty blocks and legacy generated filler are hidden everywhere). */
 export function hasCommentary(c) {
-  return !!(c && Array.isArray(c.bullets) && c.bullets.some((b) => typeof b === 'string' && b.trim()));
+  return !!(c && !isGeneratedCommentary(c) && Array.isArray(c.bullets) && c.bullets.some((b) => typeof b === 'string' && b.trim()));
+}
+
+/** The non-empty paragraphs of a notes block ([] when hidden). */
+export function notesParagraphs(c) {
+  return hasCommentary(c) ? c.bullets.filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim()) : [];
+}
+
+/** Editor text → stored paragraphs: one per non-empty line, max 3 × 220 chars. */
+export function notesToBullets(text) {
+  return String(text == null ? '' : text).replace(/\r\n?/g, '\n').split('\n')
+    .map((line) => line.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean).slice(0, MAX_BULLETS).map((line) => line.slice(0, MAX_BULLET_CHARS));
+}
+
+/** True when the typed text would lose something when saved (more than 3 paragraphs or a paragraph over 220 chars). */
+export function notesOverLimit(text) {
+  const lines = String(text == null ? '' : text).replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return lines.length > MAX_BULLETS || lines.some((l) => l.length > MAX_BULLET_CHARS);
+}
+
+/** Stored notes → editor text (one paragraph per line). */
+export function notesText(c) {
+  return notesParagraphs(c).join('\n');
 }
 
 /**

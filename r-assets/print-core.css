@@ -1,6 +1,6 @@
 /*
  * print-core.css — shared report look for compiler.html (screen), report-print.html (Print → PDF) and the share viewer.
- * Editorial brokerage-report system (v2.16 redesign): masthead · Broker's Take note · one KPI strip · listings section
+ * Editorial brokerage-report system (v2.16 redesign): masthead · Agent Notes (only when filled in) · one KPI strip · listings section
  * (filter + Table | Cards, full-width map band, comparison table or property cards) · ONE footer.
  * Letter portrait, 0.5in side margins + 0.45in cloned top/bottom padding (no browser header/footer), break-inside: avoid on cards + rows, repeating table header.
  * Theme + brand colors arrive as CSS variables (mls/themes.js → --th-*, --brand-*), so switching themes needs no re-render.
@@ -248,7 +248,7 @@ dl { margin: 0; }
 
 
 /* ---------------------------------------------------------------- Legend + filter chips */
-.range-num, .indicator-table td, .take-list li, .tour-price, .legend-count, .range-metrics dd, .comp-pick-price { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.range-num, .indicator-table td, .take-text p, .tour-price, .legend-count, .range-metrics dd, .comp-pick-price { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
 .report-toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; min-width: 0; flex-wrap: wrap; }
 .report-toolbar .spacer { flex: 1; }
 .status-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
@@ -261,33 +261,32 @@ button.legend-chip.off .legend-text { text-decoration: line-through; }
 .legend-pin { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--pin); color: #fff; font: 700 10px/1 var(--font-num); border: 1.5px solid #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--pin) 60%, transparent); }
 .legend-count { color: var(--muted); font-weight: 500; }
 
-/* ---------------------------------------------------------------- Broker's Take (editorial market note) */
+/* ---------------------------------------------------------------- Agent Notes (optional, typed by the agent)
+ * Read-only note (.take-note) only exists when the agent wrote something; blank notes render nothing at all.
+ * The compiler editor (.take-editor) is a compact label + textarea. */
 .take-block { position: relative; background: var(--th-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px 14px 22px; margin: 0 0 20px; break-inside: avoid; overflow: hidden; }
 .take-block::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--brand-accent); }
-.take-block.take-note { background: color-mix(in srgb, var(--th-paper) 55%, var(--th-tint)); padding: 26px 34px 26px 38px; box-shadow: var(--shadow-1); }
+.take-block.take-note { background: color-mix(in srgb, var(--th-paper) 55%, var(--th-tint)); padding: 22px 34px 22px 38px; box-shadow: var(--shadow-1); }
 .take-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.take-note .take-head { align-items: flex-end; margin-bottom: 12px; }
-.take-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--th-eyebrow, var(--brand-accent)); margin-bottom: 4px; }
-[data-header="dark"] .take-eyebrow { color: var(--muted); }
+.take-note .take-head { align-items: baseline; margin-bottom: 10px; }
 .take-title { margin: 0; font-family: var(--th-title-font); font-size: 15px; font-weight: 600; }
 .take-note .take-title { font-size: 22px; font-weight: 500; letter-spacing: -0.005em; }
 .take-by { font-size: 12px; color: var(--muted); font-style: italic; }
-.take-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.5; }
-.take-note .take-list { list-style: none; padding: 0; margin: 0; gap: 10px; font-size: 14.5px; line-height: 1.6; max-width: 96ch; }
-.take-note .take-list li { position: relative; padding-left: 22px; }
-.take-note .take-list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 10px; height: 1.5px; background: var(--brand-accent); }
-.take-list li::marker { color: var(--brand-accent); }
-.take-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.take-collapsed { padding: 10px 16px 10px 18px; }
+.take-text { display: grid; gap: 8px; font-size: 14.5px; line-height: 1.6; max-width: 96ch; }
+.take-text p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.take-hint { font-size: 11px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 .take-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
-.take-badge { font-size: 10px; font-weight: 600; color: var(--st-active); letter-spacing: 0.02em; margin-right: 6px; }
-.take-fields { display: grid; gap: 6px; margin-top: 8px; }
-.take-field { display: grid; grid-template-columns: 18px minmax(0, 1fr) 54px; gap: 8px; align-items: start; }
-.take-num { font: 600 11px/26px var(--font-num); color: var(--muted); text-align: center; }
-.take-input { width: 100%; resize: vertical; min-height: 40px; font: 12.5px/1.45 var(--font); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; background: var(--th-surface); }
+.take-editor { padding: 10px 14px 8px 18px; margin-bottom: 16px; }
+.take-editor.is-empty { background: transparent; border-style: dashed; }
+.take-editor.is-empty::before { background: var(--line); }
+.take-editor .take-head { justify-content: flex-start; margin-bottom: 6px; }
+.take-editor .take-title { font-size: 13px; }
+.take-editor .take-actions { margin-left: auto; }
+.take-input { display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 40px; font: 12.5px/1.45 var(--font); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; background: var(--th-surface); }
 .take-input:focus { outline: 2px solid color-mix(in srgb, var(--brand-accent) 50%, transparent); outline-offset: 0; }
-.take-count { font-size: 10px; color: var(--muted); padding-top: 7px; text-align: right; }
-.take-warnings { margin: 8px 0 0; padding-left: 18px; color: var(--verify); font-size: 11px; }
+.take-foot { display: flex; justify-content: space-between; gap: 8px; min-height: 14px; margin-top: 3px; }
+.take-count { font-size: 10px; color: var(--muted); margin-left: auto; }
+.take-limit { font-size: 10px; color: var(--verify); }
 
 
 /* Subject + Suggested Value Range */
@@ -408,9 +407,9 @@ a.caza-footer:hover { color: var(--ink); }
   .kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { padding: 14px 16px 13px; }
   .kpi-value { font-size: 20px; }
-  .take-block.take-note { padding: 20px 20px 20px 24px; }
+  .take-block.take-note { padding: 18px 20px 18px 24px; }
   .take-note .take-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .take-note .take-list { font-size: 14px; }
+  .take-text { font-size: 14px; }
   .section-title { font-size: 22px; }
   .map-band .report-map { height: 260px; }
   .map-legend { left: 10px; top: 10px; }
@@ -420,8 +419,8 @@ a.caza-footer:hover { color: var(--ink); }
 }
 
 /* ---------------------------------------------------------------- Print (report-print.html, letter paper)
- * Page 1 budget (10.1in usable): masthead · Broker's Take · KPI strip · section head · REAL street map band (252 px)
- * · table header · 4–6 comp rows (more without a Broker's Take). */
+ * Page 1 budget (10.1in usable): masthead · Agent Notes (only when filled in) · KPI strip · section head · REAL street
+ * map band (252 px) · table header · comp rows (fewer when the agent added notes). */
 .print-page main { max-width: 7.5in; margin: 0 auto; }
 .print-page .brand-header { padding: 14px 20px 15px; gap: 10px 18px; border-radius: 8px; margin-bottom: 10px; box-shadow: none; }
 .print-page .brand-header.has-logo .brand-title, .print-page .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 10px; }
@@ -442,11 +441,9 @@ a.caza-footer:hover { color: var(--ink); }
 .print-page .take-block.take-note { padding: 9px 14px 9px 18px; margin-bottom: 10px; box-shadow: none; }
 .print-page .take-note .take-head { margin-bottom: 4px; }
 .print-page .take-note .take-title { font-size: 12pt; }
-.print-page .take-eyebrow { font-size: 6.3pt; margin-bottom: 1px; }
 .print-page .take-by { font-size: 7.6pt; }
-.print-page .take-note .take-list { font-size: 8.6pt; line-height: 1.42; gap: 2px; max-width: none; }
-.print-page .take-note .take-list li { padding-left: 14px; }
-.print-page .take-note .take-list li::before { width: 8px; }
+.print-page .take-text { font-size: 8.6pt; line-height: 1.42; gap: 3px; max-width: none; }
+.print-page .take-editor { display: none; }
 .print-page .kpi-bar { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); margin-bottom: 10px; box-shadow: none; border-radius: 8px; }
 .print-page .kpi { padding: 7px 10px 7px; gap: 3px; }
 .print-page .kpi-value { font-size: 12.5pt; }
@@ -550,5 +547,6 @@ a.caza-footer:hover { color: var(--ink); }
   .listings-section .section-head, .map-band { break-after: avoid; }
   /* page margins: 0.45in top/bottom on EVERY page (see @page above); sides come from @page */
   .print-page main { max-width: none; margin: 0; padding: 0.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .take-editor { display: none !important; }
   .print-page .take-block, .print-page .kpi-bar, .print-page .cma-block, .print-page .brand-header { break-inside: avoid; }
 }

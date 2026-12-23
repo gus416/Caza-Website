@@ -1,21 +1,21 @@
 /**
- * mls/views/commentary.js — Broker's Take block (V2-PLAN §2.5). Three plain-text points (≤ 220 chars each).
- *  - Compiler (interactive): three <textarea> fields (no rich text, no contenteditable), "Draft from report numbers"
- *    (deterministic, offline, grounded by construction), "Draft with AI" (mls-extract draft_take, when the backend is
- *    available), Clear; soft grounding warnings for figures that are not in the report.
- *  - PDF / share viewer: read-only bullets; hidden entirely when empty.
+ * mls/views/commentary.js — Agent Notes block (optional, typed by the agent, blank by default).
+ *  - Compiler (interactive): a compact label + one plain <textarea> (no rich text, no contenteditable). Each line is
+ *    one paragraph (max 3 × 220 chars). Clear empties it. Nothing is ever drafted or filled in for the agent.
+ *  - Report screen / PDF / share viewer: read-only note with the agent's paragraphs; NOT rendered at all when blank
+ *    (and legacy generated filler counts as blank, see mls/commentary.js).
  * DOM-safe: el()/textContent only.
  */
 import { el } from './dom.js';
-import { hasCommentary, MAX_BULLETS, MAX_BULLET_CHARS } from '../commentary.js';
+import { hasCommentary, notesParagraphs, notesText, notesOverLimit, MAX_BULLETS, MAX_BULLET_CHARS, MAX_NOTES_CHARS } from '../commentary.js';
 
-const LABEL = "Broker's Take";
+export const NOTES_LABEL = 'Agent Notes';
+export const NOTES_PLACEHOLDER = 'Add optional notes for your client...';
 
 /**
  * @param {Document} doc
  * @param {object} report projection with report.commentary
- * @param {object} ctx {print, interactive, editing, warnings:[{bullet, token, reason}], aiAvailable, aiBusy,
- *                      onChange(bullets), onDraft(), onDraftAi(), onClear(), onEdit(), onDone(), brokerName}
+ * @param {object} ctx {print, interactive, onChange(text), onClear(), brokerName}
  */
 export function commentaryBlock(doc, report, ctx = {}) {
   const c = report.commentary;
@@ -23,68 +23,39 @@ export function commentaryBlock(doc, report, ctx = {}) {
   const interactive = !!ctx.interactive && !ctx.print;
   if (!interactive) {
     if (!has) return null;
-    // Read-only (PDF / share link): editorial market note with the agent's attribution.
-    return el(doc, 'section', { class: 'take-block take-note', 'aria-label': LABEL },
+    // Read-only (report screen, PDF, share link): the agent's own note with attribution.
+    return el(doc, 'section', { class: 'take-block take-note', 'aria-label': NOTES_LABEL },
       el(doc, 'div', { class: 'take-head' },
-        el(doc, 'div', { class: 'take-heading' },
-          el(doc, 'div', { class: 'take-eyebrow', text: 'Market commentary' }),
-          el(doc, 'h2', { class: 'take-title', text: LABEL })),
+        el(doc, 'h2', { class: 'take-title', text: NOTES_LABEL }),
         ctx.brokerName ? el(doc, 'span', { class: 'take-by', text: `Prepared by ${ctx.brokerName}` }) : null),
-      el(doc, 'ul', { class: 'take-list' }, c.bullets.filter((b) => b && b.trim()).map((b) => el(doc, 'li', { text: b }))));
+      el(doc, 'div', { class: 'take-text' }, notesParagraphs(c).map((p) => el(doc, 'p', { text: p }))));
   }
-  if (!has && !ctx.editing) {
-    return el(doc, 'section', { class: 'take-block take-collapsed' },
-      el(doc, 'div', { class: 'take-head' },
-        el(doc, 'div', {},
-          el(doc, 'h2', { class: 'take-title', text: LABEL }),
-          el(doc, 'div', { class: 'take-hint', text: 'Up to 3 short points for your client, shown at the top of the report, PDF and share link.' })),
-        el(doc, 'div', { class: 'take-actions' },
-          el(doc, 'button', { type: 'button', class: 'btn ghost small-btn', id: 'take-draft-btn', text: 'Draft from report numbers', on: { click: () => ctx.onDraft && ctx.onDraft() } }),
-          el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-write-btn', text: 'Write my own', on: { click: () => ctx.onEdit && ctx.onEdit() } }))));
-  }
-  if (!ctx.editing) {
-    return el(doc, 'section', { class: 'take-block' },
-      el(doc, 'div', { class: 'take-head' },
-        el(doc, 'h2', { class: 'take-title', text: LABEL }),
-        el(doc, 'div', { class: 'take-actions' },
-          c.grounded ? el(doc, 'span', { class: 'take-badge', title: 'Every figure matches a number in this report', text: 'Figures checked' }) : null,
-          el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-edit-btn', text: 'Edit', on: { click: () => ctx.onEdit && ctx.onEdit() } }))),
-      el(doc, 'ul', { class: 'take-list' }, c.bullets.filter((b) => b && b.trim()).map((b) => el(doc, 'li', { text: b }))),
-      warningList(doc, ctx.warnings));
-  }
-  const bullets = (c && Array.isArray(c.bullets) ? c.bullets : []).slice(0, MAX_BULLETS);
-  while (bullets.length < MAX_BULLETS) bullets.push('');
-  const areas = [];
-  const fields = bullets.map((b, i) => {
-    const counter = el(doc, 'span', { class: 'take-count', text: `${(b || '').length}/${MAX_BULLET_CHARS}` });
-    const ta = el(doc, 'textarea', { class: 'take-input', rows: '2', maxlength: String(MAX_BULLET_CHARS), 'aria-label': `${LABEL} point ${i + 1}`, placeholder: i === 0 ? 'e.g. Sold prices ranged from $1.1M to $1.4M.' : '', dataset: { bullet: String(i) } });
-    ta.value = b || '';
-    if (!ta.value && b) ta.textContent = b;
-    ta.addEventListener('input', () => {
-      counter.textContent = `${String(ta.value).length}/${MAX_BULLET_CHARS}`;
-      ctx.onChange && ctx.onChange(areas.map((a) => String(a.value || '')));
-    });
-    areas.push(ta);
-    return el(doc, 'div', { class: 'take-field' }, el(doc, 'span', { class: 'take-num', text: String(i + 1) }), ta, counter);
-  });
-  return el(doc, 'section', { class: 'take-block editing' },
+  // Compiler editor: always the same compact field, blank or filled.
+  const text = notesText(c);
+  const counter = el(doc, 'span', { class: 'take-count', text: `${text.length}/${MAX_NOTES_CHARS}` });
+  const limit = el(doc, 'span', { class: 'take-limit', role: 'status', text: '' });
+  const ta = el(doc, 'textarea', { class: 'take-input', id: 'agent-notes-input', rows: has ? '3' : '2', maxlength: String(MAX_NOTES_CHARS),
+    'aria-label': NOTES_LABEL, placeholder: NOTES_PLACEHOLDER });
+  ta.value = text;
+  if (!ta.value && text) ta.textContent = text;
+  const clearBtn = el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-clear-btn', text: 'Clear', hidden: has ? null : true,
+    on: { click: () => ctx.onClear && ctx.onClear() } });
+  const section = el(doc, 'section', { class: `take-block take-editor${has ? ' has-notes' : ' is-empty'}` },
     el(doc, 'div', { class: 'take-head' },
-      el(doc, 'h2', { class: 'take-title', text: LABEL }),
-      el(doc, 'div', { class: 'take-actions' },
-        el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-draft-btn', text: 'Draft from report numbers', on: { click: () => ctx.onDraft && ctx.onDraft() } }),
-        el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-ai-btn', text: ctx.aiBusy ? 'Drafting…' : 'Draft with AI', disabled: ctx.aiBusy ? true : null,
-          title: ctx.aiAvailable ? 'Sends numbers only (no addresses, remarks or names) to CAZA’s AI service' : 'The AI draft needs CAZA’s online service, which isn’t available yet', on: { click: () => ctx.onDraftAi && ctx.onDraftAi() } }),
-        el(doc, 'button', { type: 'button', class: 'btn text small-btn', id: 'take-clear-btn', text: 'Clear', on: { click: () => ctx.onClear && ctx.onClear() } }),
-        el(doc, 'button', { type: 'button', class: 'btn ghost small-btn', id: 'take-done-btn', text: 'Done', on: { click: () => ctx.onDone && ctx.onDone() } }))),
-    el(doc, 'div', { class: 'take-fields' }, fields),
-    warningList(doc, ctx.warnings),
-    el(doc, 'p', { class: 'take-hint', text: 'Plain text only. Figures are checked against this report; spelled-out numbers, predictions and neighborhood characterizations are flagged.' }));
-}
-
-const REASONS = { not_in_facts: 'isn’t a figure in this report', spelled_number: 'is a spelled-out number (use digits)', blocked_phrase: 'reads as a prediction or steering language' };
-
-function warningList(doc, warnings) {
-  if (!warnings || !warnings.length) return null;
-  return el(doc, 'ul', { class: 'take-warnings', role: 'status' }, warnings.slice(0, 6).map((w) =>
-    el(doc, 'li', { text: `Point ${w.bullet + 1}: “${w.token}” ${REASONS[w.reason] || 'needs a check'}.` })));
+      el(doc, 'label', { class: 'take-title', for: 'agent-notes-input', text: NOTES_LABEL }),
+      el(doc, 'span', { class: 'take-hint', text: 'Optional. Shown on the report, PDF and share link only when filled in.' }),
+      el(doc, 'div', { class: 'take-actions' }, clearBtn)),
+    ta,
+    el(doc, 'div', { class: 'take-foot' }, limit, counter));
+  ta.addEventListener('input', () => {
+    const v = String(ta.value || '');
+    counter.textContent = `${v.length}/${MAX_NOTES_CHARS}`;
+    limit.textContent = notesOverLimit(v) ? `Up to ${MAX_BULLETS} lines of ${MAX_BULLET_CHARS} characters each are kept.` : '';
+    const filled = !!v.trim();
+    section.classList.toggle('has-notes', filled);
+    section.classList.toggle('is-empty', !filled);
+    clearBtn.hidden = !filled;
+    ctx.onChange && ctx.onChange(v);
+  });
+  return section;
 }

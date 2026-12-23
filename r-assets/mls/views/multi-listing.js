@@ -1,5 +1,5 @@
 /**
- * mls/views/multi-listing.js — multi-listing archetype (SPEC §4.1): editorial masthead · Broker's Take · KPI strip ·
+ * mls/views/multi-listing.js — multi-listing archetype (SPEC §4.1): editorial masthead · Agent Notes (only when filled in) · KPI strip ·
  * listings section (status filter + Table | Cards toggle, full-width map band, sortable comp table with a detail drawer per
  * row, or luxury property cards) · single footer · optional one-page-per-property appendix.
  * Shared by compiler (screen) and report-print (PDF). DOM-safe: no HTML-string sinks.
@@ -174,9 +174,9 @@ export function compTable(doc, listings, ctx) {
 }
 
 /**
- * v2 report blocks shared by every view: Broker's Take (top), Subject + Suggested Value Range, status legend.
+ * v2 report blocks shared by every view: Agent Notes (top), Subject + Suggested Value Range, status legend.
  * All are opt-in through ctx (absent → nothing rendered, so v1 output is unchanged).
- *   ctx.take      → commentaryBlock ctx (compiler: interactive editor; print/viewer: read-only, hidden when empty)
+ *   ctx.take      → commentaryBlock ctx (compiler: compact notes editor; screen/print/viewer: read-only, not rendered when blank)
  *   ctx.cmaUi     → cmaBlock ctx (compiler: comp picker, manual range, edit/remove subject; onAddSubject → add card)
  *   ctx.palette   → statusPalette(); turns on the legend (+ filter chips when ctx.onToggleStatus is set)
  *   ctx.statusFilter (Set of groups shown; empty = all), ctx.tourMode + ctx.tour (+ ctx.tourUi) → Buyer Tour cards

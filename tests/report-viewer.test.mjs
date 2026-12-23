@@ -96,3 +96,24 @@ test('print output (review round): no "SHOW" status filter, title + count on one
   for (const w of ['900', '760', '420']) assert.ok(css.includes(`@media screen and (max-width: ${w}px)`), `max-width ${w} is screen-only (a letter page is 720 px wide)`);
   assert.ok(!/@media \(max-width/.test(css));
 });
+
+test('Agent Notes: viewer shows only agent-typed notes, nothing when blank; no Broker\'s Take / eyebrow / AI filler', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const views = readFileSync(resolve(SITE, 'r-assets/mls/views/commentary.js'), 'utf8');
+  assert.match(views, /'Agent Notes'/);
+  for (const f of ['r-assets/mls/views/commentary.js', 'r-assets/mls/views/multi-listing.js', 'r-assets/mls/views/single-property.js', 'r-assets/mls/share-payload.js', 'r-assets/print-core.css', 'report.css', 'report.js', 'report.html']) {
+    const src = readFileSync(resolve(SITE, f), 'utf8');
+    assert.doesNotMatch(src, /Broker.s Take|Market commentary|take-eyebrow|Draft with AI|Draft from report numbers/, f);
+  }
+  const { createDocument, textOf } = await import(resolve(EXT, 'test/mls/helpers/mini-dom.js'));
+  const { commentaryBlock } = await import(resolve(SITE, 'r-assets/mls/views/commentary.js'));
+  const { fromSharePayload } = await import(resolve(SITE, 'r-assets/mls/share-payload.js'));
+  const base = { v: 1, title: 'T', archetype: 'multi_listing', listings: [], cma: null, tour: null, view: {} };
+  // blank notes (what every default report publishes): no box at all
+  assert.equal(commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: null }), { print: false }), null);
+  assert.equal(commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: null }), { print: true }), null);
+  // agent-typed notes: the "Agent Notes" box with the text
+  const box = commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: { bullets: ['Open house Saturday. Seller prefers a 30 day close.'], grounded: false } }), { print: false, brokerName: 'Sample Agent' });
+  assert.match(textOf(box), /^Agent Notes/);
+  assert.match(textOf(box), /Open house Saturday\. Seller prefers a 30 day close\./);
+  assert.equal(box.querySelectorAll('.take-eyebrow').length, 0);
+});
