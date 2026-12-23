@@ -36,6 +36,18 @@ export function fmtRatio(v, decimals = 2) {
 }
 
 /** 'YYYY-MM-DD' → 'MM/DD/YYYY' without timezone drift. */
+/**
+ * The user's LOCAL calendar date as 'YYYY-MM-DD' (never the UTC date: at 5:10 PM in Los Angeles on Dec 22 the UTC
+ * date is already Dec 23). Accepts a Date, epoch ms, a full ISO timestamp (converted to local time) or a date-only
+ * 'YYYY-MM-DD' string (returned unchanged — it is already a calendar date). Anything else → today, local.
+ */
+export function localDateISO(input) {
+  if (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.trim())) return input.trim();
+  let d = input instanceof Date ? input : typeof input === 'number' || (typeof input === 'string' && input.trim()) ? new Date(input) : new Date();
+  if (Number.isNaN(d.getTime())) d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export function fmtDate(iso) {
   if (typeof iso !== 'string') return '—';
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);

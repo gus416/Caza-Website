@@ -68,12 +68,12 @@ body.shared-report { font: 14px/1.5 var(--font); color: var(--ink); background: 
 /* footer: the report's own single footer, spaced as the page end */
 .brand-footer { margin-top: 48px; }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .viewer-main { padding: 20px 16px 32px; }
   .range-val.mid .range-num { font-size: 19px; }
   .indicator-table { font-size: 10.5px; }
 }
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .comp-table { font-size: 12.5px; }
   .comp-table td { padding: 12px 9px; }
   .comp-table th { padding: 12px 9px 10px; }
@@ -84,17 +84,85 @@ body.shared-report { font: 14px/1.5 var(--font); color: var(--ink); background: 
   .section-actions { width: 100%; }
   .map-popup-card .popup-photo { width: 200px; height: 124px; }
 }
-@media (max-width: 420px) {
+@media screen and (max-width: 420px) {
   .viewer-main { padding: 14px 12px 28px; }
 }
 
+/* print-only street map (built in the background by report.js → mls/print-map.js) */
+.print-only-map { display: none; }
+
 /* the client prints the page (Ctrl+P): same paper-friendly look as the PDF, no screen-only controls */
 @media print {
-  body.shared-report { background: #fff; }
-  .viewer-main { max-width: none; padding: 0; }
-  .section-actions, .map-legend, .maplibregl-ctrl, .detail-row { display: none !important; }
-  .map-band .report-map { height: 300px; box-shadow: none; }
-  .table-wrap { overflow: visible; box-shadow: none; }
+  body.shared-report { background: #fff; font-size: 9.5pt; }
+  /* @page has no top/bottom margin (no browser header/footer clutter); the 0.45in is cloned onto every page */
+  .viewer-main { max-width: none; padding: 0.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .map-band.has-print-map .map-slot { display: none !important; }
+  .map-band.has-print-map .print-only-map { display: block; }
+  /* Letter width, same sizes as the extension PDF (print-core.css .print-page): masthead, Agent Notes (when filled in), KPIs, street map and
+   * several comp rows share page 1. */
+  .brand-header { padding: 14px 20px 15px; gap: 10px 18px; border-radius: 8px; margin-bottom: 10px; box-shadow: none; }
+  .brand-header.has-logo .brand-title, .brand-header.has-agent:not(.no-logo) .brand-title { padding-top: 10px; }
+  .brand-logo { max-height: 36px; max-width: 190px; }
+  .brand-logo-plate { padding: 6px 9px; }
+  [data-header="light"] .brand-logo-plate { padding: 0; }
+  [data-header="light"] .brand-logo { max-height: 40px; }
+  .report-eyebrow { font-size: 6.8pt; margin-bottom: 4px; letter-spacing: 0.2em; }
+  .report-title { font-size: 21pt; line-height: 1.08; }
+  .report-sub { font-size: 8pt; margin-top: 4px; }
+  .brand-photo-ring { width: 50px; height: 50px; }
+  .brand-avatar { width: 44px; height: 44px; font-size: 14pt; }
+  .brand-agent { gap: 12px; }
+  .agent-name { font-size: 12pt; }
+  .brand-agent-text { font-size: 8pt; gap: 1px; }
+  .agent-title, .agent-contact, .agent-web { font-size: 7.3pt; }
+  .agent-brokerage { font-size: 7.8pt; margin-top: 2px; }
+  .take-block.take-note { padding: 9px 14px 9px 18px; margin-bottom: 10px; }
+  .take-note .take-head { margin-bottom: 4px; }
+  .take-note .take-title { font-size: 12pt; }
+  .take-by { font-size: 7.6pt; }
+  .take-text { font-size: 8.6pt; line-height: 1.42; gap: 3px; max-width: none; }
+  .kpi-bar { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); margin-bottom: 10px; border-radius: 8px; }
+  .kpi { padding: 7px 10px 7px; gap: 3px; }
+  .kpi-value { font-size: 12.5pt; }
+  .kpi.primary .kpi-value::after { margin-top: 4px; width: 18px; }
+  .kpi-label { font-size: 6pt; letter-spacing: 0.08em; }
+  /* section head: eyebrow, then title + count on ONE line (like the extension PDF) */
+  .listings-section { margin-top: 10px; }
+  .section-head { margin-bottom: 6px; align-items: baseline; }
+  .section-heading { display: grid; grid-template-columns: auto auto; grid-template-areas: "eyebrow eyebrow" "title sub"; justify-content: start; align-items: baseline; column-gap: 10px; }
+  .section-eyebrow { grid-area: eyebrow; font-size: 6.3pt; margin-bottom: 0; }
+  .section-title { grid-area: title; font-size: 14pt; }
+  .section-sub { grid-area: sub; font-size: 8pt; margin-top: 0; }
+  /* the interactive status filter ("SHOW" chips) never prints; the static legend rides on the print map instead */
+  .listings-section > .report-toolbar { display: none !important; }
+  .section-actions, .maplibregl-ctrl, .detail-row { display: none !important; }
+  .map-legend { display: none !important; }
+  .map-band.has-print-map .map-legend { display: block !important; left: 8px; top: 8px; z-index: 3; }
+  .map-band.has-print-map .map-legend .status-legend { gap: 8px; padding: 3px 9px 3px 4px; box-shadow: 0 1px 2px rgba(16, 20, 30, 0.12), 0 2px 6px rgba(16, 20, 30, 0.10); }
+  .map-band.has-print-map .map-legend .legend-chip { font-size: 7pt; padding: 0; gap: 4px; }
+  .map-band.has-print-map .map-legend .legend-pin { width: 14px; height: 14px; font-size: 7pt; border-width: 1px; }
+  .map-band { margin-bottom: 8px; break-inside: avoid; }
+  .map-band .report-map { height: 252px; box-shadow: none; }
+  /* comp table: compact rows, repeated header on continuation pages */
+  .table-wrap { overflow: visible; box-shadow: none; border: 0; border-radius: 0; background: transparent; }
+  .comp-table { font-size: 7.6pt; table-layout: auto; }
+  .comp-table thead th { background: transparent; border-top: 1px solid var(--line); border-bottom-color: var(--brand-primary); }
+  .comp-table tbody tr:last-of-type td { border-bottom: 1px solid var(--line); }
+  .comp-table th { padding: 6px 3.5px 5px; font-size: 6pt; letter-spacing: 0.05em; }
+  .comp-table td { padding: 4px 3.5px; }
+  .comp-table :is(th, td):first-child { padding-left: 8px; }
+  .comp-table :is(th, td):last-child { padding-right: 8px; }
+  .comp-table td.col-address { min-width: 1.6in; }
+  .comp-table td.col-price { font-size: 7.6pt; }
+  .comp-table .addr-wrap { gap: 7px; }
+  .comp-table .addr { font-size: 7.8pt; }
+  .comp-table .addr-sub { font-size: 6.6pt; margin-top: 1px; white-space: nowrap; }
+  .comp-table .chip { font-size: 6.2pt; padding: 1px 6px 1px 4px; gap: 4px; }
+  .comp-table .chip::before { width: 5px; height: 5px; }
+  .comp-table .thumb { width: 40px; height: 30px; flex-basis: 40px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(16, 20, 30, 0.08); }
+  .comp-row { break-inside: avoid; }
+  .comp-row.selected { background: transparent; box-shadow: none; }
   .prop-card, .kpi-bar, .take-block, .brand-header { box-shadow: none; }
   .prop-card { break-inside: avoid; }
+  .brand-footer { margin-top: 14px; padding-top: 8px; font-size: 7.5pt; }
 }

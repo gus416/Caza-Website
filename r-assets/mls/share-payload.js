@@ -15,7 +15,8 @@
 import { normalizeListing, assertClientSafe, STATUSES, PROPERTY_TYPES } from './schema.js';
 import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel } from './redact.js';
 import { THEMES } from './themes.js';
-import { normalizeCommentary, hasCommentary } from './commentary.js';
+import { notesParagraphs } from './commentary.js';
+import { localDateISO } from './format.js';
 
 export const SHARE_PAYLOAD_VERSION = 1;
 export const SHARE_MAX_LISTINGS = 60;
@@ -108,14 +109,15 @@ export function toSharePayload(projection, opts = {}) {
     comps_used: (c.comps_used || []).filter((u) => uids.has(u)),
     basis_note: BASIS_NOTE_ENUM.includes(c.basis_note) ? c.basis_note : 'insufficient',
   } : null;
-  const com = normalizeCommentary(projection.commentary);
-  const commentary = hasCommentary(com) ? { bullets: com.bullets.filter((b) => b.trim()), grounded: !!com.grounded } : null;
+  // Agent Notes: only text the agent typed; blank notes and legacy generated filler are left out (null).
+  const notes = notesParagraphs(projection.commentary).map((b) => s(b, 220)).filter(Boolean).slice(0, 3);
+  const commentary = notes.length ? { bullets: notes, grounded: false } : null;
   const tourOrder = opts.tourMode && opts.tour && Array.isArray(opts.tour.order) ? opts.tour.order.filter((u) => uids.has(u)) : [];
   const payload = {
     v: SHARE_PAYLOAD_VERSION,
     title: s(projection.title, 200) || 'MLS Report',
     archetype: projection.archetype === 'single_property' ? 'single_property' : 'multi_listing',
-    compiled_on: d(String(projection.created_at || '').slice(0, 10)),
+    compiled_on: d(projection.created_at ? localDateISO(projection.created_at) : ''), // the agent's local calendar date
     mls_name: s(projection.source?.mls_name, 80),
     report_type_label: s(projection.source?.report_type_label, 120),
     view: { investor: !!opts.investor, tour_mode: !!opts.tourMode && tourOrder.length > 0 },
@@ -141,7 +143,7 @@ export function toSharePayload(projection, opts = {}) {
   const summary = {
     listings: listings.length, photos: assets.filter((a) => a.kind === 'photo').length,
     brandingFields: ['name', 'title', 'license', 'brokerage', 'phone', 'email', 'website'].filter((k) => branding[k]).concat(logo ? ['logo'] : [], photo ? ['headshot'] : []),
-    brokersTake: commentary ? commentary.bullets.length : 0, valueRange: !!(cma && cma.suggested_price), tour: payload.view.tour_mode ? tourOrder.length : 0, expiresDays: expires,
+    agentNotes: !!commentary, valueRange: !!(cma && cma.suggested_price), tour: payload.view.tour_mode ? tourOrder.length : 0, expiresDays: expires,
   };
   return { body: { expires_days: expires, tour_mode: payload.view.tour_mode, payload, branding }, assets, summary };
 }

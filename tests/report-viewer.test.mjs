@@ -67,3 +67,53 @@ test('netlify.toml: /r/* → /report.html (200) + noindex / no-referrer / strict
   assert.ok(!/from = "\/d\//.test(t), 'share-deal /d/* rules are not part of this change');
   assert.match(t, /from = "https:\/\/www\.usecaza\.com\/\*"/, 'existing redirects kept');
 });
+
+test('print output: background print-size street map (mls/print-map.js) shown only in print; no top/bottom page margin, cloned padding; CSP allows the data: image + tiles', () => {
+  const js = readFileSync(resolve(SITE, 'report.js'), 'utf8');
+  assert.match(js, /import \{ buildPrintMap \} from '\.\/r-assets\/mls\/print-map\.js';/);
+  assert.match(js, /preparePrintMap\(slot\.closest\('\.map-band'\), ls,/);
+  assert.match(js, /out\.mode !== 'tiles'/, 'only a real tile capture replaces the live map in print');
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  assert.match(css, /\.print-only-map \{ display: none; \}/);
+  assert.match(css, /@media print \{[\s\S]*\.map-band\.has-print-map \.map-slot \{ display: none !important; \}[\s\S]*\.map-band\.has-print-map \.print-only-map \{ display: block; \}/);
+  assert.match(css, /\.viewer-main \{ max-width: none; padding: 0\.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; \}/);
+  const man = JSON.parse(readFileSync(resolve(SITE, 'r-assets/MANIFEST.json'), 'utf8'));
+  assert.ok(man.files['mls/print-map.js'] && man.files['mls/report-title.js']);
+  assert.match(readFileSync(resolve(SITE, 'r-assets/print-core.css'), 'utf8'), /@page \{ size: letter portrait; margin: 0 0\.5in; \}/);
+  const csp = /for = "\/r\/\*"[\s\S]*?Content-Security-Policy = "([^"]+)"/.exec(readFileSync(resolve(SITE, 'netlify.toml'), 'utf8'))[1];
+  assert.match(csp, /img-src [^;]*data:/);
+  assert.match(csp, /connect-src [^;]*https:\/\/tiles\.openfreemap\.org/);
+});
+
+test('print output (review round): no "SHOW" status filter, title + count on one line, compact page 1, phone layouts screen-only', () => {
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  const print = css.slice(css.indexOf('@media print {'));
+  assert.match(print, /\.listings-section > \.report-toolbar \{ display: none !important; \}/, 'interactive status filter hidden in print');
+  assert.match(print, /\.section-heading \{ display: grid; grid-template-columns: auto auto; grid-template-areas: "eyebrow eyebrow" "title sub";/);
+  assert.match(print, /\.map-band\.has-print-map \.map-legend \{ display: block !important;/, 'static legend rides on the print map');
+  assert.match(print, /\.report-title \{ font-size: 21pt;/);
+  assert.match(print, /\.comp-table \{ font-size: 7\.6pt;/);
+  for (const w of ['900', '760', '420']) assert.ok(css.includes(`@media screen and (max-width: ${w}px)`), `max-width ${w} is screen-only (a letter page is 720 px wide)`);
+  assert.ok(!/@media \(max-width/.test(css));
+});
+
+test('Agent Notes: viewer shows only agent-typed notes, nothing when blank; no Broker\'s Take / eyebrow / AI filler', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const views = readFileSync(resolve(SITE, 'r-assets/mls/views/commentary.js'), 'utf8');
+  assert.match(views, /'Agent Notes'/);
+  for (const f of ['r-assets/mls/views/commentary.js', 'r-assets/mls/views/multi-listing.js', 'r-assets/mls/views/single-property.js', 'r-assets/mls/share-payload.js', 'r-assets/print-core.css', 'report.css', 'report.js', 'report.html']) {
+    const src = readFileSync(resolve(SITE, f), 'utf8');
+    assert.doesNotMatch(src, /Broker.s Take|Market commentary|take-eyebrow|Draft with AI|Draft from report numbers/, f);
+  }
+  const { createDocument, textOf } = await import(resolve(EXT, 'test/mls/helpers/mini-dom.js'));
+  const { commentaryBlock } = await import(resolve(SITE, 'r-assets/mls/views/commentary.js'));
+  const { fromSharePayload } = await import(resolve(SITE, 'r-assets/mls/share-payload.js'));
+  const base = { v: 1, title: 'T', archetype: 'multi_listing', listings: [], cma: null, tour: null, view: {} };
+  // blank notes (what every default report publishes): no box at all
+  assert.equal(commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: null }), { print: false }), null);
+  assert.equal(commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: null }), { print: true }), null);
+  // agent-typed notes: the "Agent Notes" box with the text
+  const box = commentaryBlock(createDocument(), fromSharePayload({ ...base, commentary: { bullets: ['Open house Saturday. Seller prefers a 30 day close.'], grounded: false } }), { print: false, brokerName: 'Sample Agent' });
+  assert.match(textOf(box), /^Agent Notes/);
+  assert.match(textOf(box), /Open house Saturday\. Seller prefers a 30 day close\./);
+  assert.equal(box.querySelectorAll('.take-eyebrow').length, 0);
+});

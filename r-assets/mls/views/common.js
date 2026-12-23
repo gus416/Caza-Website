@@ -5,10 +5,11 @@
  */
 import { el } from './dom.js';
 import { deriveMetrics, unitMixTable } from '../derive.js';
-import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtDate, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
+import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtDate, localDateISO, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
 import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
 import { attributionFooter } from '../regional.js';
 import { resolveView } from '../property-mode.js';
+import { GROUP_OF_STATUS } from '../status-style.js';
 
 /** Two-letter placeholder from the street name ("1813 Evergreen St" → "ES"). */
 export function addressInitials(addr) {
@@ -86,7 +87,7 @@ export function brandHeader(doc, report, ctx) {
     el(doc, 'div', { class: 'brand-title' },
       el(doc, 'div', { class: 'report-eyebrow', text: reportEyebrow(report, ctx) }),
       el(doc, 'h1', { class: 'report-title', text: report.title }),
-      el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate((ctx.compiledDate || report.created_at || '').slice(0, 10))}`].filter(Boolean).join(' · ') })),
+      el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate(localDateISO(ctx.compiledDate || report.created_at || undefined))}`].filter(Boolean).join(' · ') })),
     ctx.mode === 'agent' ? el(doc, 'div', { class: 'mode-banner agent', text: 'AGENT MODE — contains agent-only information. Do not send to clients.' }) : null);
 }
 
@@ -249,7 +250,7 @@ export function listingCard(doc, l, ctx) {
       el(doc, 'div', { class: 'hero-text' },
         el(doc, 'h2', { class: 'address', text: displayAddress(l.address) }),
         el(doc, 'div', { class: 'city', text: cityStateZip(l.address) }),
-        el(doc, 'div', { class: 'meta' }, statusChip(doc, l.status), ` ${propertyTypeLabel(l.property_type)}`, l.listing_id ? ` · MLS # ${l.listing_id}` : '')),
+        el(doc, 'div', { class: 'meta' }, statusChip(doc, l.status), ` ${propertyTypeLabel(l.property_type)}`, l.listing_id ? ' · ' : '', l.listing_id ? el(doc, 'span', { class: 'mls-id', text: `MLS # ${l.listing_id}` }) : null)),
       el(doc, 'div', { class: 'hero-price', text: fmtUSD(deriveMetrics(l).price_basis) })),
     specStrip(doc, l, view),
     priceBlock(doc, l, view),
@@ -260,5 +261,7 @@ export function listingCard(doc, l, ctx) {
     saleTermsBlock(doc, l),
     remarksBlock(doc, l),
     agentOnlyBlock(doc, l, ctx),
-    el(doc, 'div', { class: 'listing-attribution', text: ['Listing courtesy of', l.attribution.listing_office || 'the listing brokerage', l.attribution.listing_agent ? `(${l.attribution.listing_agent})` : ''].filter(Boolean).join(' ') }));
+    // Closed / sold (and leased) listings omit "Listing courtesy of" (owner decision, Dec 22, 2026); on-market listings keep it.
+    GROUP_OF_STATUS[l.status] === 'closed' ? null
+      : el(doc, 'div', { class: 'listing-attribution', text: ['Listing courtesy of', l.attribution.listing_office || 'the listing brokerage', l.attribution.listing_agent ? `(${l.attribution.listing_agent})` : ''].filter(Boolean).join(' ') }));
 }

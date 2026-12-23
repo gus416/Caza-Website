@@ -1,5 +1,5 @@
 /**
- * mls/grounding.js — numeric grounding check for Broker's Take (V2-PLAN §2.5). PURE. Mirrored on the server in
+ * mls/grounding.js — numeric grounding check for the old notes draft (V2-PLAN §2.5; no UI path uses it now). PURE. Mirrored on the server in
  * supabase/functions/_shared/grounding.ts (a parity test runs the same fixtures through both).
  *
  *  1. Extract every numeric token: currency ($1,250,000 · $1.25M · $612k), percent (5.5%), plain numbers (12, 1,962).
