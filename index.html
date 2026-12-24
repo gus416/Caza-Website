@@ -4,6 +4,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
+<script>document.documentElement.className+=" js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caza: MLS client reports, Buyer Tours and Zillow comps in Chrome</title>
 <meta name="description" content="Agent and broker toolkit in Chrome: branded MLS client reports, shareable links and Buyer Tours from an MLS export, plus Zillow comps, Demand Score and cash flow.">
@@ -23,10 +24,9 @@
 <meta name="twitter:title" content="Caza: MLS client reports, Buyer Tours and Zillow comps in Chrome">
 <meta name="twitter:description" content="An agent and broker toolkit in Chrome: branded MLS client reports, shareable links and Buyer Tours from an MLS export, plus Zillow comps, Demand Score and cash flow.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20261217x">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -69,7 +69,7 @@
    "applicationSubCategory": "Real estate",
    "operatingSystem": "Chrome (desktop)",
    "browserRequirements": "Requires Google Chrome on desktop",
-   "softwareVersion": "2.16.0",
+   "softwareVersion": "2.16.3",
    "installUrl": "https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk",
    "downloadUrl": "https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk",
    "screenshot": "https://usecaza.com/img/listing-card.webp",
@@ -131,7 +131,7 @@
      "name": "What is Caza?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It has no Caza account. Its Zillow features run in your browser; the optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it. Memberships are paid through ExtensionPay and Stripe."
+      "text": "Caza is a Chrome extension for real estate agents and brokers. Its MLS Report Compiler turns an MLS export (PDF, CSV or TSV) into a branded client report with private remarks, lockbox and showing instructions, compensation and listing agent contacts removed. On Zillow listings it adds sales comps, rental comps, a 0 to 100 Demand Score built from saves, views and days on market, and investor numbers: rent, cash flow, cap rate, DSCR and cash-on-cash. It has no Caza account. Its Zillow features run in your browser; the MLS Report Compiler uses Caza's servers only when you use it. Memberships are paid through ExtensionPay and Stripe."
      }
     },
     {
@@ -139,7 +139,7 @@
      "name": "Which listings does Caza work on?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Zillow listings in the US: houses, condos, townhomes, 2–4 unit and 5+ unit buildings, manufactured homes, land, and rental listings, including apartment buildings."
+      "text": "Zillow listings in the US: houses, condos, townhomes, 2 to 4 unit and 5+ unit buildings, manufactured homes, land, and rental listings, including apartment buildings."
      }
     },
     {
@@ -171,7 +171,7 @@
      "name": "Is the comps report official?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not an appraisal, and not a CMA. It shows sales as Zillow shows them, with the filters used and anything set aside. Treat it as a starting point and check your MLS before client use."
+      "text": "Not an appraisal. This is the Zillow comps report, which is separate from the CMA view in the MLS Report Compiler. It shows sales as Zillow shows them, with the filters used and anything set aside. Treat it as a starting point and check your MLS before client use."
      }
     },
     {
@@ -219,7 +219,7 @@
      "name": "What is the Caza MLS Report Compiler?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF, export Excel, or, with a membership, publish a shareable client link."
+      "text": "The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF. With a membership you can also export Excel and publish a shareable client link."
      }
     },
     {
@@ -243,7 +243,7 @@
      "name": "What does the MLS Report Compiler cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month, with your name and phone on the report. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding with your logo, and shareable client links with Buyer Tour."
+      "text": "Without a membership, CSV and TSV compiling is unlimited, MLS PDF compiling includes 2 a month, and reports use the standard Caza design with your name and phone and export to PDF. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, your logo, headshot, colors and themes, and shareable client links with Buyer Tour."
      }
     }
    ]
@@ -266,83 +266,209 @@
       <a href="/tools">Tools</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=nav">Add to Chrome</a>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=nav">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </details>
   </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
 </header>
 
 <main id="main">
 
-<section class="hero">
-  <div class="wrap hero-head">
-    <a class="hero-try" href="#mls-reports"><span class="hero-try-k">New in 2.16.0</span> MLS Report Compiler<span class="hero-try-long"> for branded client reports</span> <span aria-hidden="true">&rarr;</span></a>
-    <h1>Client-ready MLS reports and Zillow comps, <span class="h1-accent">right in Chrome.</span></h1>
-    <p class="lede">Turn an MLS export into a branded PDF, a shareable client link or a mobile Buyer Tour, with no board setup or IDX feed. On Zillow, pull sales and rental comps, a 0&ndash;100 Demand Score and investor numbers in one click.</p>
-    <div class="hero-cta">
-      <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=home">Add to Chrome</a>
-      <a class="link link-light" href="#mls-reports">See what it adds</a>
-    </div>
-    <p class="proof"><span>3 sales + 3 rental comps a month without a membership</span><span><span class="proof-long">Works on </span>Chrome desktop</span><span>No Caza account</span></p>
-  </div>
-
-  <div class="wrap">
-    <figure class="plat" id="plat">
-      <svg class="map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <radialGradient id="fade" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#000"/></radialGradient>
-          <mask id="m"><rect width="1200" height="640" fill="url(#fade)"/></mask>
-          <pattern id="blocks" width="160" height="112" patternUnits="userSpaceOnUse">
-            <path d="M0 0H160M0 0V112" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
-            <rect x="14" y="12" width="132" height="88" fill="none" stroke="#fff" stroke-opacity=".16"/>
-            <path d="M47 12V100M80 12V100M113 12V100M14 56H146" stroke="#fff" stroke-opacity=".07"/>
-          </pattern>
-        </defs>
-        <g mask="url(#m)">
-          <rect width="1200" height="640" fill="url(#blocks)"/>
-          <path d="M-40 560 L1240 110" stroke="#fff" stroke-opacity=".22" stroke-width="5"/>
-          <path d="M-40 574 L1240 124 M-40 546 L1240 96" stroke="#fff" stroke-opacity=".10"/>
-          <path d="M120 -20 C 190 180, 60 330, 150 660" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="12"/>
-          <rect x="494" y="236" width="33" height="44" fill="#FF6F0C" fill-opacity=".28"/>
-          <rect x="690" y="348" width="33" height="44" fill="#FF6F0C" fill-opacity=".16"/>
-          <rect x="334" y="460" width="33" height="44" fill="#FF6F0C" fill-opacity=".12"/>
-          <rect x="850" y="124" width="33" height="44" fill="#FF6F0C" fill-opacity=".12"/>
-        </g>
-      </svg>
-      <div class="plat-stage">
-        <ul class="notes notes-top">
-          <li class="note" data-target="0.055,0.36" style="--x:0%"><b>Demand Score</b> 0–100, from saves, views and days on market</li>
-          <li class="note" data-target="0.30,0.36" style="--x:36%"><b>The listing's activity</b> straight from the page, with the pace of new saves</li>
-        </ul>
-        <div class="card-shot">
-          <img src="/img/listing-card.webp?v=20261217x" width="1712" height="296" alt="Caza's card on a Zillow listing: a 90 Hot Demand Score, 365 saves, 3,660 views, 30 days, 12 saves a day, and buttons for Sales comps, Investor numbers, Rental comps and Property report." fetchpriority="high">
-          <div class="card-m" aria-hidden="true">
-            <div class="card-m-top"><span class="card-m-badge">90 · Hot</span><span class="card-m-brand">Caza</span></div>
-            <p class="card-m-stats"><span>365 saves</span><span>3,660 views</span><span>30 days</span><span>12 saves/day</span></p>
-            <div class="card-m-btns"><span class="b-primary">Sales comps</span><span>Investor numbers ▾</span><span>Rental comps</span><span class="b-primary">Property report</span></div>
-          </div>
-        </div>
-        <ul class="notes notes-bottom">
-          <li class="note" data-target="0.077,0.61" style="--x:0%"><b>Sales comps</b> nearby sales in a side drawer, best matches starred</li>
-          <li class="note" data-target="0.215,0.61" style="--x:34%"><b>Investor numbers</b> cap rate and cash flow, every input labeled</li>
-          <li class="note" data-target="0.375,0.61" style="--x:68%"><b>Rental comps</b> asking rents for similar active rentals</li>
-        </ul>
-        <svg class="leaders" aria-hidden="true"></svg>
-        <span class="pin pin-tl" aria-hidden="true"></span><span class="pin pin-tr" aria-hidden="true"></span><span class="pin pin-bl" aria-hidden="true"></span><span class="pin pin-br" aria-hidden="true"></span>
-        <span class="plat-label" aria-hidden="true">Lot 1 · Caza card · sample data</span>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap g12">
+    <div class="hero-copy">
+      <h1 id="hero-h">Turn an MLS export into a report your client can read.</h1>
+      <p class="lede">Caza is a Chrome extension for agents and brokers. Drop in an MLS PDF, CSV or TSV and get a branded report with private remarks, lockbox notes and compensation taken out. It works without board setup or an IDX feed.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=home">Add to Chrome</a>
+        <a class="link link-light arrow" href="/guides/mls-report-compiler-tutorial">Read the tutorial</a>
       </div>
-      <figcaption>Caza's card on a Zillow listing. Sample data shown.</figcaption>
+      <p class="hero-fine"><b>Rated 5.0 from 6 ratings</b> on the Chrome Web Store. Free to start, no Caza account.</p>
+    </div>
+
+    <figure class="hero-art" id="plat">
+      <p class="art-tag t1" aria-hidden="true"><i>1</i>Agent sheet from the MLS</p>
+      <div class="sheet" aria-hidden="true">
+        <svg class="sheet-bg" viewBox="0 0 460 400" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <mask id="m"><rect width="460" height="400" fill="url(#fade)"/></mask>
+            <pattern id="blocks" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" fill-opacity=".06"/></pattern>
+          </defs>
+          <rect width="460" height="400" fill="url(#blocks)" mask="url(#m)"/>
+        </svg>
+        <div class="sh-top"><b>AGENT FULL REPORT</b><span>Residential Income &middot; Page 1 of 2</span></div>
+        <div class="sh-addr"><span>123 Sample St, Anytown, CA 90000</span></div>
+        <div class="sh-meta"><span>MLS# SAMPLE-0001</span><span>Status: CLOSED</span><span>Closed 03/14/2024</span><span>DOM 61</span></div>
+        <dl class="sh-grid">
+          <div><dt>List Price</dt><dd>$1,150,000</dd></div>
+          <div><dt>Sold Price</dt><dd>$1,080,000</dd></div>
+          <div><dt>Units</dt><dd>4</dd></div>
+          <div><dt>Bldg SqFt</dt><dd>3,240</dd></div>
+          <div><dt>Unit Mix</dt><dd>4 x 2BD/1BA</dd></div>
+          <div><dt>Year Built</dt><dd>1962</dd></div>
+          <div><dt>Gross Sched Inc</dt><dd>$71,382</dd></div>
+          <div><dt>Lot SqFt</dt><dd>7,405</dd></div>
+          <div><dt>Parking</dt><dd>4 Gar, 2 Open</dd></div>
+          <div><dt>Zoning</dt><dd>R2</dd></div>
+        </dl>
+        <p class="sh-h">Public Remarks</p>
+        <p class="sh-p">Four 2 bed units near a park. Separate meters, on-site laundry, long-term tenants.</p>
+        <p class="sh-h sh-agent">Agent Only</p>
+        <dl>
+          <div class="sh-f"><dt>Private Remarks</dt><dd>Seller wants a 30 day close.<span class="bar" style="--i:0">Removed</span></dd></div>
+          <div class="sh-f"><dt>Showing Instructions</dt><dd>24 hr notice. Tenant occupied.<span class="bar" style="--i:1">Removed</span></dd></div>
+          <div class="sh-f"><dt>Lockbox</dt><dd>Combo on gas meter, 0000<span class="bar" style="--i:2">Removed</span></dd></div>
+          <div class="sh-f"><dt>Buyer Agent Comp</dt><dd>2.5% of sale price<span class="bar" style="--i:3">Removed</span></dd></div>
+        </dl>
+        <p class="sh-sample">Sample data</p>
+      </div>
+      <p class="art-tag t2" aria-hidden="true"><i>2</i>Client-Ready report</p>
+      <div class="hero-report">
+        <picture>
+          <source media="(max-width: 859px)" srcset="/img/v3/hero-report-m-640.webp 640w, /img/v3/hero-report-m-760.webp 760w, /img/v3/hero-report-m-1280.webp 1280w" sizes="(max-width: 600px) calc(100vw - 40px), 560px" width="1280" height="605">
+          <img src="/img/v3/hero-report-1280.webp" srcset="/img/v3/hero-report-640.webp 640w, /img/v3/hero-report-1280.webp 1280w" sizes="(min-width: 1100px) 470px, 40vw" width="1280" height="1010" fetchpriority="high" alt="A Client-Ready MLS report made with Caza: Harbor Point Realty logo, agent Maya Castillo, Santa Ana 92707 with 10 listings, agent notes, a median price of $1,725,000, a median of $421.18 per square foot and a street map of the comps. Sample data.">
+        </picture>
+      </div>
+      <figcaption class="bars-note"><b>Orange bars</b> mark what Client-Ready mode takes out: private remarks, showing instructions, lockbox and compensation. Sample data.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="band vellum watch" id="watch" aria-labelledby="watch-h">
-  <div class="wrap watch-grid">
-    <div class="watch-text">
-      <p class="kicker">Watch</p>
-      <h2 id="watch-h">Comps in 42 seconds</h2>
-      <p>Open a listing, click Sales comps, star the best matches, print the report. The whole thing, uncut, on a sample listing.</p>
-      <p class="fine">Four more short demos sit on the <a href="/examples">examples page</a>: the Demand Score, comps on a map, a duplex check and the renter view.</p>
+<section class="band" id="mls-reports" aria-labelledby="mls-h">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="mls-h" class="h2">From export to client report in three steps.</h2>
+      <p class="links"><a class="arrow" href="/guides/mls-report-compiler-tutorial">Step-by-step tutorial</a><a class="arrow" href="/guides/mls-report-compiler">What&rsquo;s new in the MLS Report Compiler</a></p>
     </div>
-    <div class="watch-video">
+    <ol class="mls-steps">
+      <li>
+        <span class="n" aria-hidden="true">1</span>
+        <h3>Drop in the export.</h3>
+        <p>PDF, CSV or TSV. Scanned PDFs work too. Drop several exports at once and they merge into one report.</p>
+        <div class="frame"><div><img class="fade-x" src="/img/v3/step-drop-544.webp" width="544" height="363" loading="lazy" alt="The MLS Report Compiler drop zone: Drop an MLS PDF, CSV or TSV, a note that several exports merge into one report, and a Choose files button."></div></div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">2</span>
+        <h3>Choose what clients see.</h3>
+        <p>Client-Ready mode removes private remarks, lockbox and showing instructions, compensation and listing agent contacts. Remove a listing with one click, undo any time.</p>
+        <div class="frame"><div><img class="fade-r" src="/img/v3/step-share-465.webp" width="465" height="310" loading="lazy" alt="Caza's Share this report dialog: agent-only content, private remarks, showing instructions, compensation and listing-agent contacts are never included. 14 listings, Client-Ready version, expires in 30 days."></div></div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">3</span>
+        <h3>Make it yours.</h3>
+        <p>Add your logo, headshot, colors and a theme, then export PDF or Excel. Without a membership, reports carry your name and phone and export to PDF.</p>
+        <div class="frame"><div><img src="/img/v3/step-brand-480.webp" width="480" height="320" loading="lazy" alt="Brand Studio themes: My brand colors, Obsidian and Champagne, Harbor Navy and Gold (selected), Coastal Teal and Sand, Forest and Brass, and Minimal Monochrome."></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band mist" id="cma" aria-labelledby="cma-h">
+  <div class="wrap">
+    <div class="g12 cma-a">
+      <div class="cma-media">
+        <div class="table">
+          <picture>
+            <source media="(max-width: 639px)" srcset="/img/v3/cma-table-m-506.webp" width="506" height="360">
+            <img src="/img/v3/cma-table-860.webp" srcset="/img/v3/cma-table-430.webp 430w, /img/v3/cma-table-860.webp 860w" sizes="(min-width: 1180px) 678px, (min-width: 860px) 760px, 100vw" width="860" height="505" loading="lazy" alt="Caza's CMA comps table: the subject, 421 W Stevens Ave, estimated at $1,815,000, then comps with sale price, a typed adjustment (+25,000 on 2516 S Rosewood Ave), adjusted price, adjusted price per square foot and units. Sample data.">
+          </picture>
+        </div>
+        <div class="range" role="img" aria-label="Suggested value range from the comps: low $1,540,000, midpoint $1,815,000, high $2,015,000, from 9 comps with 2 adjusted. Sample data.">
+          <p class="range-k">Opinion of value</p>
+          <p class="range-t">Suggested value range</p>
+          <div class="range-mid-fig"><span>Midpoint</span><b>$1,815,000</b></div>
+          <div class="range-bar"><span class="range-fill"></span><span class="range-mid"></span></div>
+          <div class="range-figs"><div><span>Low</span><b>$1,540,000</b></div><div class="hi"><span>High</span><b>$2,015,000</b></div></div>
+          <p class="range-foot"><span>From 9 comps, 2 adjusted</span><span class="sample">Sample data</span></p>
+        </div>
+      </div>
+      <div class="cma-copy">
+        <h2 id="cma-h" class="h2">Pick a subject. Get a value range from the comps.</h2>
+        <p class="body">The CMA view suggests a low, mid and high value. Type your own adjustments and switch comps in or out, and the range follows.</p>
+      </div>
+    </div>
+    <div class="cma-b">
+      <div class="g12 stats-head">
+        <h3>Market Stats from the same export.</h3>
+        <div class="stats-copy">
+          <p class="body">Median price, price per square foot, days on market and list to sale, with price and time charts. With too few listings, Caza says Not enough data.</p>
+          <p class="note">CMA and Market Stats are new in 2.16.3 and included on both plans.</p>
+        </div>
+      </div>
+      <figure class="stats-media">
+        <div class="shot">
+          <picture>
+            <source media="(max-width: 639px)" srcset="/img/v3/market-stats-m-672.webp" width="672" height="245">
+            <img src="/img/v3/market-stats-1400.webp" srcset="/img/v3/market-stats-800.webp 800w, /img/v3/market-stats-1400.webp 1400w" sizes="(min-width: 1228px) 1180px, calc(100vw - 48px)" width="1400" height="732" loading="lazy" alt="Caza's Market Stats view: 14 listings (7 sold, 4 active, 3 pending), median sold price $790,000, median $553 per square foot, median 21 days on market, 99.3% list to sale, 3.5 months of inventory, an activity bar by status, a price distribution chart and a time on market chart. Sample data.">
+          </picture>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="client-links" aria-labelledby="links-h">
+  <div class="wrap g12">
+    <div class="links-copy">
+      <h2 id="links-h" class="h2">Send a link. See what your buyer thought.</h2>
+      <p class="body">Publish a report to usecaza.com/r/ and your client opens it on any phone with no login. In a Buyer Tour they tap Favorite, Maybe or Pass at each stop and leave you a note. You see opens, ratings and notes.</p>
+      <ul class="specs specs-light">
+        <li>Links expire after 30 days by default, or 7 or 90 if you choose, and you can revoke one earlier</li>
+        <li>Add a private client label that only you see</li>
+      </ul>
+      <p class="note">Client links and Buyer Tour need a membership.</p>
+      <a class="btn btn-line" href="/pricing">See pricing</a>
+    </div>
+    <div class="links-art">
+      <div class="phone">
+        <div class="phone-in">
+          <p class="phone-bar"><b>Your tour, stop by stop</b><span>4 stops</span></p>
+          <div class="map"><img src="/img/v3/tour-map-570.webp" width="570" height="340" loading="lazy" alt="A client link in Buyer Tour mode: a street map of Santa Ana with four numbered tour stops. Sample data."></div>
+          <div class="stop" role="group" aria-labelledby="stop-h">
+            <div class="stop-top">
+              <div style="display:flex;gap:10px;align-items:flex-start">
+                <span class="stop-n" aria-hidden="true">1</span>
+                <div>
+                  <p class="stop-price" id="stop-h">$939,000</p>
+                  <p class="stop-addr">1520 S Baker St, Santa Ana</p>
+                  <p class="stop-meta">3 bd, 2 ba, 1,540 sqft</p>
+                </div>
+              </div>
+              <span class="stop-status">Active</span>
+            </div>
+            <div class="stop-btns">
+              <button type="button" aria-pressed="true">Favorite</button>
+              <button type="button" aria-pressed="false">Maybe</button>
+              <button type="button" aria-pressed="false">Pass</button>
+            </div>
+            <p class="stop-note">Add a note for your agent</p>
+          </div>
+          <p class="stop-try"><span>Sample stop. Try it.</span><span class="sample">Sample data</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="g12 z-head">
+      <h2 id="features-h" class="h2">On Zillow, the numbers appear on the listing.</h2>
+      <p class="lede">Open any listing and Caza adds four things to the page you are already on.</p>
+    </div>
+
+    <section class="g12 watch" id="watch" aria-labelledby="watch-h">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -375,310 +501,182 @@
   </video>
   <figcaption><span class="sample">Sample data</span> Sales comps and the PDF report, 42 seconds.</figcaption>
 </figure>
-    </div>
-  </div>
-</section>
+      <div class="watch-text">
+        <h3 id="watch-h">Comps in 42 seconds</h3>
+        <p>Open a listing, click Sales comps, star the best matches, print the report. The whole thing, uncut, on a sample listing.</p>
+        <p class="fine">Four more short demos sit on the <a href="/examples">examples page</a>: the Demand Score, comps on a map, a duplex check and the renter view.</p>
+      </div>
+    </section>
 
-<section class="band" id="features" aria-labelledby="features-h">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2 id="features-h" class="section-h">What Caza adds to a listing</h2>
-      <p class="section-lede">On Zillow, Caza works right on the page you're already looking at. Open any listing and it adds four things on the page you're already looking at: a Demand Score, sales comps, rental comps and investor numbers. No tabs to switch, nothing to export.</p>
-    </div>
+    <div class="tiles" role="region" aria-label="Caza on Zillow: four features" tabindex="0">
+      <article class="tile tile-a" aria-labelledby="comps-h">
+        <h3 id="comps-h">Sales comps with your name on the report</h3>
+        <p class="body">Caza reads Zillow&rsquo;s own Recently Sold search around the home, stars the closest matches and prints a PDF with your name, brokerage and phone.</p>
+        <ul class="specs">
+          <li>Widen to a mile or add older sales in one click</li>
+          <li>Show all properties on map opens the subject and every comp on one map</li>
+        </ul>
+        <p class="fine comps-by-hand">Not an appraisal. Doing it by hand? See <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>, or use <a href="/guides/zillow-rental-comps-estimate-rent">rental comps</a> to estimate rent.</p>
+        <div class="plate"><div class="plate-in">
+          <img class="drawer" src="/img/v3/sales-drawer-800.webp" srcset="/img/v3/sales-drawer-400.webp 400w, /img/v3/sales-drawer-800.webp 800w" sizes="400px" width="800" height="836" loading="lazy" alt="Caza's Sales comps drawer for 418 Maple Ave, listed at $595,000: 8 comps, median $592,000 and $363 per square foot, Widen to 1 mi and Older sales buttons, and the subject pinned above starred comps. Sample data.">
+          <a class="mapl" href="/img/map-comps-pins.webp?v=20261110a" aria-label="Open the comps map full size"><img src="/img/map-comps-pins.webp?v=20261110a" width="1060" height="823" loading="lazy" alt="The same comps on a map: numbered pins 1 to 8 and the subject marker. Sample data."></a>
+        </div></div>
+      </article>
 
-    <article class="feature feature-wide">
-      <div class="feature-text">
-        <p class="kicker">Demand Score</p>
-        <h3>See which listings buyers are circling</h3>
-        <p>A 0–100 Demand Score on every listing in your search, built from saves, page views and days on market, with a small bonus when saves and views are coming in fast. Hover a score for the breakdown, then sort the whole page by it.</p>
+      <article class="tile tile-b" aria-labelledby="score-h">
+        <h3 id="score-h">A Demand Score from 0 to 100</h3>
+        <p class="body">Built from saves, page views and <a href="/guides/zillow-days-on-market-meaning">days on market</a>. Hover a score for the breakdown, then sort the search by it.</p>
         <ul class="specs">
           <li>Price cuts and back-on-market listings flagged</li>
           <li>Sort by score, saves, views, days on market or price drops</li>
-          <li>Listing agent and phone in the hover card</li>
         </ul>
-      </div>
-      <div class="feature-shot shot-score">
-        <picture>
-          <source media="(max-width: 819px)" srcset="/img/search-tooltip-phone.webp?v=20261217x" width="478" height="357">
-          <img class="shot-phone shot-phone-score" src="/img/search-tooltip.webp?v=20261217x" width="1400" height="460" loading="lazy" alt="A Zillow search result with Caza's hover card: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, saves pace 12.2 a day, the listing agent's name and phone, and View Sales Comps and Property report buttons.">
-        </picture>
-      </div>
-    </article>
-  </div>
-</section>
+        <div class="plate"><div class="plate-in">
+          <img src="/img/v3/score-card-410.webp" width="410" height="340" loading="lazy" alt="Caza's hover card on a Zillow search result: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, saves pace 12.2 a day, and View Sales Comps and Property report buttons.">
+        </div></div>
+      </article>
 
-<section class="band moment" aria-labelledby="comps-h">
-  <div class="wrap">
-    <div class="moment-head">
-      <p class="kicker">Sales comps and the report</p>
-      <h2 id="comps-h">Comps without leaving the listing, and a report with your name on it.</h2>
-    </div>
-    <div class="moment-stage">
-      <div class="moment-drawer">
-        <img src="/img/sales-comps.webp?v=20261102" width="800" height="1467" loading="lazy" alt="Caza's Sales comps drawer: 8 comps, median $592,000 and $363 per square foot, the subject listing pinned as the first row, starred best matches, a Map and Zillow link on every comp, and a Show all properties on map button.">
-      </div>
-      <div class="moment-report">
-        <img src="/img/comps-report.webp?v=20261217x" width="1602" height="2072" loading="lazy" alt="Page one of a Caza Property Report for 2342 Cynthia Ct, Costa Mesa, dated Dec 17, 2026: list price $1,999,000, listing photos, where it stands (asking $987 per square foot, about 10% over the $901 median of 12 nearby sales), a price-per-square-foot chart of the 12 sales with the Demand Score 90 Hot, and key observations.">
-      </div>
-    </div>
-    <figure class="feature-shot shot-map" style="margin:24px 0 32px">
-      <img class="shot-map-desk" src="/img/map-comps.webp?v=20261102b" width="1400" height="875" loading="lazy" alt="Caza's comps map on usecaza.com: the subject listing and 8 numbered comps with price, price per square foot and sale date in a side list. Sample data shown.">
-      <div class="shot-map-stack">
-        <img src="/img/map-comps-list.webp?v=20261110a" width="340" height="792" loading="lazy" alt="Caza's comps list: the subject listing and 8 comps with price, price per square foot and sale date. Sample data shown.">
-        <a href="/img/map-comps-pins.webp?v=20261110a" aria-label="Open the comps map full size"><img src="/img/map-comps-pins.webp?v=20261110a" width="1060" height="823" loading="lazy" alt="The same comps on the map: numbered pins 1 to 8 and the subject marker. Sample data shown."></a>
-      </div>
-      <figcaption class="fine">Show all properties on map, with sample data. The map opens in a new tab.</figcaption>
-    </figure>
-    <p class="fine comps-by-hand">Doing it by hand? See <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>, or use <a href="/guides/zillow-rental-comps-estimate-rent">rental comps</a> to estimate rent.</p>
-    <div class="moment-cols">
-      <div>
-        <h3>The drawer</h3>
-        <p>Click Sales comps and Caza reads Zillow's own Recently Sold search around the home. Your listing stays pinned as row one, the closest matches are starred, and every sale says how it compares.</p>
-        <ul class="specs">
-          <li>Condos, houses, 2–4 units and 5+ units kept separate</li>
-          <li>Widen to a mile or add older sales in one click</li>
-          <li>Add a sale Caza left out, or drop one that doesn't fit</li>
-          <li>Every comp links to Google Maps and to its Zillow listing</li>
-          <li>Show all properties on map opens the subject and every comp on one map</li>
-        </ul>
-      </div>
-      <div>
-        <h3>The report</h3>
-        <p>Print a one- or two-page PDF from any comps drawer: the median sold price and $/sqft, where your listing sits among the sales, a distance sketch, and every comp with the reason it was picked. Your name, brokerage and phone go in the header. Addresses and map links in the PDF are clickable, and so is the Show all properties on map button.</p>
-        <p>Rental comps print the same way, and Copy summary gives you plain text for an email or a text.</p>
-        <p class="fine">Not an appraisal. Sale prices can be missing in some states, and Caza says so. Check your MLS before client use.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="band" id="mls-reports" aria-labelledby="mls-h">
-  <div class="wrap">
-    <article class="feature">
-      <div class="feature-text">
-        <p class="kicker">New in 2.16.0: MLS Report Compiler</p>
-        <h3 id="mls-h">Turn an MLS export into a branded client report</h3>
-        <p>Open Compile MLS Report from the Caza popup and drop in an MLS PDF, CSV or TSV export. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and puts every comp on an interactive street map. There is no board setup or IDX feed, so it works with any MLS that lets you export.</p>
-        <ul class="specs">
-          <li>Reads MLS PDFs, including scanned ones, plus CSV and TSV exports</li>
-          <li>Client-Ready mode strips private remarks, lockbox and showing instructions, compensation and listing agent contacts</li>
-          <li>Members add their logo, headshot, colors and optional Agent Notes in Brand Studio</li>
-          <li>Save a PDF, export Excel, or publish a shareable client link</li>
-        </ul>
-        <p class="fine" style="margin-top:18px"><a href="/guides/mls-report-compiler">What&rsquo;s new in the MLS Report Compiler</a> &middot; <a href="/guides/mls-report-compiler-tutorial">Step-by-step tutorial</a></p>
-      </div>
-      <div class="feature-shot">
-        <img src="/img/mls/mls-pdf-report.webp" width="1400" height="1812" loading="lazy" alt="Page one of a branded MLS comps report made with Caza: brokerage logo, agent details, summary figures, a numbered street map of the comps and the comps table. Sample data.">
-      </div>
-    </article>
-
-    <article class="feature flip">
-      <div class="feature-text">
-        <p class="kicker">Shareable client links and Buyer Tour</p>
-        <h3>Send a link, and see what your buyer thought</h3>
-        <p>Members can publish a client link at usecaza.com/r/ that opens on a phone or computer with no login. With Buyer Tour Mode on, the Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for you, and opens each stop in Maps.</p>
-        <ul class="specs">
-          <li>Links expire after 30 days by default, or 7 or 90 if you choose, and you can revoke one earlier</li>
-          <li>Add a private client label that only you see</li>
-          <li>See opens, client ratings and notes in Shared links</li>
-        </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/img/mls/mls-buyer-tour.webp" width="1400" height="1844" loading="lazy" alt="A shared Caza client link in Buyer Tour mode: a map of the tour stops and stop cards with Open in Maps, Favorite, Maybe, Pass and a note box for the agent. Sample data.">
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="rents-h">
-  <div class="wrap">
-    <article class="feature">
-      <div class="feature-text">
-        <p class="kicker">Rental comps</p>
-        <h3 id="rents-h">Asking rents, with every comp shown</h3>
-        <p>From a for-sale listing or a rental, Caza pulls similar active rentals nearby, matched on bedrooms and property type, and shows the typical range. These are asking rents for active listings, not signed leases.</p>
-        <ul class="specs">
-          <li>Starts within 1 mi; switch between 0.5, 1, 2 and 3 mi</li>
-          <li>The listing itself and other units in its building are never used as comps</li>
-          <li>View Rental Comps on for-rent search result cards</li>
-          <li>Send the median, or one comp, to the investor numbers</li>
-          <li>Find rents for a unit, in the toolbar popup, for your own unit</li>
-          <li>California listings note where rent caps may apply</li>
-        </ul>
-      </div>
-      <div class="feature-shot tall">
-        <img src="/img/rental-comps.webp" width="800" height="1186" loading="lazy" alt="Caza's Rental comps drawer: 10 asking rents for similar 3-bed rentals, a typical range of $2,380 to $2,490, a median of $2,418 and a Use this rent button.">
-      </div>
-    </article>
-
-    <article class="feature flip">
-      <div class="feature-text">
-        <p class="kicker">Investor numbers</p>
-        <h3>The math, with every input labeled</h3>
-        <p>Cap rate and monthly cash flow on homes; price per unit, GRM and cap rate on multifamily. Taxes start from the listing's tax history when Zillow shows it, with a note that a new owner's bill can differ, or from a county or state estimate. Insurance is an estimate you can edit, and Caza adds a Verify HOA coverage note when the listing says the HOA fee includes insurance or the building. Every figure says where it came from.</p>
+      <article class="tile tile-c" aria-labelledby="inv-h">
+        <h3 id="inv-h">Investor numbers with every input labeled</h3>
+        <p class="body">Cap rate and monthly cash flow on homes; price per unit, GRM and cap rate on multifamily. Every figure says where it came from.</p>
         <ul class="specs">
           <li>Debt coverage and cash-on-cash return</li>
           <li>Your down payment, rate and term, saved as defaults</li>
-          <li>Interest-only loans; multifamily income never uses the Rent Zestimate</li>
-          <li>Saved assumption profiles, and a rent for each unit on multifamily</li>
         </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/img/investor-numbers.webp?v=20261217x" width="1616" height="1416" loading="lazy" alt="Caza's Investor numbers on a $1,999,000 listing with a 90 Hot Demand Score: rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years; cap rate after capex 1.8%; monthly cash flow minus $7,790; price per square foot $987; taxes, insurance and HOA inputs; and a financing break-even table.">
-      </div>
-    </article>
+        <div class="plate"><div class="plate-in">
+          <picture>
+            <source media="(max-width: 859px)" srcset="/img/v3/investor-m-502.webp" width="502" height="634">
+            <img src="/img/v3/investor-1020.webp" srcset="/img/v3/investor-510.webp 510w, /img/v3/investor-1020.webp 1020w" sizes="510px" width="1020" height="456" loading="lazy" alt="Caza's Investor numbers on a $1,999,000 listing: rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years; cap rate after capex 1.8%, monthly cash flow minus $7,790 and $987 per square foot, each tagged with its source.">
+          </picture>
+        </div></div>
+      </article>
+
+      <article class="tile tile-d" aria-labelledby="rents-h">
+        <h3 id="rents-h">Asking rents with every comp shown</h3>
+        <p class="body">From a for-sale listing or a rental, Caza pulls similar active rentals nearby and shows the typical range. These are asking rents, not signed leases.</p>
+        <ul class="specs">
+          <li>Starts within 1 mi; switch between 0.5, 1, 2 and 3 mi</li>
+          <li>Send the median, or one comp, to the investor numbers</li>
+        </ul>
+        <div class="plate"><div class="plate-in">
+          <div class="side" aria-hidden="true">
+            <p class="side-fig"><span>Typical range</span><b>$2,380 to $2,490</b></p>
+            <p class="side-fig"><span>Median asking rent</span><b>$2,418 a month</b></p>
+            <p class="side-fig"><span>Comps shown</span><b>10 of 10</b></p>
+            <p><span class="sample">Sample data</span></p>
+          </div>
+          <img src="/img/v3/rental-drawer-800.webp" srcset="/img/v3/rental-drawer-400.webp 400w, /img/v3/rental-drawer-800.webp 800w" sizes="400px" width="800" height="722" loading="lazy" alt="Caza's Rental comps drawer for 27 Orchard Rd: asking rents for active listings, not signed leases; 3 bed median $2,418 of 10 with a Use this rent button, and a typical range of $2,380 to $2,490. Sample data.">
+        </div></div>
+      </article>
+    </div>
+
+    <section class="how" id="how" aria-labelledby="how-h">
+      <h3 id="how-h">How it works</h3>
+      <ol>
+        <li>Add Caza to Chrome.</li>
+        <li>Open Zillow.</li>
+        <li>Click what you need.</li>
+      </ol>
+    </section>
   </div>
 </section>
 
-<section class="band navy renters" id="renters" aria-labelledby="renters-h">
-  <div class="wrap renters-grid">
-    <div class="renters-text">
-      <p class="kicker">For renters</p>
-      <h2 id="renters-h">Know the real monthly number before you apply.</h2>
-      <p>On a rental listing, Caza adds the all-in monthly cost with the required fees, then shows how the rent compares with similar places nearby, using asking rents for active listings.</p>
-      <ul class="specs specs-light">
-        <li>All-in cost: rent plus required monthly fees, and the effective rent after any free weeks</li>
-        <li>Higher or lower than similar rentals nearby, with the median and each comp listed</li>
-        <li>A rent far below the area gets a reminder to verify the listing before paying anything</li>
+<section class="band ice renters" id="renters" aria-labelledby="renters-h">
+  <div class="wrap g12">
+    <div class="renters-copy">
+      <h2 id="renters-h" class="h2">Renting? See the real monthly cost before you apply.</h2>
+      <p class="body">On a rental listing, Caza adds the all-in monthly cost with required fees and shows how the rent compares with similar places nearby.</p>
+    </div>
+    <div class="renters-right">
+      <img src="/img/renter-card.webp" width="762" height="159" loading="lazy" alt="Caza's card on a rental listing: rent $2,450 a month, all-in $2,575 with required monthly fees, effective $2,167 after 6 weeks free, a rent cut flag, and Higher than 9 of 12 similar 2-bed rentals nearby.">
+      <ul>
+        <li><a href="/guides/how-to-tell-if-rent-is-fair">Is this rent fair?</a></li>
+        <li><a href="/guides/real-monthly-cost-of-an-apartment">The real monthly cost of an apartment</a></li>
+        <li><a href="/guides/how-to-spot-rental-listing-scams">How to spot a rental listing scam</a></li>
       </ul>
-      <p class="fine renters-guides"><a class="link-light" href="/blog#renters">Three renter guides: is this rent fair, the real monthly cost of an apartment, and spotting rental listing scams</a></p>
+      <p class="fine"><a href="/blog#renters">All renter guides</a></p>
     </div>
-    <div class="renters-shots">
-      <div class="renters-card">
-        <img src="/img/renter-card.webp" width="762" height="159" loading="lazy" alt="Caza's card on a rental listing: rent $2,450 a month, all-in $2,575 with required monthly fees, effective $2,167 after 6 weeks free, a rent cut flag, and Higher than 9 of 12 similar 2-bed rentals nearby.">
-      </div>
-      <div class="renters-drawer">
-        <img src="/img/renter-comps.webp" width="500" height="700" loading="lazy" alt="Caza's Rental comps drawer for a $1,200 condo: six asking rents for similar 2-bed rentals with a median of $2,288, and a notice that the rent is far below nearby asking rents, verify the listing before paying anything.">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band vellum" id="examples" aria-labelledby="examples-h">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2 id="examples-h" class="section-h">How it works on a real listing</h2>
-      <p class="section-lede">Four example scenarios with sample data: what each person clicks, what Caza shows, and what they do next. Made-up addresses, real clicks.</p>
-    </div>
-    <div class="guides-home examples-home">
-      <a href="/examples#buyers-agent"><p class="kicker">Buyer's agent</p><h3>A client texts a Zillow link the night before a showing</h3><p>Demand Score, the eight nearest sales and a summary for the morning, in two clicks.</p></a>
-      <a href="/examples#listing-agent"><p class="kicker">Listing agent</p><h3>Comps for a seller meeting</h3><p>Starred best matches, one pinned, and a one-page PDF with the agent's name on it.</p></a>
-      <a href="/examples#investor"><p class="kicker">Small investor</p><h3>Screening a $310,000 house as a rental</h3><p>Ten asking rents, a cap rate and cash flow, then the lender's rate typed in.</p></a>
-      <a href="/examples#renter"><p class="kicker">Renter</p><h3>Two apartments and the real monthly number</h3><p>All-in cost with fees, effective rent after free weeks, and a rent far below the area.</p></a>
-    </div>
-    <p class="fine" style="margin-top:20px"><a href="/examples">All four walkthroughs</a> · Example scenarios, not customer stories.</p>
   </div>
 </section>
 
 <section class="band" id="who" aria-labelledby="who-h">
   <div class="wrap">
-    <h2 id="who-h" class="section-h">Who it's for</h2>
-    <div class="who">
-      <div>
-        <h3>Listing agents</h3>
-        <p>Walk into the appointment with the comps, your listing ranked among them, and a report with your name on it.</p>
-      </div>
-      <div>
-        <h3>Buyer's agents</h3>
-        <p>Know which homes are drawing a crowd and which have cut their price before your client asks.</p>
-      </div>
-      <div>
-        <h3>Investors and brokers</h3>
-        <p>Price per unit, cap rate and cash flow on every listing, with 2–4 unit and 5+ unit buildings kept apart.</p>
-      </div>
-      <div>
-        <h3>Landlords and managers</h3>
-        <p>See what similar units are asking nearby, and where your rent falls among them.</p>
-      </div>
-      <div>
-        <h3>Renters</h3>
-        <p>The all-in monthly cost with required fees, and how the rent compares nearby.</p>
-      </div>
+    <div class="g12 who-head">
+      <h2 id="who-h" class="h2">Who Caza is for</h2>
+      <p class="fine" id="examples-h">Each walkthrough uses sample data: what the person clicks, what Caza shows and what they do next. Example scenarios, not customer stories.</p>
     </div>
+    <section id="examples" aria-labelledby="examples-h">
+      <table class="who-table">
+        <thead><tr><th scope="col">Who</th><th scope="col">What they get</th><th scope="col">Walkthrough</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Listing agents</th><td>A branded <a href="#mls-reports">MLS report</a> or a Zillow comps PDF, with your listing ranked among the sales and your name on it.</td><td><a href="/examples#listing-agent">Comps for a seller meeting</a></td></tr>
+          <tr><th scope="row">Buyer&rsquo;s agents</th><td>A Buyer Tour link your client rates from a phone, and the Demand Score on every home in a search.</td><td><a href="/examples#buyers-agent">A link the night before a showing</a></td></tr>
+          <tr><th scope="row">Investors and brokers</th><td>Price per unit, cap rate and cash flow on every listing, with 2 to 4 unit and 5+ unit buildings kept apart.</td><td><a href="/examples#investor">Screening a $310,000 rental</a></td></tr>
+          <tr><th scope="row">Landlords and managers</th><td>What similar units are asking nearby, and where your rent falls among them.</td><td><a href="/guides/zillow-rental-comps-estimate-rent">Estimate rent with comps</a></td></tr>
+          <tr><th scope="row">Renters</th><td>The all-in monthly cost with required fees, and how the rent compares nearby.</td><td><a href="/examples#renter">Two apartments compared</a></td></tr>
+        </tbody>
+      </table>
+      <p class="fine who-all"><a href="/examples">All four walkthroughs</a></p>
+    </section>
   </div>
 </section>
 
-<section class="band vellum" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <h2 id="how-h" class="section-h">How it works</h2>
-    <ol class="steps">
-      <li><span class="step-n" aria-hidden="true">1</span><h3>Add Caza to Chrome</h3><p>From the Chrome Web Store. There's no Caza account to create.</p></li>
-      <li><span class="step-n" aria-hidden="true">2</span><h3>Open Zillow</h3><p>Scores appear on search results, and the Caza card sits on each listing.</p></li>
-      <li><span class="step-n" aria-hidden="true">3</span><h3>Click what you need</h3><p>Sales comps, Rental comps or Investor numbers. Print the report or copy a summary.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="source-h">
-  <div class="wrap source">
+<section class="band mist" aria-labelledby="source-h">
+  <div class="wrap g12 trust">
     <div>
-      <h2 id="source-h" class="section-h">Where the numbers come from</h2>
-      <p>Caza reads the Zillow page you're on and Zillow's own Recently Sold and rentals searches. It never guesses quietly: every input in the investor numbers carries one of five tags. Investor figures are estimates for discussion, not legal or financial advice. <a href="/how-caza-gets-its-numbers">How Caza gets its numbers, and where they stop</a>.</p>
+      <h2 id="source-h">Where the numbers come from</h2>
+      <p>Caza reads the Zillow page you&rsquo;re on and Zillow&rsquo;s own Recently Sold and rentals searches, and every input in the investor numbers carries a tag that says where it came from. Investor figures are estimates for discussion, not legal or financial advice.</p>
+      <p><a href="/how-caza-gets-its-numbers">How Caza gets its numbers, and where they stop</a></p>
     </div>
-    <dl class="tags">
-      <div><dt><span class="tag">Reported</span></dt><dd>Stated on the listing</dd></div>
-      <div><dt><span class="tag">Zillow est.</span></dt><dd>Zillow's own estimate</dd></div>
-      <div><dt><span class="tag tag-dot">Assumed</span></dt><dd>A default you can change</dd></div>
-      <div><dt><span class="tag tag-dot">Estimate (state avg)</span></dt><dd>Taxes or insurance from a county or state average</dd></div>
-      <div><dt><span class="tag tag-you">Yours</span></dt><dd>A number you typed</dd></div>
-    </dl>
-    <div class="privacy-note">
-      <h3>Private by design</h3>
-      <p>The extension has no Caza account. On Zillow, it reads listing pages in your browser and does not send Zillow listing data to Caza. The optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it, to read MLS PDFs, look up addresses for map pins, and store a client-safe copy of a report when you publish a share link. If you buy a membership, ExtensionPay and Stripe handle your email and payment. If you turn on rental comps inside Investor numbers, it also loads Zillow rentals searches in the background. Its settings stay in your browser. It loads pages from zillow.com; a few optional or click-only exceptions are listed in the policy, and usage counts go to Google Analytics only if you turn them on. This website uses Google Analytics. <a href="/privacy">Read the privacy policy</a>.</p>
+    <div>
+      <h2 id="privacy-h">Private by design</h2>
+      <p>The extension has no Caza account, and on Zillow it reads listing pages in your browser without sending Zillow listing data to Caza. The optional MLS Report Compiler uses Caza&rsquo;s servers only when you use it, and ExtensionPay and Stripe handle membership payments.</p>
+      <p><a href="/privacy">Read the privacy policy</a></p>
     </div>
   </div>
 </section>
 
-<section class="band vellum" id="guides" aria-labelledby="guides-h">
+<section class="band" id="guides" aria-labelledby="guides-h">
   <div class="wrap">
-    <div class="section-intro">
-      <h2 id="guides-h" class="section-h">Guides</h2>
-      <p class="section-lede">How to get the same numbers by hand, and where they go wrong. Each guide works without Caza.</p>
+    <h2 id="guides-h" class="h2">Guides and free calculators</h2>
+    <div class="g12 lists">
+      <div class="lg">
+        <h3>Guides</h3>
+        <ul class="rlist rlist-2 guides-home">
+          <li><a href="/guides/mls-report-compiler-tutorial"><strong>MLS Report Compiler tutorial</strong><span>Export to client report, link and Buyer Tour</span></a></li>
+          <li><a href="/guides/how-to-pull-comps-on-zillow"><strong>How to pull comps on Zillow</strong><span>Sold filter, boundary and matching rules</span></a></li>
+          <li><a href="/guides/zillow-rental-comps-estimate-rent"><strong>Estimate rent with rental comps</strong><span>Asking rents, the median and stale listings</span></a></li>
+          <li><a href="/guides/cap-rate-cash-flow-zillow-listing"><strong>Cap rate and cash flow on a listing</strong><span>NOI, cap rate and DSCR, worked through</span></a></li>
+          <li><a href="/guides/buyer-demand-data-listing-presentation"><strong>Buyer demand in a listing presentation</strong><span>Evidence of demand, not just a price</span></a></li>
+          <li><a href="/guides/how-to-see-zillow-saves"><strong>How many people saved a listing</strong><span>Where the save count lives</span></a></li>
+        </ul>
+        <p class="fine"><a href="/blog">All guides</a> &middot; <a href="/blog#renters">Renter guides</a></p>
+      </div>
+      <div class="lc" id="calculators" aria-labelledby="calc-h" role="region">
+        <h3 id="calc-h">Free calculators</h3>
+        <ul class="rlist guides-home">
+          <li><a href="/tools/demand-score-calculator"><strong>Demand Score calculator</strong><span>Saves, views and days in, a score out</span></a></li>
+          <li><a href="/tools/property-tax-after-you-buy"><strong>Property tax after you buy</strong><span>Your bill compared with the seller&rsquo;s</span></a></li>
+          <li><a href="/tools/rate-drop-vs-price-cut-calculator"><strong>Rate drop vs price cut</strong><span>Which one lowers the payment more</span></a></li>
+          <li><a href="/tools/effective-rent-calculator"><strong>Effective rent calculator</strong><span>Free weeks and fees, monthly</span></a></li>
+        </ul>
+        <p class="fine"><a href="/tools">All calculators</a> &middot; They run in your browser.</p>
+      </div>
     </div>
-    <div class="guides-home">
-      <a href="/guides/mls-report-compiler-tutorial"><p class="kicker">Tutorial for agents</p><h3>MLS Report Compiler tutorial</h3><p>From an MLS export to a branded client report, a share link and Buyer Tour, in five steps.</p></a>
-      <a href="/guides/how-to-pull-comps-on-zillow"><p class="kicker">For agents</p><h3>How to pull comps on Zillow</h3><p>The Sold filter, a drawn boundary, four matching rules and the median price per square foot.</p></a>
-      <a href="/guides/zillow-rental-comps-estimate-rent"><p class="kicker">For investors and landlords</p><h3>How to estimate rent with rental comps</h3><p>Active asking rents, the median, concessions and stale listings.</p></a>
-      <a href="/guides/cap-rate-cash-flow-zillow-listing"><p class="kicker">For investors</p><h3>Cap rate and cash flow on a listing</h3><p>NOI, cap rate, cash flow and DSCR in five minutes, with a worked example.</p></a>
-      <a href="/guides/how-to-see-zillow-saves"><p class="kicker">Buyer guide</p><h3>How to see how many people saved a Zillow listing</h3><p>Where the save count lives and three ways to surface it.</p></a>
-      <a href="/guides/zillow-days-on-market-meaning"><p class="kicker">Buyer guide</p><h3>What &ldquo;days on market&rdquo; means on Zillow</h3><p>What resets the clock and how to find the real number.</p></a>
-      <a href="/guides/buyer-demand-data-listing-presentation"><p class="kicker">For agents</p><h3>Buyer demand data in a listing presentation</h3><p>Bring evidence of demand, not just a price.</p></a>
-      <a href="/guides/how-to-tell-if-rent-is-fair"><p class="kicker">For renters</p><h3>Is this rent fair?</h3><p>Compare an apartment with similar listings nearby, after converting free weeks to effective rent.</p></a>
-      <a href="/guides/real-monthly-cost-of-an-apartment"><p class="kicker">For renters</p><h3>The real monthly cost of an apartment</h3><p>Required fees, &ldquo;6 weeks free&rdquo; as effective rent, and a worked example.</p></a>
-      <a href="/guides/how-to-spot-rental-listing-scams"><p class="kicker">For renters</p><h3>How to spot a rental listing scam</h3><p>Rent far below the area, money before a tour, a copied listing. What to check first.</p></a>
-    </div>
-    <p class="fine" style="margin-top:20px"><a href="/blog">All guides</a> · <a href="/blog#renters">Renter guides</a></p>
   </div>
 </section>
 
-<section class="band" id="calculators" aria-labelledby="calc-h">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2 id="calc-h" class="section-h">Free calculators</h2>
-      <p class="section-lede">Small tools for the numbers a listing leaves out. They run in your browser.</p>
-    </div>
-    <div class="guides-home examples-home">
-      <a class="tool-card-link" href="/tools/demand-score-calculator"><span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/></svg></span><p class="kicker">For agents and buyers</p><h3>Demand Score calculator</h3><p>Saves, views and days on market in, a 0 to 100 buyer-activity score and its breakdown out. No install.</p><span class="tool-open">Open calculator <span aria-hidden="true">&rarr;</span></span></a>
-      <a class="tool-card-link" href="/tools/property-tax-after-you-buy"><span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 15l6-4M9.5 11.5h.01M14.5 15.5h.01"/></svg></span><p class="kicker">For buyers and investors</p><h3>Property tax after you buy</h3><p>Your price and state in, an estimated tax bill out, compared with the seller&rsquo;s. Shows how the state reassesses.</p><span class="tool-open">Open calculator <span aria-hidden="true">&rarr;</span></span></a>
-      <a class="tool-card-link" href="/tools/rate-drop-vs-price-cut-calculator"><span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6 4-3 6 7"/><path d="M15 16h5v-5"/></svg></span><p class="kicker">For buyers</p><h3>Rate drop vs price cut</h3><p>See the price cut that equals a half-point rate drop on your payment, and the reverse.</p><span class="tool-open">Open calculator <span aria-hidden="true">&rarr;</span></span></a>
-      <a class="tool-card-link" href="/tools/effective-rent-calculator"><span class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></span><p class="kicker">For renters</p><h3>Effective rent calculator</h3><p>Free weeks, concessions and required fees turned into an effective rent and an all-in monthly cost.</p><span class="tool-open">Open calculator <span aria-hidden="true">&rarr;</span></span></a>
-    </div>
-    <p class="fine" style="margin-top:20px"><a href="/tools">All calculators</a></p>
-  </div>
-</section>
-
-<section class="band vellum" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h" class="section-h">Questions</h2>
+<section class="band mist" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-wrap">
+    <h2 id="faq-h" class="h2">Questions</h2>
     <div class="faq">
+      <div class="faq-col">
       <details>
         <summary>What is Caza?</summary>
-        <p>Caza is a Chrome extension that shows a rent estimate and cash flow on Zillow listings. On a house, condo, townhome or multifamily listing it estimates rent from the listing, the asking rents of similar active rentals or, on houses, condos and townhomes only, Zillow's Rent Zestimate, and works out cap rate, monthly cash flow, DSCR and cash-on-cash. It also adds nearby sales comps, a 0–100 Demand Score built from saves, views and days on market, and a PDF comps report. It has no Caza account. Its Zillow features run in your browser; the optional MLS Report Compiler (from 2.16.0) uses Caza&rsquo;s servers only when you use it. Memberships are paid through ExtensionPay and Stripe.</p>
+        <p>Caza is a Chrome extension for real estate agents and brokers. Its MLS Report Compiler turns an MLS export (PDF, CSV or TSV) into a branded client report with private remarks, lockbox and showing instructions, compensation and listing agent contacts removed. On Zillow listings it adds sales comps, rental comps, a 0 to 100 Demand Score built from saves, views and days on market, and investor numbers: rent, cash flow, cap rate, DSCR and cash-on-cash. It has no Caza account. Its Zillow features run in your browser; the MLS Report Compiler uses Caza's servers only when you use it. Memberships are paid through ExtensionPay and Stripe.</p>
       </details>
       <details>
         <summary>Which listings does Caza work on?</summary>
-        <p>Zillow listings in the US: houses, condos, townhomes, 2–4 unit and 5+ unit buildings, manufactured homes, land, and rental listings, including apartment buildings.</p>
+        <p>Zillow listings in the US: houses, condos, townhomes, 2 to 4 unit and 5+ unit buildings, manufactured homes, land, and rental listings, including apartment buildings.</p>
       </details>
       <details>
         <summary>Does Caza work on Redfin or Realtor.com?</summary>
@@ -694,12 +692,14 @@
       </details>
       <details>
         <summary>Is the comps report official?</summary>
-        <p>Not an appraisal, and not a CMA. It shows sales as Zillow shows them, with the filters used and anything set aside. Treat it as a starting point and check your MLS before client use.</p>
+        <p>Not an appraisal. This is the Zillow comps report, which is separate from the CMA view in the MLS Report Compiler. It shows sales as Zillow shows them, with the filters used and anything set aside. Treat it as a starting point and check your MLS before client use.</p>
       </details>
       <details>
         <summary>What about states where sale prices aren't public?</summary>
         <p>In Texas and other non-disclosure states, Zillow often has no sale price. Caza says so plainly instead of filling the gap, and Texas reports include the state's required notice.</p>
       </details>
+      </div>
+      <div class="faq-col">
       <details>
         <summary>Does Caza touch my Zillow account?</summary>
         <p>No. It reads public listing pages in your browser and never signs in or changes anything on Zillow.</p>
@@ -718,7 +718,7 @@
       </details>
       <details>
         <summary>What is the Caza MLS Report Compiler?</summary>
-        <p>The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF, export Excel, or, with a membership, publish a shareable client link.</p>
+        <p>The MLS Report Compiler, new in Caza 2.16.0, turns an MLS export into a branded client report. Open Compile MLS Report from the Caza popup and drop in an MLS PDF, including a scanned one, or a CSV or TSV file. Caza pulls the listing details, takes the main photo for each listing from an MLS PDF, and maps every comp. You can save a PDF. With a membership you can also export Excel and publish a shareable client link.</p>
       </details>
       <details>
         <summary>Does the MLS Report Compiler need MLS board approval or an IDX feed?</summary>
@@ -730,18 +730,20 @@
       </details>
       <details>
         <summary>What does the MLS Report Compiler cost?</summary>
-        <p>Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month, with your name and phone on the report. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding with your logo, and shareable client links with Buyer Tour.</p>
+        <p>Without a membership, CSV and TSV compiling is unlimited, MLS PDF compiling includes 2 a month, and reports use the standard Caza design with your name and phone and export to PDF. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, your logo, headshot, colors and themes, and shareable client links with Buyer Tour.</p>
       </details>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="closing">
-  <div class="wrap closing-row">
-    <h2>Open a listing.<br>Get the numbers.</h2>
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap g12">
+    <h2 id="closing-h">Your next client report is one MLS export away.</h2>
     <div class="closing-side">
+      <p>Free to start. No Caza account. Works in Chrome on desktop.</p>
       <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=closing">Add to Chrome</a>
-      <p class="proof"><span>3 sales + 3 rental comps a month without a membership</span><span><span class="proof-long">Works on </span>Chrome desktop</span><span>No Caza account</span></p>
+      <p class="rated">Rated 5.0 from 6 ratings on the Chrome Web Store.</p>
     </div>
   </div>
 </section>
@@ -749,24 +751,33 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
+  <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
       <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="#features">Features</a>
-      <a href="/examples">Examples</a>
-      <a href="/blog">Guides</a>
-      <a href="/tools">Tools</a>
-      <a href="/blog#renters">For renters</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/how-caza-gets-its-numbers">How Caza works</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms of sale</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="mailto:gus@usecaza.com">Contact</a>
-      <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
     </nav>
   </div>
   <div class="wrap foot-legal">
@@ -776,38 +787,31 @@
 
 <script>
 (function () {
-  var stage = document.querySelector('.plat-stage');
-  if (!stage) return;
-  var svg = stage.querySelector('.leaders');
-  var img = stage.querySelector('.card-shot img');
-  var NS = 'http://www.w3.org/2000/svg';
-  function draw() {
-    svg.innerHTML = '';
-    if (getComputedStyle(svg).display === 'none') return;
-    var s = stage.getBoundingClientRect(), i = img.getBoundingClientRect();
-    svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
-    stage.querySelectorAll('.note').forEach(function (n, k) {
-      var t = n.getAttribute('data-target').split(',').map(Number);
-      var tx = i.left - s.left + t[0] * i.width, ty = i.top - s.top + t[1] * i.height;
-      var r = n.getBoundingClientRect();
-      var top = n.parentNode.classList.contains('notes-top');
-      var nx = r.left - s.left + 1, ny = top ? r.bottom - s.top + 6 : r.top - s.top - 6;
-      var mid = top ? ny + 10 : ny - 10;
-      var d = 'M' + nx + ',' + ny + ' L' + nx + ',' + mid + ' L' + tx + ',' + mid + ' L' + tx + ',' + ty;
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', d); p.style.setProperty('--d', k);
-      var len = Math.abs(ny - mid) + Math.abs(nx - tx) + Math.abs(mid - ty);
-      p.style.strokeDasharray = len; p.style.strokeDashoffset = stage.classList.contains('drawn') ? 0 : len;
-      svg.appendChild(p);
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', tx); c.setAttribute('cy', ty); c.setAttribute('r', 3.5); c.style.setProperty('--d', k);
-      svg.appendChild(c);
-    });
-    requestAnimationFrame(function () { stage.classList.add('drawn'); svg.querySelectorAll('path').forEach(function (p) { p.style.strokeDashoffset = 0; }); });
+  var d = document, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1. Hero: the redaction bars strike the private fields 300ms after load.
+  var sheet = d.querySelector('.sheet');
+  function strike() { if (sheet) sheet.classList.add('go'); }
+  if (rm) strike();
+  else if (d.readyState === 'complete') setTimeout(strike, 300);
+  else window.addEventListener('load', function () { setTimeout(strike, 300); });
+  // 2. CMA: the value range draws once, when 40% of the card is in view.
+  var r = d.querySelector('.range');
+  if (r) {
+    if (rm || !('IntersectionObserver' in window)) r.classList.add('go');
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { r.classList.add('go'); io.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(r);
+    }
   }
-  if (img.complete) draw(); else img.addEventListener('load', draw);
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  // 3. Buyer Tour sample stop: Favorite, Maybe or Pass, one at a time.
+  d.querySelectorAll('.stop-btns').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
 })();
 </script>
 <script src="/m.js?v=20261217a" defer></script>
