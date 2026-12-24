@@ -55,8 +55,26 @@ async function api(body) {
   return { status: res.status, body: j };
 }
 
-function message(title, text) {
-  clear($app).appendChild(el(document, 'section', { class: 'viewer-message' }, el(document, 'h1', { text: title }), el(document, 'p', { text })));
+/**
+ * v2.16.4: calm, generic state pages (no agent data is available on a 410 / 404, and none is shown). House mark, title in
+ * the report serif, one plain sentence, "Try again" only when the network failed, and the quiet "Prepared with Caza" line.
+ */
+export const VIEWER_MESSAGES = Object.freeze({
+  expired: { title: 'This report link has expired', text: 'Your agent turned the link off or it passed its end date. Ask them to send a new one.', doc: 'Report link expired' },
+  missing: { title: 'We couldn\u2019t find this report', text: 'The link may be incomplete. Ask your agent to send it again.', doc: 'Report not found' },
+  network: { title: 'We couldn\u2019t load this report', text: 'Check your connection, then try again.', doc: 'Report not loaded' },
+});
+
+function message(kind) {
+  const m = VIEWER_MESSAGES[kind] || VIEWER_MESSAGES.missing;
+  document.title = m.doc;
+  $app.classList.add('has-message');
+  clear($app).appendChild(el(document, 'section', { class: `viewer-message msg-${kind}`, role: kind === 'network' ? 'alert' : null },
+    el(document, 'img', { class: 'viewer-message-mark', src: '/favicon.svg', alt: '', width: '40', height: '40' }),
+    el(document, 'h1', { text: m.title }),
+    el(document, 'p', { text: m.text }),
+    kind === 'network' ? el(document, 'button', { type: 'button', class: 'btn viewer-retry', text: 'Try again', on: { click: () => location.reload() } }) : null,
+    el(document, 'a', { class: 'viewer-message-credit', href: '/', text: 'Prepared with Caza' })));
 }
 
 /** Click counting (no IP stored server-side). Each (kind, uid) once per page view. */
@@ -193,12 +211,14 @@ function select(uid, fromMap) {
 
 async function boot() {
   state.slug = slugFromUrl();
-  if (!state.slug) { message('Report not found', 'This link isn’t complete. Ask your agent to send it again.'); return; }
+  if (!state.slug) { message('missing'); return; }
   let res;
   try { res = await api({ action: 'view', slug: state.slug, client_key: clientKey() }); }
-  catch { message('Can’t load this report', 'Check your connection and reload the page.'); return; }
-  if (res.status === 410) { message('This report link has expired', 'Your agent turned this link off or it reached its expiry date. Ask them for a new link.'); return; }
-  if (res.status !== 200 || !res.body || !res.body.payload) { message('Report not found', 'This link isn’t valid. Ask your agent to send it again.'); return; }
+  catch { message('network'); return; }
+  if (res.status === 410) { message('expired'); return; }
+  // Server trouble (5xx) is not "not found": offer a retry instead.
+  if (res.status >= 500) { message('network'); return; }
+  if (res.status !== 200 || !res.body || !res.body.payload) { message('missing'); return; }
   state.data = res.body;
   const urls = res.body.assets && typeof res.body.assets === 'object' ? res.body.assets : {};
   state.report = fromSharePayload(res.body.payload, urls);

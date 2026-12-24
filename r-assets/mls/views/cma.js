@@ -6,7 +6,7 @@
  */
 import { el } from './dom.js';
 import { statusChip } from './common.js';
-import { CMA_DISCLAIMER, BASIS_LABELS, BASIS_NOTES } from '../cma.js';
+import { CMA_DISCLAIMER, BASIS_LABELS, BASIS_NOTES, SANITY_NOTES, prefsChanged, capInputsText, subjectFacts } from '../cma.js';
 import { fmtUSD, fmtNum, fmtPct, displayAddress, cityStateZip, propertyTypeLabel } from '../format.js';
 import { deriveMetrics, unitsOf } from '../derive.js';
 
@@ -61,7 +61,7 @@ export function cmaBlock(doc, report, ctx = {}) {
       el(doc, 'div', { class: 'cma-subject-specs', text: subjectSpecs(subject) || 'Add square footage (and units / NOI for income property) to compute a range.' })));
 
   const range = rangeCard(doc, report, ctx);
-  const ind = indicatorTable(doc, cma);
+  const ind = indicatorTable(doc, cma, { subject, edit: interactive ? ctx : null });
 
   let picker = null;
   if (interactive && comps.length) {
@@ -109,7 +109,8 @@ export function rangeCard(doc, report, ctx = {}) {
   if (subject.sqft) metrics.push(['$/SqFt at midpoint', `${fmtUSD(sp.mid / subject.sqft)}`, cma.comp_medians && isNum(cma.comp_medians.ppsf) ? `comp median ${fmtUSD(cma.comp_medians.ppsf)}` : '']);
   const u = unitsOf(subject);
   if (u && u >= 2) metrics.push(['$/Unit at midpoint', fmtUSD(sp.mid / u), cma.comp_medians && isNum(cma.comp_medians.ppu) ? `comp median ${fmtUSD(cma.comp_medians.ppu)}` : '']);
-  if (subject.income && isNum(subject.income.noi) && sp.mid > 0) metrics.push(['Cap rate at midpoint', fmtPct(subject.income.noi / sp.mid), cma.comp_medians && isNum(cma.comp_medians.cap) ? `comp median ${fmtPct(cma.comp_medians.cap)}` : '']);
+  const sNoi = cma.cap_inputs && isNum(cma.cap_inputs.noi) ? cma.cap_inputs.noi : subjectFacts(subject).noi;
+  if (isNum(sNoi) && sp.mid > 0) metrics.push(['Cap rate at midpoint', fmtPct(sNoi / sp.mid), cma.comp_medians && isNum(cma.comp_medians.cap) ? `comp median ${fmtPct(cma.comp_medians.cap)}` : '']);
   const editable = typeof ctx.onEditRange === 'function' && !ctx.print;
   const num = (k) => (editable ? editableNum(doc, k, sp[k], ctx.onEditRange) : el(doc, 'div', { class: 'range-num', text: fmtUSD(sp[k]) }));
   return el(doc, 'div', { class: 'cma-range' },
@@ -149,14 +150,116 @@ function editableNum(doc, key, value, onEdit) {
   return btn;
 }
 
-/** Indicator table ($/SqFt, $/Unit, cap rate, GRM rows with comps, low/mid/high and weight), or null. */
-export function indicatorTable(doc, cma) {
-  return (cma.indicators || []).length > 0 ? el(doc, 'table', { class: 'indicator-table' },
-    el(doc, 'thead', {}, el(doc, 'tr', {}, ['Indicator', 'Comps', 'Low', 'Mid', 'High', 'Weight'].map((h, i) => el(doc, 'th', { scope: 'col', class: i > 0 ? 'num' : null, text: h })))),
-    el(doc, 'tbody', {}, cma.indicators.map((x) => el(doc, 'tr', {},
-      el(doc, 'td', { text: BASIS_LABELS[x.basis] || x.basis }), el(doc, 'td', { class: 'num', text: String(x.n) }),
+const WEIGHT_HINT = 'A whole number from 0 to 100';
+
+/** Click-to-edit weight (Enter saves, Escape cancels, blur saves a valid number). Invalid input stays open, calmly marked. */
+function weightEditor(doc, x, label, onWeight, locked, shown = null) {
+  const pct = Math.round((x.weight || 0) * 100);
+  const btn = el(doc, 'button', { type: 'button', class: `weight-edit${shown ? ' unused' : ''}`, dataset: { weightBasis: x.basis }, disabled: locked ? true : null,
+    title: locked ? 'The only method in use carries the full weight' : shown ? 'Set a weight to use it anyway' : 'Click to change the weight',
+    'aria-label': `${label} weight ${shown ? 'not used' : `${pct} percent`}${locked ? '' : ', press to change'}`, text: shown || `${pct}%` });
+  btn.addEventListener('click', () => {
+    const input = el(doc, 'input', { type: 'text', inputmode: 'numeric', class: 'weight-input', 'aria-label': `${label} weight, 0 to 100`, value: String(pct), autocomplete: 'off', maxlength: '5' });
+    let done = false;
+    const parse = () => {
+      const raw = String(input.value || '').replace(/[%\s]/g, '');
+      if (!/^\d{1,3}(\.\d+)?$/.test(raw)) return null;
+      const v = Number(raw);
+      return v >= 0 && v <= 100 ? Math.round(v) : null;
+    };
+    const restore = () => { input.replaceWith(btn); if (btn.focus) btn.focus(); };
+    const commit = (save, fromBlur) => {
+      if (done) return;
+      if (!save) { done = true; restore(); return; }
+      const v = parse();
+      if (v == null) {
+        if (fromBlur) { done = true; input.replaceWith(btn); return; }
+        input.classList.add('invalid'); input.setAttribute('aria-invalid', 'true'); input.setAttribute('title', WEIGHT_HINT);
+        return;
+      }
+      done = true;
+      if (v === pct) { restore(); return; }
+      onWeight(x.basis, v);
+    };
+    input.addEventListener('input', () => { input.classList.remove('invalid'); input.removeAttribute('aria-invalid'); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault && e.preventDefault(); commit(true); }
+      else if (e.key === 'Escape') { e.preventDefault && e.preventDefault(); e.stopPropagation && e.stopPropagation(); commit(false); }
+    });
+    input.addEventListener('blur', () => commit(true, true));
+    btn.replaceWith(input);
+    if (input.focus) { input.focus(); if (input.select) input.select(); }
+  });
+  return btn;
+}
+
+/**
+ * Indicator table ($/SqFt, $/Unit, cap rate, GRM rows with comps, low/mid/high and weight), or null.
+ * opts.subject: the subject listing (for the cap rate inputs line).
+ * opts.edit (compiler screen only): {onWeight(basis, 0..100), onToggleMethod(basis), onAcceptMethod(basis, bool), onResetWeights()}.
+ * Read-only outputs show a method at 0% as "Not used"; the agent-facing check and the preferences never print.
+ */
+export function indicatorTable(doc, cma, opts = {}) {
+  const rows = (cma && cma.indicators) || [];
+  if (!rows.length) return null;
+  const edit = opts.edit && typeof opts.edit.onWeight === 'function' ? opts.edit : null;
+  // The compiler may render the client projection (Client-Ready mode), which never carries the agent's preferences or
+  // the check: the editor reads them from the agent-side block it is handed (edit.agentCma).
+  const agent = edit ? (edit.agentCma || cma) : {};
+  const prefs = agent.preferences || {};
+  const off = new Set(edit && Array.isArray(prefs.off) ? prefs.off : []);
+  const flag = edit && agent.sanity && agent.sanity.basis && rows.some((r) => r.basis === agent.sanity.basis) ? agent.sanity : null;
+  const live = rows.filter((x) => !off.has(x.basis) && !(flag && !flag.accepted && flag.basis === x.basis));
+  const inputs = capInputsText(cma, opts.subject);
+  const body = [];
+  for (const x of rows) {
+    const label = BASIS_LABELS[x.basis] || x.basis;
+    const pct = Math.round((x.weight || 0) * 100);
+    const isOff = off.has(x.basis);
+    const flagged = !!flag && !flag.accepted && flag.basis === x.basis;
+    const unused = !(pct > 0);
+    let weightCell;
+    if (edit) {
+      const onlyLive = live.length === 1 && live[0] === x;
+      // A flagged method reads "Not used"; typing a weight for it is the agent accepting it.
+      weightCell = isOff ? el(doc, 'span', { class: 'weight-off', text: 'Off' })
+        : weightEditor(doc, flagged ? { ...x, weight: 0 } : x, label, edit.onWeight, onlyLive && !flagged, flagged ? 'Not used' : null);
+    } else weightCell = unused ? 'Not used' : `${pct}%`;
+    const canTurnOff = !isOff && !(live.length === 1 && live[0] === x);
+    const toggle = edit ? el(doc, 'button', { type: 'button', class: 'ind-toggle', role: 'switch', 'aria-checked': isOff ? 'false' : 'true',
+      'aria-label': `Use ${label} in the range`, title: isOff ? `Turn ${label} on` : canTurnOff ? `Turn ${label} off` : 'At least one method stays on',
+      disabled: !isOff && !canTurnOff ? true : null, dataset: { toggleBasis: x.basis }, on: { click: () => edit.onToggleMethod && edit.onToggleMethod(x.basis) } }) : null;
+    body.push(el(doc, 'tr', { class: `ind-row${unused ? ' is-unused' : ''}${flagged ? ' is-flagged' : ''}`, dataset: { basis: x.basis } },
+      el(doc, 'td', { class: 'ind-name' }, toggle, el(doc, 'span', { text: label })), el(doc, 'td', { class: 'num', text: String(x.n) }),
       el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.low) }), el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.mid) }),
-      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.high) }), el(doc, 'td', { class: 'num', text: fmtPct(x.weight, 0) }))))) : null;
+      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.high) }), el(doc, 'td', { class: `num ind-weight${unused ? ' unused' : ''}` }, weightCell)));
+    if (x.basis === 'cap' && inputs) body.push(el(doc, 'tr', { class: 'ind-inputs' }, el(doc, 'td', { colspan: '6', text: inputs })));
+  }
+  const table = el(doc, 'table', { class: 'indicator-table' },
+    el(doc, 'thead', {}, el(doc, 'tr', {}, ['Indicator', 'Comps', 'Low', 'Mid', 'High', 'Weight'].map((h, i) => el(doc, 'th', { scope: 'col', class: i > 0 ? 'num' : null, text: h })))),
+    el(doc, 'tbody', {}, body));
+  if (!edit) return table;
+  // Agent only (compiler screen): the sanity note with "Use it anyway" (or the way back), and Reset when changed.
+  const notes = [];
+  if (flag && !flag.accepted) {
+    const pctOff = Math.round(Math.abs(flag.off) * 100);
+    notes.push(el(doc, 'div', { class: 'ind-flag', role: 'status' },
+      el(doc, 'p', { class: 'ind-flag-text' }, el(doc, 'strong', { text: SANITY_NOTES[flag.basis] || 'This method looks off.' }), ' ',
+        el(doc, 'span', { text: `Its midpoint is ${pctOff}% ${flag.off < 0 ? 'below' : 'above'} the other methods, so it is left out of the range.` })),
+      el(doc, 'button', { type: 'button', class: 'btn ghost small-btn', dataset: { action: 'accept-method' }, text: 'Use it anyway', on: { click: () => edit.onAcceptMethod && edit.onAcceptMethod(flag.basis, true) } })));
+  } else if (flag && flag.accepted && !off.has(flag.basis)) {
+    // "Leave it out" only when another method is on (acceptMethod refuses it otherwise: at least one method stays on).
+    const canLeaveOut = rows.some((r) => r.basis !== flag.basis && !off.has(r.basis));
+    notes.push(el(doc, 'div', { class: 'ind-flag accepted' },
+      el(doc, 'p', { class: 'ind-flag-text', text: `${BASIS_LABELS[flag.basis] || flag.basis} is in the range at your request, although it differs from the other methods.` }),
+      !canLeaveOut ? null : el(doc, 'button', { type: 'button', class: 'btn text small-btn', dataset: { action: 'unaccept-method' }, text: 'Leave it out', on: { click: () => edit.onAcceptMethod && edit.onAcceptMethod(flag.basis, false) } })));
+  }
+  const changed = prefsChanged(agent.preferences);
+  const foot = el(doc, 'div', { class: 'ind-foot' },
+    el(doc, 'span', { class: 'ind-hint', text: 'Click a weight to change it. The others rebalance to 100%.' }),
+    changed ? el(doc, 'button', { type: 'button', class: 'btn text small-btn ind-reset', dataset: { action: 'reset-weights' }, text: 'Reset', title: 'Default weights, every method on',
+      on: { click: () => edit.onResetWeights && edit.onResetWeights() } }) : null);
+  return el(doc, 'div', { class: 'indicator-wrap' }, table, ...notes, foot);
 }
 
 /** Broker override: type a low / mid / high (source 'manual'); Clear returns to the computed range. */

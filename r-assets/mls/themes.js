@@ -74,7 +74,7 @@ export const THEMES = Object.freeze({
   monochrome: Object.freeze({
     id: 'monochrome', label: 'Minimal Monochrome', short: 'Monochrome',
     primary: '#111111', accent: '#475569', header: '#FFFFFF', headerInk: '#111111', pin: '#111111',
-    canvas: '#FAFAFA', surface: '#FFFFFF', tint: '#F4F4F5', ink: '#111111', muted: '#6B7280', line: '#E4E4E7',
+    canvas: '#FAFAFA', surface: '#FFFFFF', tint: '#F4F4F5', ink: '#111111', muted: '#646B78', line: '#E4E4E7',
     serif: true, logoPlate: false, rule: '#111111',
   }),
 });

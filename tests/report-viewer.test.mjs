@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXT = process.env.CAZA_EXT || resolve(SITE, '../extension-staging');
@@ -116,4 +116,85 @@ test('Agent Notes: viewer shows only agent-typed notes, nothing when blank; no B
   assert.match(textOf(box), /^Agent Notes/);
   assert.match(textOf(box), /Open house Saturday\. Seller prefers a 30 day close\./);
   assert.equal(box.querySelectorAll('.take-eyebrow').length, 0);
+});
+
+test('v2.16.3: CMA and Market Stats links render through the synced view resolver (sentinel in report_type_label); Market Stats has no map; read-only', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const js = readFileSync(resolve(SITE, 'report.js'), 'utf8');
+  assert.match(js, /import \{ renderReportView \} from '\.\/r-assets\/mls\/views\/index\.js';/);
+  assert.ok(!/renderMultiListing\(|renderSingleProperty\(/.test(js), 'one resolver for every view');
+  const { createDocument, textOf } = await import(resolve(EXT, 'test/mls/helpers/mini-dom.js'));
+  const { fromSharePayload, SHARE_VIEW_LABELS } = await import(resolve(SITE, 'r-assets/mls/share-payload.js'));
+  const { renderReportView } = await import(resolve(SITE, 'r-assets/mls/views/index.js'));
+  const L = (i, status, close, extra = {}) => ({ uid: `u${i}`, index: i, role: 'comp', origin: 'mls', listing_id: null, address: { line1: `${i} Main St`, unit: null, city: 'Santa Ana', state: 'CA', zip: '92707' }, geo: null, status, property_type: 'sfr',
+    prices: { orig_list: null, list: close, close: status === 'closed' ? close : null, printed_price_per_sqft: null, printed_price_per_unit: null }, dates: { on_market: null, contract: null, close: status === 'closed' ? '2026-10-0' + i : null },
+    dom: 10 * i, cdom: null, beds: 3, baths_total: 2, sqft: 1500, lot_sqft: null, year_built: 1960, income: null, carrying_costs: { items: [], tax_rate: null }, regional_fields: [], public_remarks: null, feature_bullets: [], photo: null, attribution: { listing_agent: null, listing_office: 'Office', buyer_agent: null, buyer_office: null }, ...extra });
+  const listings = [L(1, 'closed', 800000), L(2, 'closed', 820000), L(3, 'closed', 840000), L(4, 'active', 900000), L(5, 'closed', 860000), L(6, 'pending', 870000)];
+  const base = { v: 1, title: 'Santa Ana', archetype: 'multi_listing', compiled_on: '2026-12-23', mls_name: 'CRMLS', view: { investor: false, tour_mode: false }, commentary: null, tour: null };
+  const stats = fromSharePayload({ ...base, report_type_label: SHARE_VIEW_LABELS.market_stats, listings, cma: null });
+  assert.equal(stats.archetype, 'market_stats');
+  const sn = renderReportView(createDocument(), stats, { mode: 'client', print: false, sharedView: true });
+  assert.match(textOf(sn), /Market statistics/);
+  assert.equal(sn.querySelectorAll('.map-slot').length, 0);
+  assert.equal(sn.querySelectorAll('button, input').length, 0);
+  const subj = { ...L(9, 'closed', 850000), uid: 'subj', role: 'subject', index: 0 };
+  const cma = { subject_uid: 'subj', suggested_price: { low: 800000, mid: 830000, high: 860000, source: 'caza_computed' }, indicators: [], comps_used: ['u1', 'u2', 'u3', 'u5'], basis_note: 'closed_only' };
+  const c = fromSharePayload({ ...base, report_type_label: SHARE_VIEW_LABELS.cma, listings: [subj, ...listings], cma });
+  assert.equal(c.archetype, 'cma');
+  const cn = renderReportView(createDocument(), c, { mode: 'client', print: false, sharedView: true });
+  assert.match(textOf(cn), /Comparables vs subject/);
+  assert.match(textOf(cn), /\$830,000/);
+  assert.equal(cn.querySelectorAll('.map-slot').length, 1);
+  assert.equal(cn.querySelectorAll('button, input').length, 0, 'no remove / adjust / edit in the viewer');
+  // an old-style link (no sentinel) stays the multi-listing view
+  assert.equal(fromSharePayload({ ...base, report_type_label: 'Residential Income', listings, cma: null }).archetype, 'multi_listing');
+});
+
+/* v2.16.4 item 6: expired / not found / network pages. Runs the real report.js boot() against a stubbed fetch. */
+async function bootWith(respond, tag) {
+  const { createDocument, textOf, htmlOf } = await import(resolve(EXT, 'test/mls/helpers/mini-dom.js'));
+  const doc = createDocument();
+  const app = doc.createElement('main'); app.setAttribute('id', 'app'); app.setAttribute('class', 'viewer-main'); doc.body.appendChild(app);
+  const saved = { document: globalThis.document, location: globalThis.location, fetch: globalThis.fetch, localStorage: globalThis.localStorage };
+  const store = new Map();
+  let reloads = 0;
+  const loc = { hostname: '127.0.0.1', search: '', pathname: '/r/Abcdefgxxxxxxxxxxxxxxx', reload: () => { reloads++; } };
+  Object.assign(globalThis, {
+    document: doc,
+    location: loc,
+    fetch: async () => respond(),
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) },
+  });
+  try {
+    await import(pathToFileURL(resolve(SITE, 'report.js')).href + `?case=${tag}`);
+    for (let i = 0; i < 50 && !doc.querySelector('.viewer-message'); i++) await new Promise((r) => setTimeout(r, 5));
+    const msg = doc.querySelector('.viewer-message');
+    return { msg, text: msg ? textOf(msg) : '', html: msg ? htmlOf(msg) : '', title: doc.title, retry: () => { const was = globalThis.location; globalThis.location = loc; try { msg.querySelector('.viewer-retry').dispatchEvent({ type: 'click' }); } finally { globalThis.location = was; } return reloads; } };
+  } finally { Object.assign(globalThis, saved); }
+}
+
+test('v2.16.4: 410, 404, 5xx and a rejected fetch each render the right calm page; retry only for the network case; no agent data', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const json = (status, body) => ({ status, json: async () => body });
+  const exp = await bootWith(() => json(410, { error: 'gone' }), 'exp');
+  assert.match(exp.text, /This report link has expired/);
+  assert.match(exp.text, /Ask them to send a new one\./);
+  assert.equal(exp.title, 'Report link expired');
+  assert.equal(exp.msg.querySelectorAll('.viewer-retry').length, 0);
+  const nf = await bootWith(() => json(404, { error: 'not_found' }), 'nf');
+  assert.match(nf.text, /We couldn’t find this report/);
+  assert.equal(nf.title, 'Report not found');
+  assert.equal(nf.msg.querySelectorAll('.viewer-retry').length, 0);
+  const net = await bootWith(() => { throw new TypeError('Failed to fetch'); }, 'net');
+  assert.match(net.text, /We couldn’t load this report/);
+  assert.equal(net.msg.querySelectorAll('.viewer-retry').length, 1);
+  assert.equal(net.retry(), 1, 'Try again reloads the page');
+  const five = await bootWith(() => json(503, null), 'five');
+  assert.equal(five.msg.querySelectorAll('.viewer-retry').length, 1);
+  for (const p of [exp, nf, net, five]) {
+    assert.match(p.text, /Prepared with Caza$/);
+    assert.ok(!/—/.test(p.text), 'no em dash');
+    assert.ok(!/Dana|agent@|\(\d{3}\)/.test(p.html), 'no agent data');
+    assert.match(p.html, /src="\/favicon\.svg"/);
+  }
+  const html = readFileSync(resolve(SITE, 'report.html'), 'utf8');
+  assert.match(html, /noindex/);
 });

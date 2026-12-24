@@ -259,6 +259,8 @@ export const FALLBACK_TEXT = {
   error: 'Offline map (tiles unavailable). Pins and sync still work.',
 };
 
+export const NO_LOCATION_TEXT = 'No map locations yet for these listings.';
+
 /** WebGL probe (MapLibre needs WebGL 1 or 2). */
 export function webglAvailable(doc) {
   try {
@@ -404,6 +406,8 @@ function createMapLibreMap(container, opts) {
  */
 export function createReportMap(container, opts) {
   const o = { accent: '#FF6F0C', fallbackOnError: true, ...opts };
+  // v2.16.4: no located listing → the simple map with a plain note, never a zoomed-out continent.
+  if (!(o.listings || []).some((l) => l && l.geo)) return createSvgMap(container, { ...o, statusText: NO_LOCATION_TEXT, fallbackReason: 'nogeo' });
   if (o.maplibre && o.styleUrl) {
     let reason = null;
     if (o.online === false) reason = 'offline';

@@ -86,10 +86,10 @@ export function renderMarketStats(doc, report, ctx0) {
   const panels = [
     panel(doc, 'Activity', `${plural(s.counts.total, 'listing')} by status`, statusBar(doc, s.counts, pal, { width: ctx.print ? 340 : 560 }), 'panel-activity'),
     panel(doc, 'Price distribution', s.histogram.basis === 'sold' ? `${plural(s.histogram.n, 'sale')}, sale price` : s.histogram.basis === 'list' ? `${plural(s.histogram.n, 'listing')}, list price` : '',
-      s.histogram.bins.length ? histogram(doc, s.histogram, { width, height: chartH }) : emptyChart(doc, s.histogram.reason), 'panel-hist'),
+      s.histogram.bins.length ? histogram(doc, s.histogram, { width, height: chartH, print: !!ctx.print }) : emptyChart(doc, s.histogram.reason), 'panel-hist'),
     panel(doc, 'Time on market', s.dom_buckets.buckets.length ? `${plural(s.dom_buckets.n, 'listing')}, days on market` : '',
-      s.dom_buckets.buckets.length ? domBuckets(doc, s.dom_buckets, { width, height: chartH }) : emptyChart(doc, s.dom_buckets.reason), 'panel-dom'),
-    s.monthly ? panel(doc, 'Sold price by month', 'Median sale price · number of sales', monthlyTrend(doc, s.monthly, { width, height: chartH }), 'panel-trend') : null,
+      s.dom_buckets.buckets.length ? domBuckets(doc, s.dom_buckets, { width, height: chartH, print: !!ctx.print }) : emptyChart(doc, s.dom_buckets.reason), 'panel-dom'),
+    s.monthly ? panel(doc, 'Sold price by month', 'Median sale price · number of sales', monthlyTrend(doc, s.monthly, { width, height: chartH, print: !!ctx.print }), 'panel-trend') : null,
   ].filter(Boolean);
 
   const lts = s.list_to_orig && isNum(s.list_to_orig.value) ? ` Sold listings closed at a median ${fmtPct(s.list_to_sale.value, 1)} of their final list price and ${fmtPct(s.list_to_orig.value, 1)} of their original list price.` : '';

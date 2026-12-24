@@ -467,7 +467,10 @@ export function toClientProjection(report) {
   const titleMasked = maskText(str(displayTitle(report), 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides });
   events.push(...titleMasked.events);
   const liveUids = new Set((report.listings || []).map((l) => l.uid));
-  const cma = report.cma ? projectCma(report.cma, blocks.cma, tier2, liveUids) : null;
+  // The cap rate inputs line (subject NOI, median comp cap) only projects when the subject's income is in this projection.
+  const subj = listings.find((l) => l.role === 'subject');
+  const incomeVisible = !!(subj && subj.income && [subj.income.noi, subj.income.gsi, subj.income.goi].some((v) => typeof v === 'number' && Number.isFinite(v)));
+  const cma = report.cma ? projectCma(report.cma, blocks.cma, tier2, liveUids, incomeVisible) : null;
   const commentary = projectCommentary(report.commentary, overrides, events);
   const uids = new Set(listings.map((l) => l.uid));
   return {
@@ -512,7 +515,7 @@ const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const priceTriple = (p, sources) => (p && typeof p === 'object' ? { low: finite(p.low), mid: finite(p.mid), high: finite(p.high), ...(sources ? { source: oneOf(p.source, sources, 'caza_computed') } : {}) } : null);
 
 /** CMA block allow-list (numbers, uids and enums only; prepared_for is Tier 2). */
-function projectCma(raw, masked, tier2, liveUids = null) {
+function projectCma(raw, masked, tier2, liveUids = null, incomeVisible = false) {
   const uidList = (v) => arr(v).filter((u) => typeof u === 'string').slice(0, 200);
   return {
     subject_uid: raw.subject_uid ?? null,
@@ -530,6 +533,10 @@ function projectCma(raw, masked, tier2, liveUids = null) {
     mode: raw.mode === 'multifamily' ? 'multifamily' : 'sfr',
     manual_price: priceTriple(raw.manual_price),
     printed_price: priceTriple(raw.printed_price),
+    // v2.16.4: the final weights are in indicators[].weight. The agent's preferences (weights, methods off, flagged
+    // methods kept) and the sanity check are agent-facing and never project.
+    cap_inputs: incomeVisible && raw.cap_inputs && finite(raw.cap_inputs.noi) != null && finite(raw.cap_inputs.cap) != null
+      ? { noi: finite(raw.cap_inputs.noi), cap: finite(raw.cap_inputs.cap) } : null,
   };
 }
 
