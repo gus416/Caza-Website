@@ -172,28 +172,60 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .art-tag.t2 i{background:var(--orange);color:var(--navy)}
 .hero-art .bars-note{position:absolute;left:0;bottom:0;max-width:34%;font-size:.8125rem;line-height:1.45;color:var(--on-navy)}
 .hero-art .bars-note b{color:#fff;font-weight:600}
-/* Zillow side of the hero: one floating card, the Caza bar and investor tiles from a real screenshot of
-   one sample listing. Placed in the free lower area of the art, so it never covers the MLS sheet's
-   Agent Only block or the report. */
+/* Zillow side of the hero: the Caza listing panel and the Sales comps drawer for one sample listing,
+   rendered from the extension's own markup and styles. Side by side from 1100px, stacked below that.
+   Both images are painted on the hero navy (#0D1430), so they need no card background or shadow. */
 .hero-zillow{margin:0}
-.hero-zillow img{display:block;background:#fff;border-radius:10px}
-.zl-panel{position:absolute;left:0;bottom:0;width:62%;max-width:430px;z-index:3;box-shadow:0 1px 0 rgba(255,255,255,.2),0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.hero-zillow picture{display:block}
+.hero-zillow img{display:block;width:100%}
 .art-tag.t3 i{background:var(--orange);color:var(--navy)}
 @media (min-width:860px){
   .hero h1{max-width:none;font-size:clamp(2.75rem,1.6rem + 1.9vw,3.25rem)}
 }
 .art-tag.t3{display:none}
-/* Desktop: the MLS pair keeps its place; the Zillow panel and the caption flow in the free band below it */
+/* Desktop: three columns. Copy | the MLS pair stacked (agent sheet over the report) | the Zillow
+   composite (listing panel beside the comps drawer). The hero wrap is wider than the site wrap here. */
 @media (min-width:1100px){
-  .hero-art{height:auto}
-  .hero-zillow .zl-panel{position:relative;left:auto;bottom:auto;width:100%;max-width:none}
+  .hero{--hg:clamp(24px,2vw,40px);--h1:clamp(2.75rem,1.6rem + 1.9vw,3.25rem);--cw:calc(var(--h1)*7.95);--cg:clamp(32px,2.6vw,44px)}
+  .hero .wrap{max-width:1560px;padding-left:var(--hg);padding-right:var(--hg)}
+  .hero .g12{grid-template-columns:var(--cw) minmax(0,1fr);column-gap:var(--cg);min-height:0}
+  .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:1}
+  .hero-art{height:auto;container-type:normal;display:grid}
+  .art-tag.t3{display:flex}
   .hero-art figcaption.bars-note{position:static;max-width:none}
-  .hero-report{top:88px}
+}
+/* 1100 to 1399: two rows. Row 1 is the copy beside the MLS pair (as before); row 2 puts the Zillow
+   composite near its native size in the art column, with its tag and the caption in the copy column. */
+@media (min-width:1100px) and (max-width:1399px){
+  .hero{padding:112px 0 56px}
+  .hero .g12{grid-template-rows:minmax(480px,auto) auto}
+  .hero-art{grid-column:1/-1;grid-row:1/span 2;grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .sheet,.hero-report,.art-tag.t1,.art-tag.t2{grid-column:2;grid-row:1}
+  .sheet{align-self:start}
+  .art-tag.t1,.art-tag.t2{align-self:start}
+  .hero-report{top:88px;align-self:start}
   .art-tag.t2{top:54px}
-  .hero-art{display:grid;grid-template-columns:min(62%,420px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start;padding-top:466px}
-  .hero-zillow{grid-column:1;grid-row:1/span 2}
-  .art-tag.t3{display:flex;position:static;justify-self:start;grid-column:2;grid-row:1;margin-top:4px}
-  .hero-art figcaption.bars-note{grid-column:2;grid-row:2;margin-top:12px}
+  .hero-zillow{grid-column:2;grid-row:2;margin-top:40px;max-width:774px}
+  .art-tag.t3{grid-column:1;grid-row:2;position:static;align-self:start;justify-self:start;margin-top:44px}
+  .hero-art figcaption.bars-note{grid-column:1;grid-row:2;align-self:start;margin-top:84px;max-width:36ch}
+}
+/* 1400 and up: three columns, copy | the MLS pair stacked | the Zillow composite */
+@media (min-width:1400px){
+  .hero{padding:112px 0 56px;--mls:312px}
+  .hero-art{grid-column:2;grid-template-columns:var(--mls) minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"t1 t3" "sh zl" "t2 zl" "rp zl";column-gap:24px;align-items:start}
+  .art-tag{position:static}
+  .art-tag.t1{grid-area:t1;margin:0 0 10px 2px;justify-self:start}
+  .art-tag.t2{grid-area:t2;margin:20px 0 10px 2px;justify-self:start}
+  .art-tag.t3{grid-area:t3;margin:0 0 10px 2px;justify-self:start}
+  /* the sheet is shortened here (no public remarks) so the pair fits the hero height */
+  .sheet{grid-area:sh;position:relative;top:auto;left:auto;width:auto;max-width:none;transform:rotate(-1.4deg);transform-origin:50% 50%}
+  .sheet .sh-h:not(.sh-agent),.sheet .sh-p{display:none}
+  .sh-top span{overflow:hidden;text-overflow:ellipsis}
+  .hero-report{grid-area:rp;position:relative;top:auto;right:auto;width:100%;max-width:none}
+  .hero-zillow{grid-area:zl}
+  /* the caption sits right under the Zillow image: a percentage margin resolves against the column width,
+     and the image is 647/774 of that width tall */
+  .hero-art figcaption.bars-note{grid-area:zl;margin-top:calc(83.6% + 16px)}
 }
 @media (prefers-reduced-motion:no-preference){
   .js .sheet:not(.go) .bar{transform:scaleX(0)}
@@ -712,7 +744,11 @@ main:has(.post-page) .page-head,main:has(.post.ex) .page-head,main:has(.doc) .pa
   .hero-report{position:relative;top:0;width:100%;max-width:none;z-index:1}
   .hero-art .bars-note{position:static;max-width:none;margin-top:10px}
   .hero-zillow{margin-top:20px}
-  .zl-panel{position:relative;left:auto;bottom:auto;width:100%;max-width:none}
+  /* the stacked Zillow image makes the art column tall, so the copy stays in view beside it
+     (overflow:clip, unlike hidden, does not stop sticky) */
+  .hero{overflow:hidden;overflow:clip}
+  .hero .g12{align-items:start}
+  .hero-copy{position:sticky;top:max(96px,calc(50vh - 230px))}
 }
 @media (max-width:859px){
   :root{--gap:16px}
@@ -734,8 +770,7 @@ main:has(.post-page) .page-head,main:has(.post.ex) .page-head,main:has(.doc) .pa
   .hero-report{position:relative;top:0;width:100%;max-width:560px;z-index:1}
   .hero-art .bars-note{position:static;max-width:62ch}
   .hero-art figcaption{position:static;margin-top:10px}
-  .hero-zillow{margin-top:20px}
-  .zl-panel{position:relative;right:auto;bottom:auto;width:100%;max-width:560px}
+  .hero-zillow{margin-top:20px;max-width:560px}
   .steps-head .h2,.steps-head .links{grid-column:1/-1}
   .steps-head .links{margin-top:20px}
   .mls-steps{grid-template-columns:1fr;gap:48px}
@@ -822,6 +857,11 @@ main:has(.post-page) .page-head,main:has(.post.ex) .page-head,main:has(.doc) .pa
   .doc tr{border-bottom:1px solid var(--rule);padding:8px 0}
   .doc td{border:0;padding:4px 12px}
   .stop-btns button{font-size:.8125rem}
+}
+/* Small phones: the stacked Zillow image runs into the side gutters (4px from the screen edge) so it stays
+   close to its native 340px width and its small print stays legible */
+@media (max-width:379px){
+  .hero-zillow{margin-left:calc(4px - var(--gutter));margin-right:calc(4px - var(--gutter))}
 }
 @media (max-width:359px){
   :root{--gutter:16px}
