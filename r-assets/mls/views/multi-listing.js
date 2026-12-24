@@ -5,7 +5,7 @@
  * Shared by compiler (screen) and report-print (PDF). DOM-safe: no HTML-string sinks.
  */
 import { el } from './dom.js';
-import { brandHeader, brandFooter, listingCard, statusChip, agentOnlyBlock, listingThumb } from './common.js';
+import { brandHeader, brandFooter, listingCard, statusChip, agentOnlyBlock, listingThumb, removeButton, removedPill } from './common.js';
 import { deriveMetrics, marketSummary, hoaMonthly } from '../derive.js';
 import { fmtUSD, fmtNum, fmtPct, fmtRatio, displayAddress, cityStateZip } from '../format.js';
 import { resolveView } from '../property-mode.js';
@@ -124,10 +124,11 @@ export function compTable(doc, listings, ctx) {
   const cols = columnsFor(listings, view);
   const photos = listings.some((l) => l.photo);
   const sorted = sortListings(listings, ctx.sort);
+  const rm = !ctx.print && typeof ctx.onRemove === 'function'; // v2.16.3: ghost × per row (screen only)
   const thead = el(doc, 'thead', {}, el(doc, 'tr', {}, cols.map((c) => el(doc, 'th', {
     scope: 'col', dataset: { sort: c.key }, class: [`col-${c.key}`, ctx.sort?.key === c.key ? `sorted ${ctx.sort.dir || 'asc'}` : ''].filter(Boolean).join(' '),
     on: ctx.onSort ? { click: () => ctx.onSort(c.key) } : null, text: c.label,
-  }))));
+  })), rm ? el(doc, 'th', { scope: 'col', class: 'col-rm', 'aria-label': 'Remove' }) : null));
   const tbody = el(doc, 'tbody', {});
   for (const l of sorted) {
     const d = deriveMetrics(l);
@@ -158,11 +159,12 @@ export function compTable(doc, listings, ctx) {
       } else td.textContent = c.fmt ? c.fmt(v) : String(v ?? '—');
       tr.appendChild(td);
     }
+    if (rm) tr.appendChild(el(doc, 'td', { class: 'col-rm' }, removeButton(doc, l, ctx)));
     tbody.appendChild(tr);
     if (!ctx.print) {
       // Detail drawer row (opened by selecting the row)
       const drawer = el(doc, 'tr', { class: 'detail-row', dataset: { detailFor: l.uid }, hidden: ctx.selectedUid !== l.uid },
-        el(doc, 'td', { colspan: String(cols.length) }, listingCard(doc, l, { ...ctx, showFlags: true })));
+        el(doc, 'td', { colspan: String(cols.length + (rm ? 1 : 0)) }, listingCard(doc, l, { ...ctx, showFlags: true })));
       tbody.appendChild(drawer);
     } else if (ctx.mode === 'agent' && l.agent_only) {
       // In print, agent-only blocks follow their row inside the table (red block, Agent Mode only)
@@ -235,7 +237,8 @@ export function propertyCards(doc, listings, ctx) {
     el(doc, 'div', { class: 'prop-media' },
       listingThumb(doc, l, { cls: 'prop-photo' }),
       el(doc, 'span', { class: `prop-pin${n != null ? ' stop' : ''}`, 'aria-label': n != null ? `Stop ${n}` : `Listing ${l.index}`, text: String(n != null ? n : l.index) }),
-      statusChip(doc, l.status)),
+      statusChip(doc, l.status),
+      removeButton(doc, l, ctx, { cls: 'row-remove card-x' })),
     el(doc, 'div', { class: 'prop-body' },
       el(doc, 'div', { class: 'prop-price', text: fmtUSD(d.price_basis) }),
       el(doc, 'h3', { class: 'prop-addr', text: displayAddress(l.address) || '(no address)' }),
@@ -274,7 +277,7 @@ export function renderMultiListing(doc, report, ctx0) {
   if (tourOn && !ctx.print) {
     const byUid = new Map(report.listings.map((l) => [l.uid, l]));
     pane = cards ? propertyCards(doc, ctx.tour.order.map((u) => byUid.get(u)).filter(Boolean), { ...ctx, tourOn: true })
-      : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name }));
+      : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name, onRemove: ctx.onRemove, canRemove: ctx.canRemove }));
   } else {
     pane = cards ? propertyCards(doc, shown, ctx) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
   }
@@ -298,7 +301,7 @@ export function renderMultiListing(doc, report, ctx0) {
           el(doc, 'div', { class: 'section-eyebrow', text: tourOn ? 'Buyer tour' : 'The comparables' }),
           el(doc, 'h2', { class: 'section-title', text: tourOn ? 'Your tour, stop by stop' : 'Comparable properties' }),
           el(doc, 'div', { class: 'section-sub', text: count })),
-        toggle || ctx.toolbarExtra ? el(doc, 'div', { class: 'section-actions' }, toggle, ctx.toolbarExtra || null) : null),
+        toggle || ctx.toolbarExtra || removedPill(doc, ctx) ? el(doc, 'div', { class: 'section-actions' }, removedPill(doc, ctx), toggle, ctx.toolbarExtra || null) : null),
       legend && !printLegendOnMap ? el(doc, 'div', { class: 'report-toolbar' }, legend) : null,
       mapBand,
       pane,

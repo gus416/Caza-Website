@@ -16,7 +16,7 @@
  */
 import { displayTitle } from './report-title.js';
 import { isGeneratedCommentary } from './commentary.js';
-import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS, stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, mentionsPrivateRemarks } from './redact.js';
+import { maskText, structuralEvents, patternTargets, maskDeep, BRANDING_PASSTHROUGH_KEYS, stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, mentionsPrivateRemarks, isCompensationField, isBlankMaskedLabel, clientRegionalKey, MASK } from './redact.js';
 
 export const SCHEMA_VERSION = 2;
 export const ARCHETYPES = ['single_property', 'multi_listing', 'cma', 'market_stats'];
@@ -121,6 +121,9 @@ export function createReport(partial = {}) {
     ...(partial.sources ? { sources: arr(partial.sources).map(normalizeSource) } : {}),
     ...(partial.commentary ? { commentary: partial.commentary } : {}),
     ...(partial.tour ? { tour: partial.tour } : {}),
+    // v2.16.3 (agent side only; never projected): listings the agent removed, and where a promoted subject came from
+    ...(Array.isArray(partial.removed) && partial.removed.length ? { removed: partial.removed } : {}),
+    ...(Number.isInteger(partial.subject_pos) ? { subject_pos: partial.subject_pos } : {}),
   };
 }
 
@@ -401,7 +404,8 @@ function projectListingClient(l, tier2, overrides) {
     parking_total: n.parking_total, garage_spaces: n.garage_spaces,
     income: n.income ? clone(n.income) : null,
     carrying_costs: clone(n.carrying_costs),
-    regional_fields: n.regional_fields.filter((f) => f.client_visible).map((f) => ({ ...f })),
+    // v2.16.3: compensation fields (BAC, CBB, co-op comp, ...) are agent-only. Dropped here; a structural event follows.
+    regional_fields: n.regional_fields.filter((f) => f.client_visible && !isCompensationField(f)).map((f) => ({ ...f })),
     sale_terms: tier2.sale_terms && n.sale_terms ? { ...n.sale_terms } : null,
     // Private-remarks content never reaches client views (see redact.js PRIVATE_REMARKS_REF).
     public_remarks: stripPrivateRemarksText(n.public_remarks),
@@ -423,11 +427,23 @@ function projectListingClient(l, tier2, overrides) {
   };
   // Pattern pass over the projected public text (paths computed on the projected object).
   const events = structuralEvents(n);
+  for (const f of n.regional_fields) {
+    if (!f.client_visible || !isCompensationField(f)) continue;
+    const k = String(f.key || '').startsWith('custom:') ? clientRegionalKey(f) : f.key; // custom keys: no contact text in ids
+    events.push({
+      id: `${n.uid}|regional_fields.${k}|structural|0`, listing_uid: n.uid, field_path: `regional_fields.${k}`,
+      category: 'compensation', method: 'structural', action: 'removed', preview_masked: `Compensation ${MASK}`, overridden: false,
+    });
+  }
   for (const path of patternTargets(out)) {
     const res = maskText(getPath(out, path), { listing_uid: n.uid, field_path: path, overrides });
     setPath(out, path, res.text);
     events.push(...res.events);
   }
+  // A chip whose label masked down to nothing ("••••: 2%") carries no meaning for a client, only risk: drop it.
+  // Custom keys are slugs of the label taken before masking; rebuild them from the masked label so a key never carries
+  // what the label hid ("custom:owner-cell-714-555-1212" → "custom:owner-cell"). Client PDF, Excel and share agree.
+  out.regional_fields = out.regional_fields.filter((f) => !isBlankMaskedLabel(f.label)).map((f) => ({ ...f, key: clientRegionalKey(f) }));
   return { listing: out, events };
 }
 
@@ -450,7 +466,8 @@ export function toClientProjection(report) {
   // Display title: a stored file-name title ("gustavo-mls-test.pdf") is replaced by the derived market title.
   const titleMasked = maskText(str(displayTitle(report), 200) || 'MLS Report', { listing_uid: 'report', field_path: 'title', overrides });
   events.push(...titleMasked.events);
-  const cma = report.cma ? projectCma(report.cma, blocks.cma, tier2) : null;
+  const liveUids = new Set((report.listings || []).map((l) => l.uid));
+  const cma = report.cma ? projectCma(report.cma, blocks.cma, tier2, liveUids) : null;
   const commentary = projectCommentary(report.commentary, overrides, events);
   const uids = new Set(listings.map((l) => l.uid));
   return {
@@ -495,12 +512,13 @@ const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const priceTriple = (p, sources) => (p && typeof p === 'object' ? { low: finite(p.low), mid: finite(p.mid), high: finite(p.high), ...(sources ? { source: oneOf(p.source, sources, 'caza_computed') } : {}) } : null);
 
 /** CMA block allow-list (numbers, uids and enums only; prepared_for is Tier 2). */
-function projectCma(raw, masked, tier2) {
+function projectCma(raw, masked, tier2, liveUids = null) {
   const uidList = (v) => arr(v).filter((u) => typeof u === 'string').slice(0, 200);
   return {
     subject_uid: raw.subject_uid ?? null,
     suggested_price: priceTriple(masked.suggested_price ?? null, ['manual', 'printed', 'caza_computed']),
-    adjustments: masked.adjustments || [],
+    // Only adjustments for listings in the report: a removed listing's entry (kept agent-side for Restore) never projects.
+    adjustments: (masked.adjustments || []).filter((a) => !liveUids || (a && liveUids.has(a.comp_uid))),
     prepared_for: tier2.prepared_for ? (raw.prepared_for ?? null) : null,
     indicators: arr(raw.indicators).filter((x) => x && ['ppsf', 'ppu', 'cap', 'grm'].includes(x.basis)).slice(0, 4)
       .map((x) => ({ basis: x.basis, low: finite(x.low), mid: finite(x.mid), high: finite(x.high), n: int(x.n) ?? 0, weight: finite(x.weight) ?? 0 })),
@@ -648,7 +666,7 @@ export function fromSampleParsed(json, opts = {}) {
   return createReport({
     id: opts.id,
     created_at: opts.created_at,
-    title: opts.title || 'Santa Ana 92707 — Residential Income Comps',
+    title: opts.title || 'Santa Ana 92707: Residential Income Comps',
     archetype: listings.length === 1 ? 'single_property' : 'multi_listing',
     source: {
       file_name: json.source_file || 'sample.pdf', file_sha256: (String(json.source_file || '').match(/^[0-9a-f]{64}/) || [''])[0],

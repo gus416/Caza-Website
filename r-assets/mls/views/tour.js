@@ -7,7 +7,7 @@
  * Client notes are untrusted text: rendered with textContent only. DOM-safe: el()/textContent only.
  */
 import { el } from './dom.js';
-import { listingThumb, statusChip } from './common.js';
+import { listingThumb, statusChip, removeButton } from './common.js';
 import { deriveMetrics } from '../derive.js';
 import { fmtUSD, fmtNum, displayAddress, cityStateZip } from '../format.js';
 import { mapsLink } from '../tour.js';
@@ -43,7 +43,8 @@ function tourCard(doc, l, n, total, ctx) {
   const card = el(doc, 'li', { class: `tour-card${fb.choice ? ` fb-${fb.choice}` : ''}`, dataset: { uid: l.uid, stop: String(n) } },
     el(doc, 'div', { class: 'tour-media' },
       listingThumb(doc, l, { cls: 'tour-photo' }),
-      el(doc, 'span', { class: 'tour-stop', 'aria-label': `Stop ${n}`, text: String(n) })),
+      el(doc, 'span', { class: 'tour-stop', 'aria-label': `Stop ${n}`, text: String(n) }),
+      ctx.print ? null : removeButton(doc, l, ctx, { cls: 'row-remove card-x' })),
     el(doc, 'div', { class: 'tour-body' },
       el(doc, 'div', { class: 'tour-row' },
         el(doc, 'span', { class: 'tour-price', text: fmtUSD(d.price_basis) }),

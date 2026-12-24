@@ -9,6 +9,8 @@
  * which imports the helpers below. Nothing here ever returns a raw secret inside an event.
  */
 
+import { customKey } from './regional.js';
+
 export const MASK = '••••';
 
 /** Agent-only fields → redaction categories (structural, Tier 1). */
@@ -135,6 +137,147 @@ export const CATEGORY_LABELS = {
   lockbox: 'Lockbox / access codes', owner_contact: 'Owner contact', occupant_contact: 'Occupant contact',
   offer_instructions: 'Offer instructions', pattern_match: 'Contact info & occupancy notes',
 };
+
+/* ------------------------------------------------------------ v2.16.3: compensation regional fields */
+
+/**
+ * Compensation regional-field KEYS and LABELS (BAC, CBB, BBC, SOC, commission, co-op comp, "Co-op %", buyer/selling
+ * agent compensation, "Comp to buyer broker", ...). Tested on the key and on the label, each lowercased with `_ - . :`
+ * and whitespace collapsed to one space. A bare "comp" never matches (comp_count, comps_used), nor does "sac"
+ * (cul_de_sac). "Co-op fee" is NOT matched (a housing co-op's monthly fee is a real carrying cost).
+ * Copied verbatim into share-report/schema.ts; test/mls/v2163-share-comp.test.js compares the sources.
+ */
+export const COMP_KEY_RE = /\b(bac|cbb|bbc|soc|commissions?|compensation|co ?op(erating)? comp\w*|co ?op ?(%|pct|percent|split)|comp(ensation)? (to|for) (the )?(buyer'?s?|selling|co ?op|cooperating|sub)|(buyer'?s?|coop|cooperating|sub)( (agent|agency|broker|office))? comp\w*|(selling|listing) (agent|agency|broker|office) comp\w*)(?!\w)/;
+
+const COMP_LABEL_PATTERNS = PATTERNS.filter((p) => p.key === 'commission' || p.key === 'commission_pct').map((p) => p.re);
+
+export function normalizeFieldKey(key) {
+  return String(key ?? '').toLowerCase().replace(/[_\-.:\s]+/g, ' ').trim();
+}
+
+/**
+ * True for a regional field that carries buyer/co-op compensation. Such fields are agent-only: they are dropped from the
+ * client projection, the share payload and the share viewer, and only Agent Mode shows them.
+ * Label check uses String.prototype.search (the PATTERNS regexes are /g; .test() would carry lastIndex state).
+ */
+export function isCompensationField(f) {
+  if (!f || typeof f !== 'object') return false;
+  if (COMP_KEY_RE.test(normalizeFieldKey(f.key))) return true;
+  const label = typeof f.label === 'string' ? f.label : '';
+  if (label === '') return false;
+  return COMP_KEY_RE.test(normalizeFieldKey(label)) || COMP_LABEL_PATTERNS.some((re) => label.search(re) !== -1);
+}
+
+/** True when a regional field key carries pattern-matching text (as is, or with `- _ . :` read as spaces). */
+export function keyHasPattern(key) {
+  const k = typeof key === 'string' ? key : '';
+  if (k === '') return false;
+  const spaced = k.replace(/[-_.:]+/g, ' ');
+  return PATTERNS.some((p) => k.search(p.re) !== -1 || spaced.search(p.re) !== -1);
+}
+
+/**
+ * Client-safe regional field key (v2.16.3 fix). A custom key is `custom:` + a slug of the label taken BEFORE masking,
+ * so "Owner cell 714-555-1212" gave "custom:owner-cell-714-555-1212" while the label showed "Owner cell ••••". Custom
+ * keys are rebuilt from the label as given (the masked one in a client projection), so they carry nothing the label
+ * does not; any key that still matches a pattern becomes "custom:redacted". Registry keys ("ca.rent_control") are kept.
+ */
+export function clientRegionalKey(f) {
+  const raw = f && typeof f.key === 'string' ? f.key : '';
+  let key = raw.startsWith('custom:') || raw === '' ? customKey(f && f.label) : raw;
+  if (key === 'custom:') key = 'custom:unknown';
+  return keyHasPattern(key) ? 'custom:redacted' : key;
+}
+
+/** True when a label is nothing but MASK, spaces and punctuation (a chip like "••••: 2%" tells a client nothing). */
+export function isBlankMaskedLabel(label) {
+  if (typeof label !== 'string' || !label.includes(MASK)) return false;
+  return label.split(MASK).join('').replace(/[\s\p{P}\p{S}]/gu, '') === '';
+}
+
+/** Client-safe regional fields: never compensation, never a blank-masked label. */
+export function clientRegionalFields(fields) {
+  return (Array.isArray(fields) ? fields : []).filter((f) => f && !isCompensationField(f) && !isBlankMaskedLabel(f.label));
+}
+
+/* ------------------------------------------------------------ v2.16.3: human names for field paths */
+
+/** Field-path (numeric segments replaced by `*`) → human label, for the share check and the redaction drawer. */
+export const SHARE_FIELD_LABELS = Object.freeze({
+  title: 'Report title', mls_name: 'MLS name', report_type_label: 'Report type', 'commentary.bullets.*': 'Agent Notes',
+  'address.line1': 'Address', 'address.unit': 'Unit', public_remarks: 'Public remarks', 'feature_bullets.*': 'Highlights',
+  'attribution.listing_agent': 'Listing agent', 'attribution.listing_office': 'Listing office',
+  'attribution.buyer_agent': 'Buyer agent', 'attribution.buyer_office': 'Buyer office',
+  'regional_fields.*.label': 'Local field name', 'regional_fields.*.value': 'Local field', 'regional_fields.*.raw_text': 'Local field',
+  'carrying_costs.items.*.label_raw': 'Carrying cost', 'carrying_costs.items.*.note': 'Carrying cost note',
+  status_raw: 'Status', special_conditions: 'Special conditions', property_subtype_raw: 'Property type',
+  'income.utilities_notes': 'Utilities notes', 'income.expense_items.*.label': 'Expense item',
+  'sale_terms.concessions_notes': 'Concessions', 'sale_terms.buyer_financing': 'Buyer financing',
+  cma: 'Value range', market: 'Market notes', branding_overrides: 'Branding',
+});
+
+/** Pattern key → short words for "(phone)". */
+export const PATTERN_KIND_LABELS = Object.freeze({
+  access_code: 'access code', email: 'email', phone: 'phone', commission: 'compensation', commission_pct: 'compensation',
+  occupancy: 'occupancy note', showing: 'showing note',
+});
+
+/** Human label for a listing- or report-relative field path ("regional_fields.2.value" → "Local field"). */
+export function fieldLabelFor(fieldPath) {
+  const p = String(fieldPath || '').split('.').map((s) => (/^\d+$/.test(s) ? '*' : s)).join('.');
+  if (SHARE_FIELD_LABELS[p]) return SHARE_FIELD_LABELS[p];
+  const root = p.split('.')[0];
+  return SHARE_FIELD_LABELS[root] || 'Text';
+}
+
+/** Pattern key of a redaction event (ids are `uid|field_path|key|n`). */
+export function eventPatternKey(e) {
+  const parts = String(e?.id || '').split('|');
+  return parts.length >= 4 ? parts[parts.length - 2] : '';
+}
+
+/**
+ * Redaction drawer model (pure, no DOM). Structural removals collapse into one summary per category; pattern hits stay
+ * individual (they can be restored).
+ * @returns {{total:number, removed:number, masked:number, restored:number,
+ *   summaries:{category:string, label:string, listings:{uid,index,address}[], count:number, total:number, text:string}[],
+ *   items:{event:object, uid:string, index:number|null, address:string, fieldLabel:string, what:string, restored:boolean}[]}}
+ */
+export function groupRedactionEvents(events, listings) {
+  const ls = Array.isArray(listings) ? listings : [];
+  const byUid = new Map(ls.map((l) => [l.uid, l]));
+  const total = ls.length;
+  const addr = (l) => (l && l.address && l.address.line1) || '';
+  const summaries = new Map();
+  const items = [];
+  let removed = 0, masked = 0, restored = 0;
+  for (const e of events || []) {
+    if (e.method === 'structural') {
+      removed++;
+      let s = summaries.get(e.category);
+      if (!s) { s = { category: e.category, label: CATEGORY_LABELS[e.category] || e.category, seen: new Set(), listings: [] }; summaries.set(e.category, s); }
+      if (!s.seen.has(e.listing_uid)) {
+        s.seen.add(e.listing_uid);
+        const l = byUid.get(e.listing_uid);
+        s.listings.push({ uid: e.listing_uid, index: l ? l.index : null, address: addr(l) });
+      }
+      continue;
+    }
+    if (e.overridden) restored++; else masked++;
+    const l = e.listing_uid === 'report' ? null : byUid.get(e.listing_uid);
+    items.push({
+      event: e, uid: e.listing_uid, index: l ? l.index : null, address: addr(l), fieldLabel: fieldLabelFor(e.field_path),
+      what: e.preview_masked, restored: !!e.overridden, nth: Number(String(e.id).split('|').pop()) + 1 || 1,
+    });
+  }
+  const out = [...summaries.values()].map(({ seen: _s, ...s }) => {
+    s.listings.sort((a, b) => (a.index ?? 1e9) - (b.index ?? 1e9));
+    const count = s.listings.length;
+    const where = count === total && total > 1 ? `all ${total} listings` : total > 1 ? `${count} of ${total} listings` : `${count} listing${count === 1 ? '' : 's'}`;
+    return { ...s, count, total, text: `${s.label}: removed from ${where}` };
+  });
+  return { total: removed + masked + restored, removed, masked, restored, summaries: out, items };
+}
 
 /** Paths of public free-text fields that the pattern pass covers (SPEC §3.2). */
 export function patternTargets(listing) {

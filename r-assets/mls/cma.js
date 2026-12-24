@@ -176,6 +176,21 @@ export function computeCma(listings, opts = {}) {
   return out;
 }
 
+export const MANUAL_RANGE_MESSAGE = 'Please enter Low, Mid and High in order, from the lowest price to the highest.';
+
+/**
+ * Check a range the agent typed: every value present is a price above 0, and low <= mid <= high for the values given.
+ * @returns {string|null} a message for the agent, or null when the range is fine (or empty)
+ */
+export function validateManualRange(p) {
+  if (!p) return null;
+  const vals = [p.low, p.mid, p.high];
+  if (!vals.every((v) => v == null || (Number.isFinite(v) && v > 0))) return 'Please enter prices as numbers.';
+  const given = vals.filter((v) => v != null);
+  for (let i = 1; i < given.length; i++) if (given[i] < given[i - 1]) return MANUAL_RANGE_MESSAGE;
+  return null;
+}
+
 /** Suggested price with precedence manual → printed → caza_computed. */
 export function effectiveSuggested(cma, computed) {
   const ok = (p) => p && [p.low, p.mid, p.high].some(isNum);

@@ -10,6 +10,7 @@ import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
 import { attributionFooter } from '../regional.js';
 import { resolveView } from '../property-mode.js';
 import { GROUP_OF_STATUS } from '../status-style.js';
+import { clientRegionalFields, isCompensationField } from '../redact.js';
 
 /** Two-letter placeholder from the street name ("1813 Evergreen St" → "ES"). */
 export function addressInitials(addr) {
@@ -33,7 +34,29 @@ export function listingThumb(doc, l, { cls = 'thumb' } = {}) {
   return img;
 }
 
-export const AGENT_ONLY_TITLE = 'AGENT ONLY — do not distribute';
+/* ---------------------------------------------------------------- v2.16.3: remove listings (screen only) */
+
+/** "Remove from report" control (screen + handler only). */
+export function removeButton(doc, l, ctx, { cls = 'row-remove' } = {}) {
+  if (ctx.print || typeof ctx.onRemove !== 'function') return null;
+  const disabled = ctx.canRemove === false;
+  const addr = displayAddress(l.address) || 'this listing';
+  return el(doc, 'button', {
+    type: 'button', class: cls, dataset: { remove: l.uid }, disabled: disabled ? true : null,
+    title: disabled ? 'A report needs at least one listing' : 'Remove from report', 'aria-label': `Remove ${addr} from report`,
+    on: { click: (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (!disabled) ctx.onRemove(l.uid); }, keydown: (e) => { if (e && e.stopPropagation) e.stopPropagation(); } },
+  }, el(doc, 'span', { class: 'row-remove-x', 'aria-hidden': 'true', text: '×' }));
+}
+
+/** "2 removed · Restore" pill for section heads (screen only). */
+export function removedPill(doc, ctx) {
+  const n = ctx.removedCount || 0;
+  if (ctx.print || !n || typeof ctx.onShowRemoved !== 'function') return null;
+  return el(doc, 'button', { type: 'button', class: 'removed-pill', id: 'removed-pill', 'aria-haspopup': 'dialog', title: 'Listings you removed from this report', on: { click: (e) => ctx.onShowRemoved(e && e.currentTarget) } },
+    el(doc, 'span', { class: 'removed-pill-n', text: `${n} removed` }), el(doc, 'span', { class: 'removed-pill-sep', 'aria-hidden': 'true', text: '·' }), el(doc, 'span', { class: 'removed-pill-a', text: 'Restore' }));
+}
+
+export const AGENT_ONLY_TITLE = 'AGENT ONLY: do not distribute';
 
 export function statusChip(doc, status) {
   return el(doc, 'span', { class: `chip status-${status}`, text: statusLabel(status) });
@@ -49,7 +72,7 @@ export function agentTitleLine(b, agentTitle) {
 
 function reportEyebrow(report, ctx) {
   const pm = ctx.view && ctx.view.propertyMode === 'sfr' ? 'Residential' : ctx.view && ctx.view.propertyMode === 'multifamily' ? 'Multifamily' : '';
-  const kind = report.archetype === 'single_property' ? 'Property Brief' : 'Comparable Market Report';
+  const kind = { single_property: 'Property Brief', cma: 'Comparative Market Analysis', market_stats: 'Market Statistics' }[report.archetype] || 'Comparable Market Report';
   return [pm, kind].filter(Boolean).join(' · ');
 }
 
@@ -88,7 +111,7 @@ export function brandHeader(doc, report, ctx) {
       el(doc, 'div', { class: 'report-eyebrow', text: reportEyebrow(report, ctx) }),
       el(doc, 'h1', { class: 'report-title', text: report.title }),
       el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate(localDateISO(ctx.compiledDate || report.created_at || undefined))}`].filter(Boolean).join(' · ') })),
-    ctx.mode === 'agent' ? el(doc, 'div', { class: 'mode-banner agent', text: 'AGENT MODE — contains agent-only information. Do not send to clients.' }) : null);
+    ctx.mode === 'agent' ? el(doc, 'div', { class: 'mode-banner agent', text: 'AGENT MODE: contains agent-only information. Do not send to clients.' }) : null);
 }
 
 /**
@@ -194,13 +217,16 @@ export function carryingCostsCard(doc, l) {
 }
 
 export function regionalChips(doc, l, { mode } = {}) {
-  const fields = (l.regional_fields || []).filter((f) => mode === 'agent' || f.client_visible);
+  const agent = mode === 'agent';
+  // Client views never show compensation fields or a blank-masked label (v2.16.3), and never expose the raw key.
+  const fields = agent ? (l.regional_fields || []) : clientRegionalFields(l.regional_fields).filter((f) => f.client_visible);
   if (!fields.length) return null;
   return el(doc, 'div', { class: 'regional-chips' }, fields.map((f) => {
     const v = typeof f.value === 'boolean' ? (f.value ? 'Yes' : 'No') : f.value == null ? '' : String(f.value);
-    return el(doc, 'span', { class: `chip regional sev-${f.severity}${f.client_visible ? '' : ' hidden-client'}`, title: f.key },
+    const notShared = !f.client_visible || (agent && isCompensationField(f));
+    return el(doc, 'span', { class: `chip regional sev-${f.severity}${notShared ? ' hidden-client' : ''}`, ...(agent ? { title: notShared ? `${f.key} (agent only, not in client copies)` : f.key } : {}) },
       el(doc, 'strong', { text: f.label }), f.value_type === 'text' && v.length > 60 ? null : (v ? `: ${v}` : ''),
-      f.value_type === 'text' && v.length > 60 ? el(doc, 'span', { class: 'chip-note', text: ` — ${v}` }) : null);
+      f.value_type === 'text' && v.length > 60 ? el(doc, 'span', { class: 'chip-note', text: `: ${v}` }) : null);
   }));
 }
 
@@ -240,6 +266,17 @@ export function flagsList(doc, l) {
   return el(doc, 'ul', { class: 'flags' }, flags.map((f) => el(doc, 'li', { class: 'flag verify', dataset: { code: f.code }, text: f.message })));
 }
 
+/** Quiet actions on the expanded detail card (compiler only): Use as subject · Remove from report. */
+function cardActions(doc, l, ctx) {
+  if (ctx.print || l.role === 'subject') return null;
+  const promote = typeof ctx.onPromote === 'function';
+  const remove = typeof ctx.onRemove === 'function' && ctx.canRemove !== false;
+  if (!promote && !remove) return null;
+  return el(doc, 'div', { class: 'card-actions' },
+    promote ? el(doc, 'button', { type: 'button', class: 'btn text small-btn card-promote', dataset: { promote: l.uid }, title: 'Price this property from the other listings (CMA)', text: 'Use as subject', on: { click: (e) => { if (e && e.stopPropagation) e.stopPropagation(); ctx.onPromote(l.uid); } } }) : null,
+    remove ? el(doc, 'button', { type: 'button', class: 'btn text small-btn card-remove', dataset: { remove: l.uid }, 'aria-label': `Remove ${displayAddress(l.address) || 'this listing'} from report`, text: 'Remove from report', on: { click: (e) => { if (e && e.stopPropagation) e.stopPropagation(); ctx.onRemove(l.uid); } } }) : null);
+}
+
 /** Full listing card: used by single-property view, multi-listing drawer and print appendix. */
 export function listingCard(doc, l, ctx) {
   const view = ctx.view || resolveView({ listings: [l] });
@@ -252,6 +289,7 @@ export function listingCard(doc, l, ctx) {
         el(doc, 'div', { class: 'city', text: cityStateZip(l.address) }),
         el(doc, 'div', { class: 'meta' }, statusChip(doc, l.status), ` ${propertyTypeLabel(l.property_type)}`, l.listing_id ? ' · ' : '', l.listing_id ? el(doc, 'span', { class: 'mls-id', text: `MLS # ${l.listing_id}` }) : null)),
       el(doc, 'div', { class: 'hero-price', text: fmtUSD(deriveMetrics(l).price_basis) })),
+    cardActions(doc, l, ctx),
     specStrip(doc, l, view),
     priceBlock(doc, l, view),
     ctx.showFlags ? flagsList(doc, l) : null,

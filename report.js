@@ -10,8 +10,7 @@
  */
 import { MLS_CONFIG } from './r-assets/mls/config.js';
 import { fromSharePayload, brandingFromShare } from './r-assets/mls/share-payload.js';
-import { renderMultiListing } from './r-assets/mls/views/multi-listing.js';
-import { renderSingleProperty } from './r-assets/mls/views/single-property.js';
+import { renderReportView } from './r-assets/mls/views/index.js';
 import { el, clear } from './r-assets/mls/views/dom.js';
 import { resolveTheme } from './r-assets/mls/themes.js';
 import { statusPalette, legendItems, statusGroup } from './r-assets/mls/status-style.js';
@@ -122,8 +121,10 @@ function render() {
     selectedUid: state.selected,
     onRowClick: (uid) => { select(uid, false); track('listing_click', uid); },
     onRowHover: (uid) => state.map && state.map.highlight(uid),
+    sharedView: true, // read-only: no remove / adjust / edit handlers; CMA hides per-comp adjustments it cannot show
   };
-  const node = rep.archetype === 'single_property' ? renderSingleProperty(document, rep, ctx) : renderMultiListing(document, rep, ctx);
+  // v2.16.3: one resolver for every view (Multi-Listing, Single Property, CMA, Market Stats). Market Stats has no map.
+  const node = renderReportView(document, rep, ctx);
   clear($app).appendChild(node);
   const slot = node.querySelector('.map-slot');
   if (slot) {
