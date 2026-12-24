@@ -28,11 +28,49 @@ export function pathLength(list) {
   return t;
 }
 
-/** Listings eligible for the tour (active/coming soon + explicitly included extra uids, e.g. a pending). */
-export function tourEligible(listings, include = []) {
+/** Every listing that could be a stop, before the 25-stop cap (index order). */
+function tourCandidates(listings, include = []) {
   const inc = new Set(include || []);
-  return (listings || []).filter((l) => l.role !== 'subject' && (TOUR_STATUSES.includes(l.status) || inc.has(l.uid)))
-    .sort((a, b) => a.index - b.index).slice(0, MAX_TOUR_STOPS);
+  return (listings || []).filter((l) => l && l.role !== 'subject' && (TOUR_STATUSES.includes(l.status) || inc.has(l.uid)))
+    .sort((a, b) => a.index - b.index);
+}
+
+/**
+ * Listings eligible for the tour (active/coming soon + explicitly included extra uids, e.g. a pending), at most
+ * MAX_TOUR_STOPS. v2.16.6 (plan 3.6): listings the broker included take slots first, so a pending added to a long
+ * tour is never cut by the cap. The result stays in index order.
+ */
+export function tourEligible(listings, include = []) {
+  const all = tourCandidates(listings, include);
+  if (all.length <= MAX_TOUR_STOPS) return all;
+  const inc = new Set(include || []);
+  const picked = new Set([...all.filter((l) => inc.has(l.uid)), ...all.filter((l) => !inc.has(l.uid))].slice(0, MAX_TOUR_STOPS));
+  return all.filter((l) => picked.has(l)); // index order
+}
+
+/** v2.16.6 (B11): {shown, total} stop counts, so the agent can be told when the cap left listings out. */
+export function tourCapInfo(listings, include = []) {
+  const total = tourCandidates(listings, include).length;
+  return { shown: Math.min(total, MAX_TOUR_STOPS), total, capped: total > MAX_TOUR_STOPS };
+}
+
+/** Agent-only notice when the cap applies (plan 3.6), else ''. */
+export function tourCapNotice(listings, include = []) {
+  const { shown, total, capped } = tourCapInfo(listings, include);
+  return capped ? `Tour shows ${shown} of ${total} active listings. Remove some to choose which.` : '';
+}
+
+/**
+ * v2.16.6 (B10): an automatic title that counts listings ("Santa Ana 92707: 20 listings") counts the stops on a
+ * Buyer Tour ("Santa Ana 92707: 6 stops"). A title the agent typed is kept as is. v2.16.6: the legacy auto title of
+ * older saved reports ("Santa Ana 92707 — 20 listings") counts stops too.
+ */
+const AUTO_COUNT_TITLE = /^(.*\S)(?::|\s+—)\s+\d+\s+listings?$/;
+export function tourTitle(title, stops) {
+  const t = String(title == null ? '' : title);
+  const m = AUTO_COUNT_TITLE.exec(t.trim());
+  if (!m || !Number.isInteger(stops) || stops < 1) return t;
+  return `${m[1]}: ${stops} stop${stops === 1 ? '' : 's'}`;
 }
 
 /** Nearest-neighbour + 2-opt. Returns uids. */
@@ -99,9 +137,9 @@ export function stopNumber(tour, uid) {
   return i >= 0 ? i + 1 : null;
 }
 
-/** Plain Google Maps directions link (no fetch, no API key). */
+/** Plain Google Maps directions link (no fetch, no API key). '' when there is nothing to navigate to (B20). */
 export function mapsLink(l) {
   const a = l && l.address ? l.address : {};
-  const dest = hasGeo(l) ? `${l.geo.lat.toFixed(6)},${l.geo.lng.toFixed(6)}` : [a.line1, a.unit ? `#${a.unit}` : '', a.city, a.state, a.zip].filter(Boolean).join(' ');
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+  const dest = hasGeo(l) ? `${l.geo.lat.toFixed(6)},${l.geo.lng.toFixed(6)}` : (a.line1 ? [a.line1, a.unit ? `#${a.unit}` : '', a.city, a.state, a.zip].filter(Boolean).join(' ') : '');
+  return dest ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}` : '';
 }

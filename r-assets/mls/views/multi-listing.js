@@ -6,7 +6,7 @@
  */
 import { el } from './dom.js';
 import { brandHeader, brandFooter, listingCard, statusChip, agentOnlyBlock, listingThumb, removeButton, removedPill } from './common.js';
-import { deriveMetrics, marketSummary, hoaMonthly } from '../derive.js';
+import { deriveMetrics, marketSummary, hoaMonthly, leasedNote, isLeased } from '../derive.js';
 import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtBaths, displayAddress, cityStateZip } from '../format.js';
 import { fmtShortUSD } from '../market-stats.js';
 import { resolveView } from '../property-mode.js';
@@ -169,7 +169,8 @@ export function compTable(doc, listings, ctx) {
         const box = photos ? el(doc, 'div', { class: 'addr-text' }) : td;
         box.appendChild(el(doc, 'div', { class: 'addr', text: v || '(no address)' }));
         box.appendChild(el(doc, 'div', { class: 'addr-sub', text: cityStateZip(l.address) }));
-        if (!ctx.print && ctx.dupUids && ctx.dupUids.has(l.uid)) box.appendChild(el(doc, 'span', { class: 'dup-chip', title: 'Possible duplicate: same address as another listing with a different MLS number. Review it in the notice above.', text: 'Duplicate?' }));
+        if (!ctx.print && ctx.sameMlsUids && ctx.sameMlsUids.has(l.uid)) box.appendChild(el(doc, 'span', { class: 'dup-chip', title: 'Same MLS number, different address. Review it in the notice above.', text: 'Same MLS #' }));
+        else if (!ctx.print && ctx.dupUids && ctx.dupUids.has(l.uid)) box.appendChild(el(doc, 'span', { class: 'dup-chip', title: 'Possible duplicate: same address as another listing with a different MLS number. Review it in the notice above.', text: 'Duplicate?' }));
         // "Locate" is a broker action: only offered where a handler exists (compiler), never in the client share viewer.
         if (!l.geo && !ctx.print && ctx.onLocate) box.appendChild(el(doc, 'button', { type: 'button', class: 'locate-btn', dataset: { locate: l.uid }, text: 'Locate', on: { click: (e) => { e.stopPropagation?.(); ctx.onLocate(l.uid); } } }));
         if (photos) td.appendChild(el(doc, 'div', { class: 'addr-wrap' }, listingThumb(doc, l, { cls: 'thumb' }), box));
@@ -319,6 +320,9 @@ export function renderMultiListing(doc, report, ctx0) {
     brandHeader(doc, report, ctx),
     blocks.take,
     tourOn ? kpiBar(doc, stops, ctx.view, { tour: true }) : kpiBar(doc, filtered, ctx.view), // KPIs follow the status filter (visible listings only)
+    // v2.16.6: leased rents are not sale prices; say so when the tiles leave them out.
+    !tourOn && leasedNote(filtered.filter((l) => l.role !== 'subject' && isLeased(l)).length)
+      ? el(doc, 'p', { class: 'stats-method kpi-leased-note', text: leasedNote(filtered.filter((l) => l.role !== 'subject' && isLeased(l)).length) }) : null,
     blocks.cma,
     listings.length > 500 ? el(doc, 'div', { class: 'notice', text: `Showing the first 500 of ${listings.length} listings. The Excel export includes all of them.` }) : null,
     el(doc, 'section', { class: 'listings-section' },

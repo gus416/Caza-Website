@@ -11,6 +11,7 @@
 import { MLS_CONFIG } from './r-assets/mls/config.js';
 import { fromSharePayload, brandingFromShare } from './r-assets/mls/share-payload.js';
 import { renderReportView } from './r-assets/mls/views/index.js';
+import { singlePropertyListing } from './r-assets/mls/views/single-property.js';
 import { el, clear } from './r-assets/mls/views/dom.js';
 import { resolveTheme } from './r-assets/mls/themes.js';
 import { statusPalette, legendItems, statusGroup } from './r-assets/mls/status-style.js';
@@ -85,15 +86,53 @@ function track(kind, uid) {
   api({ action: 'event', slug: state.slug, kind, ...(uid ? { listing_uid: uid } : {}) }).catch(() => {});
 }
 
+/**
+ * v2.16.6: a rating or note the server did not accept is kept on this device (per link and listing) until a save
+ * succeeds, so a failed save, a reload or going offline never loses what the client typed. Drafts are sent again
+ * on the next load and when the browser comes back online.
+ */
+const DRAFT_KEY = 'caza_r_drafts';
+function readDrafts() {
+  try { const all = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}'); return all && typeof all === 'object' ? all : {}; } catch { return {}; }
+}
+function writeDraft(uid, fb) {
+  try {
+    const all = readDrafts();
+    const mine = all[state.slug] && typeof all[state.slug] === 'object' ? all[state.slug] : {};
+    if (fb) mine[uid] = { choice: fb.choice || null, note: String(fb.note || '').slice(0, 280) }; else delete mine[uid];
+    if (Object.keys(mine).length) all[state.slug] = mine; else delete all[state.slug];
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(all));
+  } catch { /* storage off: the note stays in the open page */ }
+}
+function myDrafts() {
+  const d = readDrafts()[state.slug];
+  return d && typeof d === 'object' ? d : {};
+}
+
+const saveSeq = {};
 async function saveFeedback(uid, { choice, note }, statusNode) {
   const ck = clientKey();
-  if (!ck) { if (statusNode) statusNode.textContent = 'Saving needs browser storage turned on.'; return; }
+  if (!ck) { if (statusNode) { statusNode.textContent = 'Not saved. Saving needs browser storage turned on.'; statusNode.classList.add('not-saved'); } return; }
   state.feedback[uid] = { choice, note };
-  if (statusNode) statusNode.textContent = 'Saving…';
+  writeDraft(uid, { choice, note }); // cleared once the server has it
+  const seq = (saveSeq[uid] = (saveSeq[uid] || 0) + 1);
+  if (statusNode) { statusNode.textContent = 'Saving…'; statusNode.classList.remove('not-saved'); }
+  let text;
   try {
     const r = await api({ action: 'feedback', slug: state.slug, client_key: ck, listing_uid: uid, choice: choice || null, note: String(note || '').slice(0, 280) });
-    if (statusNode) statusNode.textContent = r.status === 200 ? 'Saved' : r.status === 410 ? 'This link has expired.' : 'Couldn’t save. Try again.';
-  } catch { if (statusNode) statusNode.textContent = 'Couldn’t save (offline?).'; }
+    if (r.status === 200) { if (seq === saveSeq[uid]) writeDraft(uid, null); text = 'Saved'; }
+    else text = r.status === 410 ? 'Not saved. This link has expired.' : 'Not saved. Your note is kept here; try again in a moment.';
+  } catch { text = 'Not saved. You seem to be offline; your note is kept here.'; }
+  // An older reply never overwrites the status of a newer save.
+  if (statusNode && seq === saveSeq[uid]) { statusNode.textContent = text; statusNode.classList.toggle('not-saved', text !== 'Saved'); }
+}
+
+/** Send drafts left by a failed save (next load, or back online). Quiet: the boxes already show them. */
+function resendDrafts() {
+  for (const [uid, fb] of Object.entries(myDrafts())) {
+    if (!state.report || !state.report.listings.some((l) => l.uid === uid)) { writeDraft(uid, null); continue; }
+    saveFeedback(uid, fb, null);
+  }
 }
 
 function applyTheme() {
@@ -148,7 +187,9 @@ function render() {
   if (slot) {
     const subject = rep.listings.find((l) => l.role === 'subject');
     let ls = rep.listings;
-    if (tourMode) ls = ls.filter((l) => l.role === 'subject' || rep.tour.order.includes(l.uid));
+    // v2.16.6 (B14): Single Property maps only the property it shows.
+    if (rep.archetype === 'single_property') ls = [singlePropertyListing(rep)].filter(Boolean);
+    else if (tourMode) ls = ls.filter((l) => l.role === 'subject' || rep.tour.order.includes(l.uid));
     else if (state.filter.size) ls = ls.filter((l) => l.role === 'subject' || state.filter.has(statusGroup(l)));
     const ml = globalThis.maplibregl || null;
     if (ml && typeof ml.setWorkerUrl === 'function') ml.setWorkerUrl('/r-assets/vendor/maplibre-gl-csp-worker.js');
@@ -224,9 +265,14 @@ async function boot() {
   state.report = fromSharePayload(res.body.payload, urls);
   state.branding = brandingFromShare(res.body.branding, urls);
   for (const f of res.body.feedback || []) if (f && typeof f.listing_uid === 'string') state.feedback[f.listing_uid] = { choice: f.choice || null, note: typeof f.note === 'string' ? f.note : '' };
+  // v2.16.6: what the client typed but could not save wins over the older saved copy.
+  for (const [uid, fb] of Object.entries(myDrafts())) if (fb && typeof fb === 'object') state.feedback[uid] = { choice: fb.choice || null, note: typeof fb.note === 'string' ? fb.note : '' };
   document.title = `${state.report.title} · ${state.branding.name || 'Client report'}`;
   if (res.body.expires_at) state.expiry = `Link valid until ${new Date(res.body.expires_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}`;
   render();
+  if (hasTourLink()) { resendDrafts(); if (typeof globalThis.addEventListener === 'function') globalThis.addEventListener('online', resendDrafts); }
 }
+
+const hasTourLink = () => !!(state.report && state.report.view_prefs.tour_mode && state.report.tour);
 
 boot();

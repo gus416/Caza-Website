@@ -14,7 +14,7 @@
  *                indicators that exist. Every indicator row is returned so the broker sees the spread.
  *  Precedence for the suggested price: manual (broker typed over it) → printed (from the MLS CMA) → caza_computed.
  */
-import { deriveMetrics, unitsOf } from './derive.js';
+import { deriveMetrics, unitsOf, noiForMath } from './derive.js';
 import { classifyListing, detectPropertyMode } from './property-mode.js';
 import { fmtUSD, fmtPct } from './format.js';
 
@@ -93,27 +93,8 @@ function noteFor(list) {
 const pos = (v) => (isNum(v) && v > 0 ? v : null);
 const isMlsListing = (l) => !!l && (l.origin == null || l.origin === 'mls');
 
-/**
- * NOI the cap rate math uses for one listing (v2.16.4). An NOI of 0 or less means "not reported". When an MLS listing
- * prints an NOI at or above its gross income while positive expenses are given, the printed NOI is gross income (an
- * MLS entry slip), so the math uses gross minus expenses; the listing's own displayed data is never rewritten.
- * @param {object} l listing
- * @param {{derive?:boolean, agentTyped?:boolean}} [o] derive: gross minus expenses when no NOI is reported (subject only);
- *        agentTyped: an NOI the agent typed is used as is.
- * @returns {{noi:number|null, how:'reported'|'corrected'|'derived'|null}}
- */
-export function noiForMath(l, o = {}) {
-  const inc = (l && l.income) || {};
-  const gross = pos(inc.goi) ?? pos(inc.gsi);
-  const exp = pos(inc.op_exp);
-  const parts = gross != null && exp != null && gross - exp > 0 ? gross - exp : null;
-  const noi = pos(inc.noi);
-  if (noi != null) {
-    if (!o.agentTyped && isMlsListing(l) && gross != null && exp != null && noi >= gross) return { noi: parts, how: parts != null ? 'corrected' : null };
-    return { noi, how: 'reported' };
-  }
-  return o.derive && parts != null ? { noi: parts, how: 'derived' } : { noi: null, how: null };
-}
+/** v2.16.6: noiForMath lives in derive.js (every surface uses it); re-exported here for existing imports. */
+export { noiForMath };
 
 /** Subject facts used by the math. */
 export function subjectFacts(subject, prefs = null) {
