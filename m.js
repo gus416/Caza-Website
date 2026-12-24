@@ -17,9 +17,11 @@
     }
   }
   var links = document.querySelectorAll('a[href*="chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk"]');
+  var ctas = []; // the page's own "Send it to my computer" buttons (not the header one)
   for (var i = 0; i < links.length; i++) {
     var a = links[i];
     if (a.closest('.foot-nav')) continue;
+    if (!a.closest('.top')) ctas.push(a);
     a.href = mail;
     a.removeAttribute('target');
     a.textContent = a.closest('.top') ? 'Get the link' : 'Send it to my computer';
@@ -43,16 +45,31 @@
     document.body.classList.add('has-mbar');
     // Guides: the bar comes in after a short scroll (200px, was 520px) so a reader who wants Caza sees the
     // handoff early. It stays hidden while the in-page install card is on screen, so the two never stack.
+    // On every page it also stays hidden while one of the page's own send buttons is on screen (the hero,
+    // the free plan on /pricing, the closing band) and once the footer comes into view, so it never covers them.
     var isGuide = /^\/guides\//.test(location.pathname);
-    function onScroll() {
+    var foot = document.querySelector('.foot');
+    var ticking = false;
+    function inView(el) {
+      var r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight && (r.width > 0 || r.height > 0);
+    }
+    function update() {
+      ticking = false;
       var y = window.scrollY || 0;
-      var nearEnd = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 160);
+      var nearEnd = foot ? foot.getBoundingClientRect().top < window.innerHeight
+                         : (window.innerHeight + y) >= (document.documentElement.scrollHeight - 160);
       var card = isGuide ? document.querySelector('.early-cta') : null;
-      var r = card ? card.getBoundingClientRect() : null;
-      var cardInView = !!r && r.bottom > 0 && r.top < window.innerHeight;
-      bar.classList.toggle('show', y > (isGuide ? 200 : 520) && !nearEnd && !cardInView);
+      var cardInView = !!card && inView(card);
+      var ctaInView = false;
+      for (var j = 0; j < ctas.length && !ctaInView; j++) ctaInView = inView(ctas[j]);
+      bar.classList.toggle('show', y > (isGuide ? 200 : 520) && !nearEnd && !cardInView && !ctaInView);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   }
 })();

@@ -60,6 +60,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .link-light:hover,.navy a:not(.btn):hover,.hero a:not(.btn):hover{color:var(--orange)}
 .arrow::after{content:"\2192";display:inline-block;margin-left:6px;transition:transform .15s ease}
 .arrow:hover::after{transform:translateX(3px)}
+/* When an arrow link wraps, balance its lines so the arrow never sits alone on the last line
+   (only takes effect where the link is block-level, e.g. a flex item) */
+.arrow{text-wrap:balance}
 
 /* Header: a floating navy pill */
 .top{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
@@ -135,7 +138,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .hero-cta .link{font-weight:500;text-decoration-color:rgba(255,255,255,.4)}
 .hero-fine{margin-top:28px;padding-top:18px;border-top:1px solid var(--on-navy-rule);font-size:.875rem;color:var(--on-navy);max-width:44ch}
 .hero-fine b{color:#fff;font-weight:600}
-.hero-art{grid-column:6/span 7;position:relative;height:580px;margin:0}
+.hero-art{grid-column:6/span 7;position:relative;height:580px;margin:0;container-type:inline-size}
 .hero-art figcaption{position:absolute;left:0;right:0;bottom:-6px;font-size:.8125rem;color:var(--on-navy)}
 
 /* The raw MLS sheet (code-native, fictional sample data) */
@@ -169,6 +172,61 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .art-tag.t2 i{background:var(--orange);color:var(--navy)}
 .hero-art .bars-note{position:absolute;left:0;bottom:0;max-width:34%;font-size:.8125rem;line-height:1.45;color:var(--on-navy)}
 .hero-art .bars-note b{color:#fff;font-weight:600}
+/* Zillow side of the hero: the Caza listing panel and the Sales comps drawer for one sample listing,
+   rendered from the extension's own markup and styles. Side by side from 1100px, stacked below that.
+   Both images are painted on the hero navy (#0D1430), so they need no card background or shadow. */
+.hero-zillow{margin:0}
+.hero-zillow picture{display:block}
+.hero-zillow img{display:block;width:100%}
+.art-tag.t3 i{background:var(--orange);color:var(--navy)}
+@media (min-width:860px){
+  .hero h1{max-width:none;font-size:clamp(2.75rem,1.6rem + 1.9vw,3.25rem)}
+}
+.art-tag.t3{display:none}
+/* Desktop: three columns. Copy | the MLS pair stacked (agent sheet over the report) | the Zillow
+   composite (listing panel beside the comps drawer). The hero wrap is wider than the site wrap here. */
+@media (min-width:1100px){
+  .hero{--hg:clamp(24px,2vw,40px);--h1:clamp(2.75rem,1.6rem + 1.9vw,3.25rem);--cw:calc(var(--h1)*7.95);--cg:clamp(32px,2.6vw,44px)}
+  .hero .wrap{max-width:1560px;padding-left:var(--hg);padding-right:var(--hg)}
+  .hero .g12{grid-template-columns:var(--cw) minmax(0,1fr);column-gap:var(--cg);min-height:0}
+  .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:1}
+  .hero-art{height:auto;container-type:normal;display:grid}
+  .art-tag.t3{display:flex}
+  .hero-art figcaption.bars-note{position:static;max-width:none}
+}
+/* 1100 to 1399: two rows. Row 1 is the copy beside the MLS pair (as before); row 2 puts the Zillow
+   composite near its native size in the art column, with its tag and the caption in the copy column. */
+@media (min-width:1100px) and (max-width:1399px){
+  .hero{padding:112px 0 56px}
+  .hero .g12{grid-template-rows:minmax(480px,auto) auto}
+  .hero-art{grid-column:1/-1;grid-row:1/span 2;grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .sheet,.hero-report,.art-tag.t1,.art-tag.t2{grid-column:2;grid-row:1}
+  .sheet{align-self:start}
+  .art-tag.t1,.art-tag.t2{align-self:start}
+  .hero-report{top:88px;align-self:start}
+  .art-tag.t2{top:54px}
+  .hero-zillow{grid-column:2;grid-row:2;margin-top:40px;max-width:774px}
+  .art-tag.t3{grid-column:1;grid-row:2;position:static;align-self:start;justify-self:start;margin-top:44px}
+  .hero-art figcaption.bars-note{grid-column:1;grid-row:2;align-self:start;margin-top:84px;max-width:36ch}
+}
+/* 1400 and up: three columns, copy | the MLS pair stacked | the Zillow composite */
+@media (min-width:1400px){
+  .hero{padding:112px 0 56px;--mls:312px}
+  .hero-art{grid-column:2;grid-template-columns:var(--mls) minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"t1 t3" "sh zl" "t2 zl" "rp zl";column-gap:24px;align-items:start}
+  .art-tag{position:static}
+  .art-tag.t1{grid-area:t1;margin:0 0 10px 2px;justify-self:start}
+  .art-tag.t2{grid-area:t2;margin:20px 0 10px 2px;justify-self:start}
+  .art-tag.t3{grid-area:t3;margin:0 0 10px 2px;justify-self:start}
+  /* the sheet is shortened here (no public remarks) so the pair fits the hero height */
+  .sheet{grid-area:sh;position:relative;top:auto;left:auto;width:auto;max-width:none;transform:rotate(-1.4deg);transform-origin:50% 50%}
+  .sheet .sh-h:not(.sh-agent),.sheet .sh-p{display:none}
+  .sh-top span{overflow:hidden;text-overflow:ellipsis}
+  .hero-report{grid-area:rp;position:relative;top:auto;right:auto;width:100%;max-width:none}
+  .hero-zillow{grid-area:zl}
+  /* the caption sits right under the Zillow image: a percentage margin resolves against the column width,
+     and the image is 647/774 of that width tall */
+  .hero-art figcaption.bars-note{grid-area:zl;margin-top:calc(83.6% + 16px)}
+}
 @media (prefers-reduced-motion:no-preference){
   .js .sheet:not(.go) .bar{transform:scaleX(0)}
   .sheet .bar{transition:transform 420ms var(--ease);transition-delay:calc(var(--i,0)*120ms)}
@@ -189,6 +247,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .mls-steps .frame div:has(.fade-x,.fade-r){background:#fff}
 .mls-steps .frame .fade-x{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .mls-steps .frame .fade-r{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.mls-steps .frame picture{display:block;height:100%}
 
 /* CMA and Market Stats */
 .cma-a{align-items:center}
@@ -631,7 +690,12 @@ main:has(.post-page) .page-head,main:has(.post.ex) .page-head,main:has(.doc) .pa
 .m-bar.show{transform:none}
 .m-bar>*{min-width:0}
 .m-bar .btn{background:var(--orange);color:var(--navy);font-size:.9375rem;padding:10px 16px;min-height:44px;flex-shrink:0}
-body.has-mbar .foot{padding-bottom:96px}
+/* Small phones: one compact row (about 60px), text at most two lines. The bar hides itself while the page's
+   own "Send it to my computer" button or the footer is on screen (m.js), so it never covers either. */
+@media (max-width:479px){
+  .m-bar{gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)) 16px;font-size:.8125rem;line-height:1.25}
+  .m-bar .btn{font-size:.875rem;padding:8px 14px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}
@@ -647,11 +711,9 @@ body.has-mbar .foot{padding-bottom:96px}
 @media (max-width:1099px){
   .hero-copy{grid-column:1/span 6}
   .hero-art{grid-column:7/span 6}
-  .hero-art{height:520px}
   .sheet{width:max(74%,350px);top:36px}
   .hero-report{width:64%;top:170px}
   .art-tag.t2{top:136px}
-  .hero-art .bars-note{max-width:100%;bottom:0}
   .cma-media{grid-column:1/-1;max-width:760px}
   .range{right:0}
   .cma-copy{grid-column:1/-1;margin-top:40px;max-width:62ch}
@@ -668,6 +730,25 @@ body.has-mbar .foot{padding-bottom:96px}
   .renters-right ul{grid-template-columns:1fr}
   .tile-c .plate-in img{left:50%;right:auto;width:min(calc(100% - 56px),660px);transform:translate(-50%,-50%)}
   .plan-free{grid-column:1/span 6}.plan-pro{grid-column:7/span 6}
+}
+/* Small laptops and tablets in landscape: the same clean stack as phones (Agent Only block, report, Zillow
+   panel), inside the right-hand column */
+@media (min-width:860px) and (max-width:1099px){
+  .hero-art{height:auto}
+  .art-tag{display:none}
+  .sheet{position:relative;top:0;left:auto;width:auto;max-width:none;margin:0 12px -26px;padding:8px 10px 30px;font-size:10px;line-height:1.25;transform:rotate(-1.4deg);transform-origin:50% 100%;z-index:0}
+  .sheet>.sheet-bg,.sh-top,.sh-addr,.sh-meta,.sh-grid,.sh-p,.sh-h:not(.sh-agent),.sh-sample{display:none}
+  .sheet .sh-agent{margin-top:0}
+  .sh-f{grid-template-columns:112px 1fr;padding:2px 5px}
+  .sh-f .bar{font-size:8px}
+  .hero-report{position:relative;top:0;width:100%;max-width:none;z-index:1}
+  .hero-art .bars-note{position:static;max-width:none;margin-top:10px}
+  .hero-zillow{margin-top:20px}
+  /* the stacked Zillow image makes the art column tall, so the copy stays in view beside it
+     (overflow:clip, unlike hidden, does not stop sticky) */
+  .hero{overflow:hidden;overflow:clip}
+  .hero .g12{align-items:start}
+  .hero-copy{position:sticky;top:max(96px,calc(50vh - 230px))}
 }
 @media (max-width:859px){
   :root{--gap:16px}
@@ -689,6 +770,7 @@ body.has-mbar .foot{padding-bottom:96px}
   .hero-report{position:relative;top:0;width:100%;max-width:560px;z-index:1}
   .hero-art .bars-note{position:static;max-width:62ch}
   .hero-art figcaption{position:static;margin-top:10px}
+  .hero-zillow{margin-top:20px;max-width:560px}
   .steps-head .h2,.steps-head .links{grid-column:1/-1}
   .steps-head .links{margin-top:20px}
   .mls-steps{grid-template-columns:1fr;gap:48px}
@@ -776,6 +858,11 @@ body.has-mbar .foot{padding-bottom:96px}
   .doc td{border:0;padding:4px 12px}
   .stop-btns button{font-size:.8125rem}
 }
+/* Small phones: the stacked Zillow image runs into the side gutters (4px from the screen edge) so it stays
+   close to its native 340px width and its small print stays legible */
+@media (max-width:379px){
+  .hero-zillow{margin-left:calc(4px - var(--gutter));margin-right:calc(4px - var(--gutter))}
+}
 @media (max-width:359px){
   :root{--gutter:16px}
   .hero .lede{font-size:1.0625rem}
@@ -783,5 +870,51 @@ body.has-mbar .foot{padding-bottom:96px}
   .rlist.guides-home a strong{font-size:.875rem}
   .rlist.guides-home a{column-gap:8px}
   .phone{border-radius:22px;padding:6px}
-  .ptable th,.ptable td{padding:10px 5px;font-size:.8125rem}
+}
+
+/* ================= Mobile polish (December 23, 2026) ================= */
+/* Touch widths: every control is at least 44px tall. Padding or min-height only, so the look stays the same. */
+@media (max-width:859px){
+  .logo{min-height:44px}
+  .top .top-cta{min-height:44px}
+  .top-menu summary{min-height:44px}
+  .top-menu summary:focus-visible{outline-offset:2px}
+  .steps-head .links{margin-top:10px;gap:0}
+  .steps-head .links a{padding:10px 0}
+  .back{padding:10px 0;margin-top:46px;margin-bottom:16px}
+  .foot-nav a{display:flex;align-items:center;min-height:44px;padding:10px 0;line-height:1.3}
+  .hero-cta .link{padding:9px 0}
+  .foot-h{margin-bottom:2px}
+  .aud a{min-height:44px}
+  .bill label{min-height:44px}
+  .stop-btns button{min-height:44px}
+  /* step 2 uses a phone crop of the share dialog with whole sentences, so it needs no fade */
+  .mls-steps .frame .fade-r{-webkit-mask-image:none;mask-image:none}
+}
+@media (max-width:639px){
+  .hero-cta{gap:6px}
+  /* the four pricing terms: a left-aligned list in a centred column, so a wrapped line keeps its bullet */
+  .price-terms{display:grid;justify-content:center;justify-items:start;gap:6px}
+  .price-terms span{align-items:baseline;text-align:left;max-width:100%}
+  .price-terms span::before{flex:none;transform:translateY(-2px)}
+}
+/* Compare plans on phones: each feature gets the full width on its own line, with the two plan values
+   side by side under it. The column headers stay pinned under the floating header. */
+@media (max-width:519px){
+  .ptable,.ptable tbody,.ptable thead{display:block}
+  .ptable thead{position:sticky;top:72px;z-index:1;background:#fff}
+  .ptable tr{display:grid;grid-template-columns:1fr 1fr}
+  .ptable th,.ptable td{width:auto!important}
+  .ptable thead th{position:static;padding:12px 12px 10px;font-size:.8125rem}
+  .ptable thead th:first-child{display:none}
+  .ptable tbody th[scope="row"]{grid-column:1/-1;padding:14px 12px 2px 0;border-bottom:0;font-size:.9375rem}
+  .ptable tbody td{padding:4px 12px 14px;font-size:.9375rem}
+  .ptable tbody td:nth-child(2),.ptable thead th:nth-child(2){padding-left:0}
+  .ptable .grp th{grid-column:1/-1;padding-top:28px}
+  .ptable .price-row th[scope="row"]{padding-bottom:2px}
+}
+@media (max-width:359px){
+  .ptable thead th{padding:10px 8px 8px}
+  .ptable tbody th[scope="row"]{padding-right:0;font-size:.875rem}
+  .ptable tbody td{padding:4px 8px 12px;font-size:.875rem}
 }
