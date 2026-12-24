@@ -13,7 +13,7 @@
  * for the shared views (mls/views/*).
  */
 import { normalizeListing, assertClientSafe, STATUSES, PROPERTY_TYPES } from './schema.js';
-import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel } from './redact.js';
+import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel, clientRegionalFields, clientRegionalKey, PATTERNS, PATTERN_KIND_LABELS, fieldLabelFor, eventPatternKey } from './redact.js';
 import { THEMES } from './themes.js';
 import { notesParagraphs } from './commentary.js';
 import { localDateISO } from './format.js';
@@ -31,6 +31,19 @@ export const COST_KINDS_SHARE = Object.freeze(['base_tax', 'mello_roos', 'cdd_fe
   'master_association', 'coop_maintenance', 'common_charges', 'ground_rent', 'ffbc', 'ssa_tax', 'special_assessment',
   'sewer_capacity_charge', 'solar_lease', 'flood_insurance', 'other']);
 export const COST_PERIODS_SHARE = Object.freeze(['monthly', 'quarterly', 'semiannual', 'annual', 'one_time']);
+
+/**
+ * v2.16.3: the chosen view rides in `report_type_label` as a fixed sentinel, so CMA and Market Stats links need no
+ * server change (the payload `archetype` stays multi_listing / single_property, which every deployed validator and
+ * viewer accepts). An older viewer simply renders these links as the multi-listing view.
+ */
+export const SHARE_VIEW_LABELS = Object.freeze({ cma: 'Comparative Market Analysis', market_stats: 'Market Statistics' });
+const SENTINEL_VIEW = new Map(Object.entries(SHARE_VIEW_LABELS).map(([k, v]) => [v.toLowerCase(), k]));
+
+/** 'cma' | 'market_stats' | null for a payload report_type_label. */
+export function shareViewFromLabel(label) {
+  return typeof label === 'string' ? SENTINEL_VIEW.get(label.trim().toLowerCase()) || null : null;
+}
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const n = (v) => (isNum(v) ? v : null);
@@ -72,8 +85,10 @@ function shareListing(l, assets, includePhotos) {
       items: (l.carrying_costs?.items || []).slice(0, 20).map((c) => ({ kind: COST_KINDS_SHARE.includes(c.kind) ? c.kind : 'other', label_raw: s(c.label_raw, 80) || '', amount: n(c.amount) ?? 0, period: COST_PERIODS_SHARE.includes(c.period) ? c.period : 'annual' })),
       tax_rate: n(l.carrying_costs?.tax_rate),
     },
-    regional_fields: (l.regional_fields || []).filter((f) => f.client_visible !== false).slice(0, 16).map((f) => ({
-      key: s(f.key, 80) || 'custom:unknown', label: s(f.label, 80) || '',
+    // Compensation fields and blank-masked labels never travel (the projection already dropped them; defense in depth).
+    regional_fields: clientRegionalFields(l.regional_fields).filter((f) => f.client_visible !== false).slice(0, 16).map((f) => ({
+      // Key rebuilt from the (masked) label; never carries contact text (see redact.js clientRegionalKey).
+      key: clientRegionalKey({ key: s(f.key, 80), label: s(f.label, 80) || '' }).slice(0, 80), label: s(f.label, 80) || '',
       value: typeof f.value === 'boolean' || isNum(f.value) ? f.value : s(f.value, 400),
       value_type: ['bool', 'money', 'percent', 'text', 'enum', 'date', 'number'].includes(f.value_type) ? f.value_type : 'text',
       severity: ['info', 'notice', 'warning'].includes(f.severity) ? f.severity : 'info',
@@ -112,6 +127,8 @@ export function toSharePayload(projection, opts = {}) {
   // Agent Notes: only text the agent typed; blank notes and legacy generated filler are left out (null).
   const notes = notesParagraphs(projection.commentary).map((b) => s(b, 220)).filter(Boolean).slice(0, 3);
   const commentary = notes.length ? { bullets: notes, grounded: false } : null;
+  // The view the link renders: a CMA link needs its subject (else the viewer shows the multi-listing view).
+  const view = projection.archetype === 'cma' ? (cma ? 'cma' : null) : projection.archetype === 'market_stats' ? 'market_stats' : null;
   const tourOrder = opts.tourMode && opts.tour && Array.isArray(opts.tour.order) ? opts.tour.order.filter((u) => uids.has(u)) : [];
   const payload = {
     v: SHARE_PAYLOAD_VERSION,
@@ -119,7 +136,8 @@ export function toSharePayload(projection, opts = {}) {
     archetype: projection.archetype === 'single_property' ? 'single_property' : 'multi_listing',
     compiled_on: d(projection.created_at ? localDateISO(projection.created_at) : ''), // the agent's local calendar date
     mls_name: s(projection.source?.mls_name, 80),
-    report_type_label: s(projection.source?.report_type_label, 120),
+    // The view sentinel wins; an MLS label that happens to equal a sentinel is dropped so a link never flips view by accident.
+    report_type_label: SHARE_VIEW_LABELS[view] ?? (shareViewFromLabel(projection.source?.report_type_label) ? null : s(projection.source?.report_type_label, 120)),
     view: { investor: !!opts.investor, tour_mode: !!opts.tourMode && tourOrder.length > 0 },
     listings,
     cma,
@@ -144,6 +162,7 @@ export function toSharePayload(projection, opts = {}) {
     listings: listings.length, photos: assets.filter((a) => a.kind === 'photo').length,
     brandingFields: ['name', 'title', 'license', 'brokerage', 'phone', 'email', 'website'].filter((k) => branding[k]).concat(logo ? ['logo'] : [], photo ? ['headshot'] : []),
     agentNotes: !!commentary, valueRange: !!(cma && cma.suggested_price), tour: payload.view.tour_mode ? tourOrder.length : 0, expiresDays: expires,
+    view: view || payload.archetype,
   };
   return { body: { expires_days: expires, tour_mode: payload.view.tour_mode, payload, branding }, assets, summary };
 }
@@ -163,10 +182,16 @@ export function fromSharePayload(payload, assetUrls = {}) {
     // Defense in depth for links published before the client projection dropped private-remarks content.
     nl.public_remarks = stripPrivateRemarksText(nl.public_remarks);
     nl.feature_bullets = stripPrivateRemarksList(nl.feature_bullets);
+    // v2.16.3: links stored before compensation fields were dropped can hold a "••••: 2%" chip. Never render it.
+    nl.regional_fields = clientRegionalFields(nl.regional_fields).map((f) => ({ ...f, key: clientRegionalKey(f) }));
     return nl;
   });
+  // v2.16.3: the view sentinel in report_type_label. A CMA link also needs the CMA block and its subject.
+  const sentinel = shareViewFromLabel(payload.report_type_label);
+  const hasSubject = !!(payload.cma && payload.cma.subject_uid && listings.some((l) => l.uid === payload.cma.subject_uid && l.role === 'subject'));
+  const archetype = sentinel === 'market_stats' ? 'market_stats' : sentinel === 'cma' && hasSubject ? 'cma' : payload.archetype;
   return {
-    schema_version: 2, id: 'shared', created_at: payload.compiled_on || null, title: payload.title, archetype: payload.archetype,
+    schema_version: 2, id: 'shared', created_at: payload.compiled_on || null, title: payload.title, archetype,
     source: { file_name: '', file_sha256: '', input_class: 'csv', page_count: null, row_count: null, mls_platform: null, mls_name: payload.mls_name, report_type_label: clientReportTypeLabel(payload.report_type_label), audience: 'client', printed_at: null },
     listings, cma: payload.cma ? { ...payload.cma, adjustments: [], prepared_for: null } : null, market: null,
     commentary: payload.commentary ? { ...payload.commentary, bullets: stripPrivateRemarksList(payload.commentary.bullets || []), source: 'manual', updated_at: null } : null,
@@ -186,6 +211,116 @@ export function brandingFromShare(b, assetUrls = {}) {
     logo: url(x.logo), photo: url(x.photo), brandAccentMode: 'custom', brandAccentHex: x.theme?.accent || null, brandAccentPreset: null,
     showCazaFooter: x.show_caza_footer !== false,
   };
+}
+
+/* ------------------------------------------------------------ v2.16.3: pre-share check (mirrors server scanPayload) */
+
+/** Pattern keys run on address.line1 / address.unit (same as share-report/patterns.ts ADDRESS_PATTERN_KEYS). */
+export const ADDRESS_PATTERN_KEYS = Object.freeze(['access_code', 'email']);
+
+/**
+ * String paths the pre-share check deliberately does NOT scan (indices as `*`). Machine identifiers, enums and dates:
+ * a 10-digit MLS number or a regional key like "bac" must never block a share. The server skips the same paths.
+ * Regional keys are safe to skip because toSharePayload() rebuilds them with clientRegionalKey() (no pattern text),
+ * and the server rewrites any key that still matches a pattern to "custom:redacted" (it never rejects on a key).
+ * test/mls/v2163-share-comp.test.js fails when the payload emits a string path that is in neither this list nor
+ * shareScanTargets(), so a new string field cannot slip past the check unnoticed.
+ */
+export const SHARE_UNSCANNED_PATHS = Object.freeze([
+  'archetype', 'compiled_on', 'cma.subject_uid', 'cma.suggested_price.source', 'cma.indicators.*.basis', 'cma.comps_used.*',
+  'cma.basis_note', 'tour.order.*',
+  'listings.*.uid', 'listings.*.role', 'listings.*.origin', 'listings.*.listing_id', 'listings.*.address.city',
+  'listings.*.address.state', 'listings.*.address.zip', 'listings.*.geo.quality', 'listings.*.status', 'listings.*.property_type',
+  'listings.*.dates.on_market', 'listings.*.dates.contract', 'listings.*.dates.close',
+  'listings.*.regional_fields.*.key', 'listings.*.regional_fields.*.value_type', 'listings.*.regional_fields.*.severity',
+  'listings.*.carrying_costs.items.*.kind', 'listings.*.carrying_costs.items.*.period',
+]);
+
+/**
+ * The strings the server pattern pass scans (share-report/patterns.ts scanPayload), in the same order. Paths are
+ * dot paths relative to the payload ("listings.8.address.unit"). `address` targets run the address patterns only.
+ * @returns {{path:string, text:string, address?:boolean}[]}
+ */
+export function shareScanTargets(payload) {
+  const out = [];
+  const add = (path, v, address = false) => { if (typeof v === 'string' && v !== '') out.push(address ? { path, text: v, address: true } : { path, text: v }); };
+  const p = payload || {};
+  add('title', p.title);
+  add('mls_name', p.mls_name);
+  add('report_type_label', p.report_type_label);
+  (p.commentary?.bullets || []).forEach((b, i) => add(`commentary.bullets.${i}`, b));
+  (p.listings || []).forEach((l, i) => {
+    const base = `listings.${i}`;
+    add(`${base}.address.line1`, l.address?.line1, true);
+    add(`${base}.address.unit`, l.address?.unit, true);
+    add(`${base}.public_remarks`, l.public_remarks);
+    (l.feature_bullets || []).forEach((b, j) => add(`${base}.feature_bullets.${j}`, b));
+    for (const k of ['listing_agent', 'listing_office', 'buyer_agent', 'buyer_office']) add(`${base}.attribution.${k}`, l.attribution?.[k]);
+    (l.regional_fields || []).forEach((f, j) => {
+      add(`${base}.regional_fields.${j}.label`, f.label);
+      add(`${base}.regional_fields.${j}.value`, f.value);
+    });
+    (l.carrying_costs?.items || []).forEach((c, j) => add(`${base}.carrying_costs.items.${j}.label_raw`, c.label_raw));
+  });
+  return out;
+}
+
+/** First pattern key matching `text` (address targets: ADDRESS_PATTERN_KEYS only), or null. Mirrors server scanText. */
+function scanKind(text, address) {
+  for (const pt of PATTERNS) {
+    if (address && !ADDRESS_PATTERN_KEYS.includes(pt.key)) continue;
+    if (text.search(pt.re) !== -1) return pt.key;
+  }
+  return null;
+}
+
+/**
+ * Where a payload path lives, in words. Never includes the scanned text.
+ * @returns {{listingIndex:number|null, uid:string|null, index:number|null, address:string, fieldPath:string, fieldLabel:string}}
+ */
+export function describeSharePath(path, payload) {
+  const m = /^listings\.(\d+)\.(.+)$/.exec(String(path || ''));
+  if (!m) return { listingIndex: null, uid: null, index: null, address: '', fieldPath: path, fieldLabel: fieldLabelFor(path) };
+  const li = Number(m[1]);
+  const l = payload?.listings?.[li] || {};
+  return { listingIndex: li, uid: l.uid ?? null, index: l.index ?? li + 1, address: l.address?.line1 || '', fieldPath: m[2], fieldLabel: fieldLabelFor(m[2]) };
+}
+
+/**
+ * Pre-share check over the payload, as the server will run it. One hit per path, no raw text in a hit.
+ * @returns {{path, kind, kindLabel, listingIndex, uid, index, address, fieldPath, fieldLabel}[]}
+ */
+export function preShareHits(payload) {
+  const hits = [];
+  for (const t of shareScanTargets(payload)) {
+    const kind = scanKind(t.text, !!t.address);
+    if (!kind) continue;
+    hits.push({ path: t.path, kind, kindLabel: PATTERN_KIND_LABELS[kind] || kind, ...describeSharePath(t.path, payload) });
+  }
+  return hits;
+}
+
+/**
+ * Items the agent restored (Restore in the drawer) in this projection. Restored text stays in the agent's own exports;
+ * the share link is built without overrides, so each of these is masked again in the link. Same shape as a hit.
+ */
+export function restoredShareItems(projection) {
+  const byUid = new Map((projection?.listings || []).map((l) => [l.uid, l]));
+  return (projection?.redaction?.events || []).filter((e) => e.overridden).map((e) => {
+    const l = e.listing_uid === 'report' ? null : byUid.get(e.listing_uid);
+    const kind = eventPatternKey(e);
+    return {
+      path: e.field_path, kind, kindLabel: PATTERN_KIND_LABELS[kind] || kind, listingIndex: null, uid: e.listing_uid,
+      index: l ? l.index : null, address: l?.address?.line1 || '', fieldPath: e.field_path, fieldLabel: fieldLabelFor(e.field_path), eventId: e.id,
+    };
+  });
+}
+
+/** "Listing #9 · 417 W Stevens Ave · Unit (access code)" / "Report title (phone)". */
+export function shareItemText(h, { prefix = 'Listing ' } = {}) {
+  const what = `${h.fieldLabel} (${h.kindLabel})`;
+  if (h.uid == null || h.uid === 'report') return what;
+  return [`${prefix}#${h.index ?? '?'}`, h.address, what].filter(Boolean).join(' · ');
 }
 
 /** Every string in the payload (the client-side pattern pass runs over these before upload). */

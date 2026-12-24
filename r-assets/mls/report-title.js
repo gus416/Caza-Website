@@ -92,14 +92,14 @@ export function marketTitle(listings, opts = {}) {
       const inCity = places.filter((p) => p.city.toLowerCase() === city.key && p.zip);
       const z = topBy(inCity, (p) => p.zip);
       // "City ZIP" when most listings share both (more than half of all comps), else the city alone.
-      if (z.key && z.count * 2 > pool.length) return `${name} ${z.key} — ${kind}`;
-      return `${name} — ${kind}`;
+      if (z.key && z.count * 2 > pool.length) return `${name} ${z.key}: ${kind}`;
+      return `${name}: ${kind}`;
     }
     return FALLBACK_TITLE;
   }
   if (withZip.length) {
     const z = topBy(withZip, (p) => p.zip);
-    if (z.count * 2 > withZip.length) return `${z.key} — ${kind}`;
+    if (z.count * 2 > withZip.length) return `${z.key}: ${kind}`;
     return FALLBACK_TITLE;
   }
   return cleanFileName(opts.fileName) || FALLBACK_TITLE;

@@ -60,32 +60,8 @@ export function cmaBlock(doc, report, ctx = {}) {
       el(doc, 'div', { class: 'cma-subject-city', text: [cityStateZip(subject.address), propertyTypeLabel(subject.property_type)].filter((x) => x && x !== '—').join(' · ') }),
       el(doc, 'div', { class: 'cma-subject-specs', text: subjectSpecs(subject) || 'Add square footage (and units / NOI for income property) to compute a range.' })));
 
-  let rangeCard;
-  if (sp) {
-    const metrics = [];
-    if (subject.sqft) metrics.push(['$/SqFt at midpoint', `${fmtUSD(sp.mid / subject.sqft)}`, cma.comp_medians && isNum(cma.comp_medians.ppsf) ? `comp median ${fmtUSD(cma.comp_medians.ppsf)}` : '']);
-    const u = unitsOf(subject);
-    if (u && u >= 2) metrics.push(['$/Unit at midpoint', fmtUSD(sp.mid / u), cma.comp_medians && isNum(cma.comp_medians.ppu) ? `comp median ${fmtUSD(cma.comp_medians.ppu)}` : '']);
-    if (subject.income && isNum(subject.income.noi) && sp.mid > 0) metrics.push(['Cap rate at midpoint', fmtPct(subject.income.noi / sp.mid), cma.comp_medians && isNum(cma.comp_medians.cap) ? `comp median ${fmtPct(cma.comp_medians.cap)}` : '']);
-    rangeCard = el(doc, 'div', { class: 'cma-range' },
-      el(doc, 'div', { class: 'range-values' },
-        el(doc, 'div', { class: 'range-val low' }, el(doc, 'div', { class: 'range-label', text: 'Low' }), el(doc, 'div', { class: 'range-num', text: fmtUSD(sp.low) })),
-        el(doc, 'div', { class: 'range-val mid' }, el(doc, 'div', { class: 'range-label', text: 'Midpoint' }), el(doc, 'div', { class: 'range-num', text: fmtUSD(sp.mid) })),
-        el(doc, 'div', { class: 'range-val high' }, el(doc, 'div', { class: 'range-label', text: 'High' }), el(doc, 'div', { class: 'range-num', text: fmtUSD(sp.high) }))),
-      rangeBar(doc, sp),
-      el(doc, 'div', { class: 'range-source', text: `${SOURCE_LABELS[sp.source] || ''}${sp.source === 'caza_computed' ? ` · ${(cma.comps_used || []).length} comps` : ''}` }),
-      metrics.length ? el(doc, 'dl', { class: 'range-metrics' }, metrics.map(([k, v, m]) => el(doc, 'div', { class: 'kv' },
-        el(doc, 'dt', { text: k }), el(doc, 'dd', { class: 'kv-value', text: v }), m ? el(doc, 'dd', { class: 'kv-sub', text: m }) : null))) : null);
-  } else {
-    rangeCard = el(doc, 'div', { class: 'cma-range empty' }, el(doc, 'p', { class: 'muted', text: BASIS_NOTES.insufficient + (cma.basis_note === 'insufficient' && subject.sqft == null ? ' Add the subject’s square footage.' : '') }));
-  }
-
-  const ind = (cma.indicators || []).length > 0 ? el(doc, 'table', { class: 'indicator-table' },
-    el(doc, 'thead', {}, el(doc, 'tr', {}, ['Indicator', 'Comps', 'Low', 'Mid', 'High', 'Weight'].map((h, i) => el(doc, 'th', { scope: 'col', class: i > 0 ? 'num' : null, text: h })))),
-    el(doc, 'tbody', {}, cma.indicators.map((x) => el(doc, 'tr', {},
-      el(doc, 'td', { text: BASIS_LABELS[x.basis] || x.basis }), el(doc, 'td', { class: 'num', text: String(x.n) }),
-      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.low) }), el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.mid) }),
-      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.high) }), el(doc, 'td', { class: 'num', text: fmtPct(x.weight, 0) }))))) : null;
+  const range = rangeCard(doc, report, ctx);
+  const ind = indicatorTable(doc, cma);
 
   let picker = null;
   if (interactive && comps.length) {
@@ -111,19 +87,84 @@ export function cmaBlock(doc, report, ctx = {}) {
 
   return el(doc, 'section', { class: 'cma-block', dataset: { basis: cma.basis_note || 'insufficient' } },
     head,
-    el(doc, 'div', { class: 'cma-grid' }, subjCard, rangeCard),
+    el(doc, 'div', { class: 'cma-grid' }, subjCard, range),
     ind,
     picker,
     el(doc, 'p', { class: 'cma-basis', text: BASIS_NOTES[cma.basis_note] || '' }),
     el(doc, 'p', { class: 'cma-disclaimer', text: CMA_DISCLAIMER }));
 }
 
+/**
+ * Suggested value range card (low · midpoint · high, range bar, source line, $/SqFt · $/Unit · cap at the midpoint).
+ * ctx.onEditRange(key, value|null) (screen, CMA view): each number becomes click-to-edit; ctx.onResetRange → "Reset to computed".
+ */
+export function rangeCard(doc, report, ctx = {}) {
+  const cma = report.cma || {};
+  const subject = (report.listings || []).find((l) => l.role === 'subject') || {};
+  const sp = cma.suggested_price && isNum(cma.suggested_price.mid) ? cma.suggested_price : null;
+  if (!sp) {
+    return el(doc, 'div', { class: 'cma-range empty' }, el(doc, 'p', { class: 'muted', text: BASIS_NOTES.insufficient + (cma.basis_note === 'insufficient' && subject.sqft == null ? ' Add the subject’s square footage.' : '') }));
+  }
+  const metrics = [];
+  if (subject.sqft) metrics.push(['$/SqFt at midpoint', `${fmtUSD(sp.mid / subject.sqft)}`, cma.comp_medians && isNum(cma.comp_medians.ppsf) ? `comp median ${fmtUSD(cma.comp_medians.ppsf)}` : '']);
+  const u = unitsOf(subject);
+  if (u && u >= 2) metrics.push(['$/Unit at midpoint', fmtUSD(sp.mid / u), cma.comp_medians && isNum(cma.comp_medians.ppu) ? `comp median ${fmtUSD(cma.comp_medians.ppu)}` : '']);
+  if (subject.income && isNum(subject.income.noi) && sp.mid > 0) metrics.push(['Cap rate at midpoint', fmtPct(subject.income.noi / sp.mid), cma.comp_medians && isNum(cma.comp_medians.cap) ? `comp median ${fmtPct(cma.comp_medians.cap)}` : '']);
+  const editable = typeof ctx.onEditRange === 'function' && !ctx.print;
+  const num = (k) => (editable ? editableNum(doc, k, sp[k], ctx.onEditRange) : el(doc, 'div', { class: 'range-num', text: fmtUSD(sp[k]) }));
+  return el(doc, 'div', { class: 'cma-range' },
+    el(doc, 'div', { class: 'range-values' },
+      el(doc, 'div', { class: 'range-val low' }, el(doc, 'div', { class: 'range-label', text: 'Low' }), num('low')),
+      el(doc, 'div', { class: 'range-val mid' }, el(doc, 'div', { class: 'range-label', text: 'Midpoint' }), num('mid')),
+      el(doc, 'div', { class: 'range-val high' }, el(doc, 'div', { class: 'range-label', text: 'High' }), num('high'))),
+    rangeBar(doc, sp),
+    el(doc, 'div', { class: 'range-source' },
+      `${SOURCE_LABELS[sp.source] || ''}${sp.source === 'caza_computed' ? ` · ${(cma.comps_used || []).length} comps` : ''}`,
+      editable && sp.source === 'manual' && typeof ctx.onResetRange === 'function'
+        ? el(doc, 'button', { type: 'button', class: 'btn text small-btn range-reset', dataset: { action: 'range-reset' }, text: 'Reset to computed', on: { click: () => ctx.onResetRange() } }) : null,
+      editable && sp.source !== 'manual' ? el(doc, 'span', { class: 'range-hint', text: ' · Click a number to adjust it' }) : null),
+    metrics.length ? el(doc, 'dl', { class: 'range-metrics' }, metrics.map(([k, v, m]) => el(doc, 'div', { class: 'kv' },
+      el(doc, 'dt', { text: k }), el(doc, 'dd', { class: 'kv-value', text: v }), m ? el(doc, 'dd', { class: 'kv-sub', text: m }) : null))) : null);
+}
+
+/** A range number the agent can click and type over (Enter saves, Escape cancels, empty clears that end). */
+function editableNum(doc, key, value, onEdit) {
+  const btn = el(doc, 'button', { type: 'button', class: 'range-num range-edit', dataset: { rangeKey: key }, title: 'Click to adjust', text: fmtUSD(value) });
+  btn.addEventListener('click', () => {
+    const input = el(doc, 'input', { type: 'text', inputmode: 'numeric', class: 'range-input', 'aria-label': `${key === 'mid' ? 'Midpoint' : key === 'low' ? 'Low' : 'High'} value`, value: isNum(value) ? String(Math.round(value)) : '', autocomplete: 'off' });
+    let done = false;
+    const commit = (save) => {
+      if (done) return; done = true;
+      if (!save) { input.replaceWith(btn); return; }
+      const raw = String(input.value || '').replace(/[$,\s]/g, '');
+      const v = raw === '' ? null : Number(raw);
+      if (raw !== '' && !(Number.isFinite(v) && v > 0)) { input.replaceWith(btn); return; }
+      onEdit(key, v);
+    };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault && e.preventDefault(); commit(true); } else if (e.key === 'Escape') commit(false); });
+    input.addEventListener('blur', () => commit(true));
+    btn.replaceWith(input);
+    if (input.focus) { input.focus(); if (input.select) input.select(); }
+  });
+  return btn;
+}
+
+/** Indicator table ($/SqFt, $/Unit, cap rate, GRM rows with comps, low/mid/high and weight), or null. */
+export function indicatorTable(doc, cma) {
+  return (cma.indicators || []).length > 0 ? el(doc, 'table', { class: 'indicator-table' },
+    el(doc, 'thead', {}, el(doc, 'tr', {}, ['Indicator', 'Comps', 'Low', 'Mid', 'High', 'Weight'].map((h, i) => el(doc, 'th', { scope: 'col', class: i > 0 ? 'num' : null, text: h })))),
+    el(doc, 'tbody', {}, cma.indicators.map((x) => el(doc, 'tr', {},
+      el(doc, 'td', { text: BASIS_LABELS[x.basis] || x.basis }), el(doc, 'td', { class: 'num', text: String(x.n) }),
+      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.low) }), el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.mid) }),
+      el(doc, 'td', { class: 'num', text: indicatorValue(x.basis, x.high) }), el(doc, 'td', { class: 'num', text: fmtPct(x.weight, 0) }))))) : null;
+}
+
 /** Broker override: type a low / mid / high (source 'manual'); Clear returns to the computed range. */
-function manualRangeEditor(doc, cma, ctx) {
+export function manualRangeEditor(doc, cma, ctx) {
   const mp = cma.manual_price || {};
   const inputs = {};
   const inp = (k, label) => el(doc, 'label', { class: 'mini-field' }, label,
-    (inputs[k] = el(doc, 'input', { type: 'text', inputmode: 'numeric', name: `manual-${k}`, value: isNum(mp[k]) ? String(mp[k]) : '', placeholder: '—', autocomplete: 'off' })));
+    (inputs[k] = el(doc, 'input', { type: 'text', inputmode: 'numeric', name: `manual-${k}`, value: isNum(mp[k]) ? String(mp[k]) : '', placeholder: '', autocomplete: 'off' })));
   const wrap = el(doc, 'div', { class: 'manual-range' }, el(doc, 'span', { class: 'mini-label', text: 'Your range' }), inp('low', 'Low'), inp('mid', 'Mid'), inp('high', 'High'));
   const parse = (k) => { const v = String(inputs[k].value || '').replace(/[$,\s]/g, ''); return v === '' ? null : Number(v); };
   wrap.appendChild(el(doc, 'button', { type: 'button', class: 'btn ghost small-btn', dataset: { action: 'manual-apply' }, text: 'Apply', on: { click: () => {

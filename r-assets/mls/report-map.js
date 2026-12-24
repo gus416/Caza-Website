@@ -149,7 +149,7 @@ export function renderStaticMap(doc, listings, { accent = '#FF6F0C', subjectUid 
   for (const l of mapped) svg.appendChild(svgPin(doc, l, pos.get(l.uid), pinOpts));
   const wrap = el(doc, 'figure', { class: `map-figure${width / height > 2 ? ' band' : ''}` }, svg);
   if (mapped.length < listings.length) wrap.appendChild(el(doc, 'figcaption', { class: 'map-caption', text: `${listings.length - mapped.length} listing(s) not shown on the map (no location).` }));
-  wrap.appendChild(el(doc, 'figcaption', { class: 'map-caption small', text: 'Schematic map — pin positions to scale, basemap omitted.' }));
+  wrap.appendChild(el(doc, 'figcaption', { class: 'map-caption small', text: 'Schematic map: pin positions to scale, basemap omitted.' }));
   return wrap;
 }
 
@@ -158,7 +158,7 @@ function createSvgMap(container, opts) {
   let listings = opts.listings;
   let selected = null, locating = null;
   const root = el(doc, 'div', { class: 'report-map svg-map', dataset: opts.fallbackReason ? { fallback: opts.fallbackReason } : null });
-  const status = el(doc, 'div', { class: 'map-status', text: opts.statusText || 'Offline map (tiles unavailable) — pins and sync still work.' });
+  const status = el(doc, 'div', { class: 'map-status', text: opts.statusText || 'Offline map (tiles unavailable). Pins and sync still work.' });
   const popup = el(doc, 'div', { class: 'map-popup', hidden: true });
   let svg, proj, pos;
   let W = VIEW_W, H = VIEW_H;
@@ -252,11 +252,11 @@ function createSvgMap(container, opts) {
 /* ------------------------------------------------------------ MapLibre */
 
 export const FALLBACK_TEXT = {
-  offline: 'Offline map (you appear to be offline) — pins and sync still work.',
-  webgl: 'Simple map (this browser can’t draw the street map) — pins and sync still work.',
-  tiles: 'Offline map (map tiles unavailable) — pins and sync still work.',
-  timeout: 'Offline map (map tiles took too long) — pins and sync still work.',
-  error: 'Offline map (tiles unavailable) — pins and sync still work.',
+  offline: 'Offline map (you appear to be offline). Pins and sync still work.',
+  webgl: 'Simple map (this browser can’t draw the street map). Pins and sync still work.',
+  tiles: 'Offline map (map tiles unavailable). Pins and sync still work.',
+  timeout: 'Offline map (map tiles took too long). Pins and sync still work.',
+  error: 'Offline map (tiles unavailable). Pins and sync still work.',
 };
 
 /** WebGL probe (MapLibre needs WebGL 1 or 2). */
