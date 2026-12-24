@@ -7,10 +7,11 @@ import { el } from './dom.js';
 import { deriveMetrics, unitMixTable } from '../derive.js';
 import { fmtUSD, fmtNum, fmtBaths, fmtPct, fmtRatio, fmtDate, localDateISO, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
 import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
-import { attributionFooter } from '../regional.js';
+import { attributionFooter, dedupeRegionalFields } from '../regional.js';
 import { resolveView } from '../property-mode.js';
 import { GROUP_OF_STATUS } from '../status-style.js';
 import { clientRegionalFields, isCompensationField } from '../redact.js';
+import { tourTitle } from '../tour.js';
 
 /** Two-letter placeholder from the street name ("1813 Evergreen St" → "ES"). */
 export function addressInitials(addr) {
@@ -70,10 +71,20 @@ export function agentTitleLine(b, agentTitle) {
   return [t, lic && !(digits && t.includes(digits)) ? lic : ''].filter(Boolean).join(' · ');
 }
 
+/** True when the report renders as a Buyer Tour (tour mode with stops, multi-listing view). */
+export function isTourView(report, ctx) {
+  return !!(ctx && ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length && report && (!report.archetype || report.archetype === 'multi_listing'));
+}
+
+/** v2.16.6 (B10): the title to show; an automatic "N listings" title counts the stops on a Buyer Tour. */
+export function reportTitleText(report, ctx) {
+  return isTourView(report, ctx) ? tourTitle(report.title, ctx.tour.order.length) : report.title;
+}
+
 function reportEyebrow(report, ctx) {
   const pm = ctx.view && ctx.view.propertyMode === 'sfr' ? 'Residential' : ctx.view && ctx.view.propertyMode === 'multifamily' ? 'Multifamily' : '';
   // v2.16.4: a Buyer Tour (tour mode with stops) is labelled as one, not as a comp report.
-  if (ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length && (!report.archetype || report.archetype === 'multi_listing')) return [pm, 'Buyer Tour'].filter(Boolean).join(' · ');
+  if (isTourView(report, ctx)) return [pm, 'Buyer Tour'].filter(Boolean).join(' · ');
   const kind = { single_property: 'Property Brief', cma: 'Comparative Market Analysis', market_stats: 'Market Statistics' }[report.archetype] || 'Comparable Market Report';
   return [pm, kind].filter(Boolean).join(' · ');
 }
@@ -111,7 +122,7 @@ export function brandHeader(doc, report, ctx) {
         b.website ? el(doc, 'div', { class: 'agent-web', text: String(b.website).replace(/^https?:\/\//i, '').replace(/\/$/, '') }) : null)) : null,
     el(doc, 'div', { class: 'brand-title' },
       el(doc, 'div', { class: 'report-eyebrow', text: reportEyebrow(report, ctx) }),
-      el(doc, 'h1', { class: 'report-title', text: report.title }),
+      el(doc, 'h1', { class: 'report-title', text: reportTitleText(report, ctx) }),
       el(doc, 'div', { class: 'report-sub', text: [report.source?.report_type_label, report.source?.mls_name, `Compiled ${fmtDate(localDateISO(ctx.compiledDate || report.created_at || undefined))}`].filter(Boolean).join(' · ') })),
     ctx.mode === 'agent' ? el(doc, 'div', { class: 'mode-banner agent', text: 'AGENT MODE: contains agent-only information. Do not send to clients.' }) : null);
 }
@@ -164,9 +175,10 @@ export function priceBlock(doc, l, view = { investor: true }) {
     kv(doc, 'Original List', fmtUSD(l.prices.orig_list), { listing: l, path: 'prices.orig_list' }),
     kv(doc, '$/SqFt', fmtUSD(d.price_per_sqft, 2), { listing: l, path: 'prices.printed_price_per_sqft' }),
     view.investor ? kv(doc, '$/Unit', fmtUSD(d.price_per_unit), { listing: l, path: 'prices.printed_price_per_unit' }) : null,
-    kv(doc, 'Sale / List', fmtPct(d.sale_to_list)),
-    kv(doc, 'Sale / Orig List', fmtPct(d.sale_to_orig_list)),
-    kv(doc, 'Close Date', fmtDate(l.dates.close)));
+    // v2.16.6 (B19): an active listing has no sale ratios or close date; the rows are left out instead of printing dashes.
+    d.sale_to_list != null ? kv(doc, 'Sale / List', fmtPct(d.sale_to_list)) : null,
+    d.sale_to_orig_list != null ? kv(doc, 'Sale / Orig List', fmtPct(d.sale_to_orig_list)) : null,
+    l.dates && l.dates.close ? kv(doc, 'Close Date', fmtDate(l.dates.close)) : null);
 }
 
 export function investorCard(doc, l) {
@@ -179,7 +191,7 @@ export function investorCard(doc, l) {
     kv(doc, 'Gross Scheduled Income', fmtUSD(inc.gsi), { listing: l, path: 'income.gsi' }),
     kv(doc, 'Gross Operating Income', fmtUSD(inc.goi), { listing: l, path: 'income.goi' }),
     kv(doc, 'Operating Expenses', fmtUSD(inc.op_exp), { listing: l, path: 'income.op_exp' }),
-    kv(doc, 'NOI', fmtUSD(inc.noi), { listing: l, path: 'income.noi' }),
+    kv(doc, 'NOI', fmtUSD(inc.noi === 0 ? null : inc.noi), { listing: l, path: 'income.noi' }), // v2.16.6: a 0 NOI is not reported
     kv(doc, 'Implied Cap Rate', fmtPct(d.implied_cap_rate)),
     kv(doc, 'GRM', fmtRatio(d.implied_grm)),
     inc.reported_cap_rate != null ? kv(doc, 'Reported Cap Rate', fmtPct(inc.reported_cap_rate)) : null,
@@ -206,22 +218,25 @@ export function investorCard(doc, l) {
 }
 
 export function carryingCostsCard(doc, l) {
-  const items = l.carrying_costs?.items || [];
+  // v2.16.6 (B19): $0 or blank cost items are left out, and the card is not shown when nothing is left.
+  const items = (l.carrying_costs?.items || []).filter((it) => it && typeof it.amount === 'number' && Number.isFinite(it.amount) && it.amount !== 0);
   const cc = l.carrying_costs || {};
-  if (!items.length && cc.tax_rate == null && cc.tax_deductible_share == null) return null;
   const d = deriveMetrics(l);
+  const total = d.annual_carrying_cost != null && d.annual_carrying_cost !== 0 ? d.annual_carrying_cost : null;
+  if (!items.length && cc.tax_rate == null && cc.tax_deductible_share == null && total == null) return null;
   return el(doc, 'section', { class: 'card costs-card' }, el(doc, 'h3', { text: 'Carrying costs' }),
     el(doc, 'dl', { class: 'kv-grid' },
       items.map((it) => kv(doc, it.label_raw || it.kind, `${fmtUSD(it.amount)} ${it.period.replace('_', ' ')}${it.included_in_tax_bill ? ' (on tax bill)' : ''}`)),
       cc.tax_rate != null ? kv(doc, 'Tax rate', fmtPct(cc.tax_rate, 3)) : null,
       cc.tax_deductible_share != null ? kv(doc, 'Tax-deductible share', fmtPct(cc.tax_deductible_share, 0)) : null,
-      d.annual_carrying_cost != null ? kv(doc, 'Est. annual carrying cost', fmtUSD(d.annual_carrying_cost), { cls: 'total' }) : null));
+      total != null ? kv(doc, 'Est. annual carrying cost', fmtUSD(total), { cls: 'total' }) : null));
 }
 
 export function regionalChips(doc, l, { mode } = {}) {
   const agent = mode === 'agent';
   // Client views never show compensation fields or a blank-masked label (v2.16.3), and never expose the raw key.
-  const fields = agent ? (l.regional_fields || []) : clientRegionalFields(l.regional_fields).filter((f) => f.client_visible);
+  // v2.16.6 (B18): one chip per field, also for reports saved before the derive step skipped a printed Prop 13 note.
+  const fields = dedupeRegionalFields(agent ? (l.regional_fields || []) : clientRegionalFields(l.regional_fields).filter((f) => f.client_visible));
   if (!fields.length) return null;
   return el(doc, 'div', { class: 'regional-chips' }, fields.map((f) => {
     const v = typeof f.value === 'boolean' ? (f.value ? 'Yes' : 'No') : f.value == null ? '' : String(f.value);

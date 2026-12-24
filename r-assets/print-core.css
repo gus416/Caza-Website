@@ -363,6 +363,9 @@ button.legend-chip.off .legend-text { text-decoration: line-through; }
 .fb-privacy { flex: 1 1 auto; min-width: 0; }
 /* v2.16.4: the status slot keeps its width, so the privacy line never reflows when "Saved" appears. */
 .fb-status { flex: 0 0 auto; min-width: 8.5em; text-align: right; color: var(--st-active); font-weight: 600; }
+/* v2.16.6: a failed save reads as a warning on its own line above the privacy note (never squeezes it). */
+.fb-foot { flex-wrap: wrap; }
+.fb-status.not-saved { order: -1; flex: 1 1 100%; min-width: 0; text-align: left; color: var(--verify); }
 /* v2.16.4: calm state changes (color and opacity only), none on load; off for reduced motion. */
 .fb-btn, .tour-card { transition: background-color 160ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out, color 160ms ease-out; }
 .fb-btn:focus-visible, .fb-note:focus-visible, .tour-maps:focus-visible, .move-btn:focus-visible, button.legend-chip:focus-visible, .row-remove:focus-visible, .removed-pill:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
@@ -590,6 +593,13 @@ a.caza-footer:hover { color: var(--ink); }
   .print-page main { max-width: none; margin: 0; padding: 0.45in 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .take-editor { display: none !important; }
   .print-page .take-block, .print-page .kpi-bar, .print-page .cma-block, .print-page .brand-header { break-inside: avoid; }
+  /* v2.16.6 (B8): Single Property. The card is taller than a page, so it may break (between its sections, never inside
+     one) and starts on page 1 right under the header instead of leaving page 1 blank. */
+  .print-page .single-property .brand-header { break-after: avoid; }
+  .print-page .single-print .listing-card { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .print-page .single-print .listing-card > .hero, .print-page .single-print .listing-card > .spec-strip, .print-page .single-print .listing-card > .price-block,
+  .print-page .single-print .regional-chips, .print-page .single-print .listing-attribution { break-inside: avoid; }
+  .print-page .single-print .listing-card > .hero { break-after: avoid; }
 }
 
 /* ================================================================ v2.16.3: CMA view + Market Stats view (screen, PDF, viewer)
@@ -858,6 +868,11 @@ a.caza-footer:hover { color: var(--ink); }
 .print-page .cma-range-section .indicator-table :is(th, td):last-child { padding-right: 0; }
 .print-page .cma-table .idx-num, .print-page .cma-table .pin-badge.subject-badge { min-width: 18px; height: 18px; font-size: 7pt; }
 .print-page .cma-table tfoot td { padding: 5px 3.5px; }
+/* v2.16.6: Chrome repeats a <tfoot> on every page a table spans; the "Median of comps" row prints once, at the end,
+   and stays with the last comp row. The rent roll total behaves the same way. */
+.print-page .cma-table tfoot, .print-page .rent-roll tfoot { display: table-row-group; }
+.print-page .cma-table tfoot tr { break-before: avoid; break-inside: avoid; }
+@media print { .cma-table tfoot, .rent-roll tfoot { display: table-row-group; } .cma-table tfoot tr { break-before: avoid; } }
 .print-page .cma-table td.col-used { font-size: 6.8pt; }
 .print-page .weak-tag { font-size: 6pt; padding: 0 5px; margin-top: 2px; }
 .print-page .cma-report .cma-basis, .print-page .cma-report .cma-disclaimer { font-size: 7.4pt; }
@@ -874,3 +889,22 @@ a.caza-footer:hover { color: var(--ink); }
 .print-page .cma-table .addr { white-space: nowrap; }
 .print-page .cma-table .thumb { width: 34px; height: 26px; flex-basis: 34px; }
 .print-page .cma-table :is(td, th) { padding-left: 3px; padding-right: 3px; }
+
+/* v2.16.6 (B9): Single Property at phone widths. The photo hero no longer sets a 638 px minimum: the photo takes the
+   full card width on top, then the pin and address, then the price. Desktop and print are unchanged. */
+.single-screen { grid-template-columns: minmax(0, 1fr); }
+.single-screen > *, .single-screen .listing-card { min-width: 0; }
+@media screen and (max-width: 480px) {
+  .hero, .hero.has-photo { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; }
+  .hero .hero-photo { grid-column: 1 / -1; order: -1; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .hero .hero-text { min-width: 0; }
+  .hero .address { overflow-wrap: anywhere; }
+  .hero .hero-price { grid-column: 2; }
+  .listing-card .rent-roll { display: block; max-width: 100%; overflow-x: auto; }
+  .regional-chips .chip { white-space: normal; max-width: 100%; border-radius: 12px; }
+}
+/* v2.16.6: 320 px. A range tile ("$879K to $1.1M") wraps between its words instead of being clipped. */
+@media screen and (max-width: 360px) {
+  .kpi { padding: 12px 13px 11px; }
+  .kpi-value { font-size: 18px; white-space: normal; }
+}

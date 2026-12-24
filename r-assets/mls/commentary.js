@@ -97,15 +97,17 @@ export function buildFactSheet(projection) {
   const counts = { total: comps.length, active: 0, pending: 0, closed: 0, other: 0 };
   for (const l of comps) counts[statusGroup(l)]++;
   const d = comps.map((l) => ({ l, m: deriveMetrics(l) }));
-  const pick = (f) => d.map(({ l, m }) => f(l, m));
-  const closed = d.filter(({ l }) => statusGroup(l) === 'closed');
+  // v2.16.6: leased rents are left out of price figures (they still count and their days on market do).
+  const dp = d.filter(({ l }) => l.status !== 'leased');
+  const pick = (f) => dp.map(({ l, m }) => f(l, m));
+  const closed = dp.filter(({ l }) => statusGroup(l) === 'closed');
   const active = d.filter(({ l }) => statusGroup(l) === 'active');
   const stats = {
     price: mmm(pick((l, m) => m.price_basis)),
     ppsf: mmm(pick((l, m) => m.price_per_sqft)),
     ppu: mmm(pick((l, m) => m.price_per_unit)),
     cap_rate: mmm(pick((l, m) => m.implied_cap_rate), r4),
-    dom: mmm(pick((l) => l.dom)),
+    dom: mmm(d.map(({ l }) => l.dom)),
     sale_to_list: mmm(pick((l, m) => m.sale_to_list), r4),
     closed_price: mmm(closed.map(({ m }) => m.price_basis)),
     active_price: mmm(active.map(({ m }) => m.price_basis)),

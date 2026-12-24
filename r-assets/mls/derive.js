@@ -38,8 +38,82 @@ export function unitsOf(listing) {
   return null;
 }
 
+/* ------------------------------------------------- v2.16.6: NOI and pro forma rules */
+
+const pos = (v) => (isNum(v) && v > 0 ? v : null);
+const isMlsListing = (l) => !!l && (l.origin == null || l.origin === 'mls');
+
+/**
+ * NOI the cap rate math uses for one listing (v2.16.4, moved here from cma.js in v2.16.6 so every surface uses it).
+ * An NOI of 0 or less means "not reported". When an MLS listing prints an NOI at or above its gross income while
+ * positive expenses are given, the printed NOI is gross income (an MLS entry slip), so the math uses gross minus
+ * expenses; the listing's own displayed data is never rewritten.
+ * @param {object} l listing
+ * @param {{derive?:boolean, agentTyped?:boolean}} [o] derive: gross minus expenses when no NOI is reported (subject only);
+ *        agentTyped: an NOI the agent typed is used as is.
+ */
+export function noiForMath(l, o = {}) {
+  const inc = (l && l.income) || {};
+  const gross = pos(inc.goi) ?? pos(inc.gsi);
+  const exp = pos(inc.op_exp);
+  const parts = gross != null && exp != null && gross - exp > 0 ? gross - exp : null;
+  const noi = pos(inc.noi);
+  if (noi != null) {
+    if (!o.agentTyped && isMlsListing(l) && gross != null && exp != null && noi >= gross) return { noi: parts, how: parts != null ? 'corrected' : null };
+    return { noi, how: 'reported' };
+  }
+  return o.derive && parts != null ? { noi: parts, how: 'derived' } : { noi: null, how: null };
+}
+
+/** Year built that can be used in averages (1600 to this year + 2), else null. */
+export function usableYear(y, currentYear = new Date().getUTCFullYear()) {
+  return isNum(y) && y >= 1600 && y <= currentYear + 2 ? y : null;
+}
+
+/** Leased listings are left out of price figures (v2.16.6): their "close price" is a monthly rent. */
+export const isLeased = (l) => !!l && l.status === 'leased';
+
+const PF_EDIT_RE = /^income\.unit_mix(?:$|\.)/;
+
+/**
+ * v2.16.6: unit mix with the pro forma rent the math and every surface use. Stored data is never changed.
+ *  - Lines with an actual rent a > 0 and a pro forma rent p > 0 are compared.
+ *  - Every such line with p / a between 9 and 16: p is annual, shown as p / 12 ('converted').
+ *  - No actual rents: p / 12 only when the sum of count x p is within 15% of GSI or GOI ('converted').
+ *  - Any line with p / a over 3 (or in the annual band while others are not) and no conversion: pro forma hidden ('hidden').
+ *  - A rent the agent edited is used as typed ('edited').
+ * @returns {{lines:object[], status:'none'|'ok'|'converted'|'hidden'|'edited'}}
+ */
+export function effectiveUnitMix(listing) {
+  const mix = listing?.income?.unit_mix || [];
+  if (!mix.length) return { lines: [], status: 'none' };
+  if ((listing.edited_fields || []).some((f) => PF_EDIT_RE.test(String(f)))) return { lines: mix, status: 'edited' };
+  const withPf = mix.filter((u) => pos(u.pro_forma_rent) != null);
+  if (!withPf.length) return { lines: mix, status: 'none' };
+  const ratios = mix.filter((u) => pos(u.actual_rent) != null && pos(u.pro_forma_rent) != null).map((u) => u.pro_forma_rent / u.actual_rent);
+  const annualBand = (r) => r >= 9 && r <= 16;
+  let convert = false;
+  if (ratios.length) convert = ratios.every(annualBand);
+  else {
+    const inc = listing.income || {};
+    const sum = withPf.reduce((t, u) => t + (isNum(u.count) && u.count > 0 ? u.count : 1) * u.pro_forma_rent, 0);
+    convert = [pos(inc.gsi), pos(inc.goi)].some((g) => g != null && Math.abs(sum - g) / g <= 0.15);
+  }
+  if (convert) return { lines: mix.map((u) => (isNum(u.pro_forma_rent) ? { ...u, pro_forma_rent: u.pro_forma_rent / 12 } : u)), status: 'converted' };
+  if (ratios.some((r) => r > 3 || annualBand(r))) return { lines: mix.map((u) => ({ ...u, pro_forma_rent: null })), status: 'hidden' };
+  return { lines: mix, status: 'ok' };
+}
+
+/** Listing with its unit mix replaced by effectiveUnitMix() lines (shallow copy; the original is untouched). */
+function withEffectiveMix(listing) {
+  const mix = listing?.income?.unit_mix;
+  if (!mix || !mix.length) return listing;
+  const eff = effectiveUnitMix(listing);
+  return eff.lines === mix ? listing : { ...listing, income: { ...listing.income, unit_mix: eff.lines } };
+}
+
 export function rentRoll(listing) {
-  const mix = listing.income?.unit_mix || [];
+  const mix = withEffectiveMix(listing).income?.unit_mix || [];
   let actual = null, pf = null, missingActual = 0, missingPf = 0;
   for (const u of mix) {
     const c = isNum(u.count) ? u.count : 1;
@@ -55,7 +129,7 @@ export function rentRoll(listing) {
  * side only (partial roll → apples-to-oranges). Rows with neither rent are ignored.
  */
 export function rentUpside(listing) {
-  const mix = listing.income?.unit_mix || [];
+  const mix = withEffectiveMix(listing).income?.unit_mix || [];
   let actual = 0, pf = 0, paired = 0;
   for (const u of mix) {
     const hasA = isNum(u.actual_rent) && u.actual_rent > 0;
@@ -67,7 +141,7 @@ export function rentUpside(listing) {
   }
   if (!paired) return null;
   const r = div(pf, actual);
-  return r == null ? null : r - 1;
+  return r == null || r - 1 > 3 ? null : r - 1; // v2.16.6: never show upside above 300%
 }
 
 /** Σ annual_amount, skipping included_in_tax_bill duplicates when a base_tax line is present. */
@@ -114,18 +188,19 @@ export function annualTax(listing) {
 export function deriveMetrics(listing) {
   const p = listing.prices || {};
   const inc = listing.income || null;
-  const price_basis = isNum(p.close) ? p.close : isNum(p.list) ? p.list : null;
+  // v2.16.6: a price, size or income of 0 or less is "not reported" for the math.
+  const price_basis = pos(p.close) ?? pos(p.list);
   const units = unitsOf(listing);
   const rr = rentRoll(listing);
   const egi = inc ? (isNum(inc.goi) ? inc.goi : isNum(inc.gsi) ? inc.gsi : null) : null;
   return {
     price_basis,
-    price_per_sqft: div(price_basis, listing.sqft),
+    price_per_sqft: div(price_basis, pos(listing.sqft)),
     price_per_unit: div(price_basis, units),
-    sale_to_list: isNum(p.close) ? div(p.close, p.list) : null,
-    sale_to_orig_list: isNum(p.close) ? div(p.close, p.orig_list) : null,
-    implied_cap_rate: inc && isNum(inc.noi) ? div(inc.noi, price_basis) : null,
-    implied_grm: inc && isNum(inc.gsi) ? div(price_basis, inc.gsi) : null,
+    sale_to_list: pos(p.close) != null ? div(p.close, pos(p.list)) : null,
+    sale_to_orig_list: pos(p.close) != null ? div(p.close, pos(p.orig_list)) : null,
+    implied_cap_rate: inc && price_basis != null ? div(noiForMath(listing).noi, price_basis) : null,
+    implied_grm: inc && pos(inc.gsi) != null ? div(price_basis, inc.gsi) : null,
     actual_monthly_rent: rr.actual,
     pro_forma_monthly_rent: rr.pro_forma,
     rent_upside: rentUpside(listing),
@@ -141,7 +216,7 @@ export function deriveMetrics(listing) {
 
 /** Unit-mix lines & totals (mirrors the 'Unit Mix' sheet formulas). */
 export function unitMixTable(listing) {
-  const mix = listing.income?.unit_mix || [];
+  const mix = withEffectiveMix(listing).income?.unit_mix || [];
   const lines = mix.map((u) => {
     const am = isNum(u.actual_rent) ? u.count * u.actual_rent : null;
     const pm = isNum(u.pro_forma_rent) ? u.count * u.pro_forma_rent : null;
@@ -150,7 +225,7 @@ export function unitMixTable(listing) {
       actual_monthly: am, pro_forma_monthly: pm,
       actual_annual: am != null ? am * 12 : null, pro_forma_annual: pm != null ? pm * 12 : null,
       upside_monthly: am != null && pm != null ? pm - am : null,
-      upside_pct: am != null && pm != null && am !== 0 ? pm / am - 1 : null,
+      upside_pct: am != null && pm != null && am !== 0 && pm / am - 1 <= 3 ? pm / am - 1 : null,
     };
   });
   const sum = (k) => lines.reduce((s, l) => s + (isNum(l[k]) ? l[k] : 0), 0);
@@ -159,6 +234,7 @@ export function unitMixTable(listing) {
     actual_annual: sum('actual_annual'), pro_forma_annual: sum('pro_forma_annual'), upside_monthly: sum('upside_monthly'),
   };
   totals.upside_pct = totals.actual_monthly !== 0 ? totals.pro_forma_monthly / totals.actual_monthly - 1 : null;
+  if (totals.upside_pct != null && totals.upside_pct > 3) totals.upside_pct = null;
   return { lines, totals };
 }
 
@@ -181,32 +257,48 @@ export function xlMax(values) { const n = nums(values); return n.length ? Math.m
 export function xlSum(values) { return nums(values).reduce((a, b) => a + b, 0); }
 export function xlCount(values) { return nums(values).length; }
 
-/** Multi-listing KPI bar (SPEC §4.1). Subjects are excluded from statistics. */
-export function marketSummary(listings) {
+/**
+ * Multi-listing KPI bar (SPEC §4.1). Subjects are excluded from statistics.
+ * v2.16.6: prices, $/SqFt, $/Unit need a value above 0; year built 1600 to this year + 2; lot above 0. Leased listings
+ * count in the listing count, units and days on market, and are left out of price, $/SqFt, $/Unit, cap rate, GRM,
+ * sale to list and closed volume (`leased` says how many).
+ */
+export function marketSummary(listings, opts = {}) {
   const comps = (listings || []).filter((l) => l.role !== 'subject');
-  const d = comps.map(deriveMetrics);
+  const priced = comps.filter((l) => !isLeased(l));
+  const all = comps.map(deriveMetrics);
+  const d = priced.map(deriveMetrics);
   const pick = (k) => d.map((x) => x[k]);
   const withNoi = d.filter((x) => x.implied_cap_rate != null);
+  const closes = priced.map((l) => pos(l.prices?.close));
+  const doms = comps.map((l) => (isNum(l.dom) && l.dom >= 0 ? l.dom : null));
+  const grms = d.filter((x) => x.implied_grm != null);
   return {
     count: comps.length,
+    leased: comps.length - priced.length,
     avg_price: xlAverage(pick('price_basis')),
     median_price: xlMedian(pick('price_basis')),
     min_price: nums(pick('price_basis')).length ? xlMin(pick('price_basis')) : null,
     max_price: nums(pick('price_basis')).length ? xlMax(pick('price_basis')) : null,
-    avg_close: xlAverage(comps.map((l) => l.prices.close)),
-    median_close: xlMedian(comps.map((l) => l.prices.close)),
+    avg_close: xlAverage(closes),
+    median_close: xlMedian(closes),
     avg_ppsf: xlAverage(pick('price_per_sqft')),
     median_ppsf: xlMedian(pick('price_per_sqft')),
     avg_ppu: xlAverage(pick('price_per_unit')),
-    median_dom: xlMedian(comps.map((l) => l.dom)),
-    avg_dom: xlAverage(comps.map((l) => l.dom)),
+    median_dom: xlMedian(doms),
+    avg_dom: xlAverage(doms),
     median_cap: withNoi.length >= 2 ? xlMedian(withNoi.map((x) => x.implied_cap_rate)) : null,
     avg_cap: withNoi.length >= 2 ? xlAverage(withNoi.map((x) => x.implied_cap_rate)) : null,
     median_sale_to_list: xlMedian(pick('sale_to_list')),
-    avg_year_built: xlAverage(comps.map((l) => l.year_built)),
-    median_lot: xlMedian(comps.map((l) => l.lot_sqft)),
-    median_grm: d.filter((x) => x.implied_grm != null).length >= 2 ? xlMedian(pick('implied_grm')) : null,
-    total_units: xlSum(pick('units')),
-    closed_volume: xlSum(comps.map((l) => l.prices.close)),
+    avg_year_built: xlAverage(comps.map((l) => usableYear(l.year_built, opts.currentYear))),
+    median_lot: xlMedian(comps.map((l) => pos(l.lot_sqft))),
+    median_grm: grms.length >= 2 ? xlMedian(grms.map((x) => x.implied_grm)) : null,
+    total_units: xlSum(all.map((x) => x.units)),
+    closed_volume: xlSum(closes),
   };
+}
+
+/** "2 leased listings left out of price figures." or '' (v2.16.6). */
+export function leasedNote(n) {
+  return n > 0 ? `${n} leased listing${n === 1 ? '' : 's'} left out of price figures.` : '';
 }

@@ -152,13 +152,16 @@ function readableOn(color, bg, ink, min = 4.5) {
 
 function build(id, p, colors, headerStyle = null, custom = false) {
   const nativeDark = onColor(p.header) === '#FFFFFF';
-  const style = HEADER_STYLES.includes(headerStyle) ? headerStyle : (nativeDark ? 'dark' : 'light');
+  const explicit = HEADER_STYLES.includes(headerStyle) ? headerStyle : null;
+  const style = explicit || (nativeDark ? 'dark' : 'light');
   let header = p.header, headerInk = p.headerInk, rule = p.rule || null, eyebrow = null;
-  if (style === 'light' && nativeDark) {
+  // v2.16.6: an explicit Light is always paper, also for a bright brand color (it stayed a color banner before).
+  if (style === 'light' && (nativeDark || (explicit === 'light' && !isPaperTone(p.header)))) {
     // Light / Print-Friendly: crisp white/ivory paper, title in the theme's primary when it reads well, accent hairline.
     header = p.paper || p.surface; // warm off-white editorial paper
     headerInk = HEX.test(colors.primary) && contrastRatio(colors.primary, header) >= 7 ? colors.primary : p.ink;
-    rule = HEX.test(colors.accent) && contrastRatio(colors.accent, header) >= 1.35 ? colors.accent : (HEX.test(colors.primary) ? colors.primary : p.ink);
+    const visible = (c) => HEX.test(c || '') && contrastRatio(c, header) >= 1.35;
+    rule = visible(colors.accent) ? colors.accent : (visible(colors.primary) ? colors.primary : p.ink);
     eyebrow = readableOn(colors.accent, header, p.ink);
   } else if (style === 'dark' && !nativeDark) {
     // Dark Banner on a natively light theme (Minimal Monochrome): the primary when dark enough, else the ink.
@@ -180,7 +183,17 @@ function build(id, p, colors, headerStyle = null, custom = false) {
     '--th-pin': p.pin, '--th-title-font': p.serif ? SERIF : SANS_DISPLAY,
     '--th-logo-plate': p.logoPlate && darkHeader ? '#FFFFFF' : 'transparent',
   };
-  return { id, label: THEME_LABELS[id] || id, colors, vars, pin: p.pin, serif: !!p.serif, logoPlate: !!p.logoPlate && darkHeader, darkHeader, headerStyle: darkHeader ? 'dark' : 'light', custom };
+  // colorBanner: no header style was picked and the native header is a light color fill (a bright brand color), which
+  // is neither Light / Print-Friendly paper nor a Dark Banner. Brand Studio then selects neither; a share link sends null.
+  const colorBanner = !explicit && !darkHeader && !isPaperTone(header);
+  return { id, label: THEME_LABELS[id] || id, colors, vars, pin: p.pin, serif: !!p.serif, logoPlate: !!p.logoPlate && darkHeader, darkHeader, headerStyle: darkHeader ? 'dark' : 'light', colorBanner, custom };
+}
+
+/** White or a near white neutral (a paper header), as opposed to a color fill (pure yellow is light but not paper). */
+function isPaperTone(c) {
+  if (!HEX.test(c || '')) return true;
+  const rgb = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  return Math.max(...rgb) - Math.min(...rgb) <= 24 && contrastRatio(c, '#FFFFFF') < 1.15;
 }
 
 /** Swatch data for the Brand Studio picker (rendered with the chosen header style, so the preview matches the report). */

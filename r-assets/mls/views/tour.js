@@ -51,6 +51,7 @@ function tourCard(doc, l, n, total, ctx) {
   const fb = (ctx.feedback && ctx.feedback[l.uid]) || {};
   // No photo → no big initials tile: the media cell collapses to the stop badge beside the price (v2.16.4).
   const photo = !!(l.photo && l.photo.data_url);
+  const maps = ctx.print ? '' : mapsLink(l);
   const card = el(doc, 'li', { class: `tour-card${photo ? '' : ' no-photo'}${fb.choice ? ` fb-${fb.choice}` : ''}`, dataset: { uid: l.uid, stop: String(n) } },
     el(doc, 'div', { class: 'tour-media' },
       photo ? listingThumb(doc, l, { cls: 'tour-photo' }) : null,
@@ -66,9 +67,10 @@ function tourCard(doc, l, n, total, ctx) {
       ctx.print && facts(l) ? el(doc, 'div', { class: 'tour-facts', text: facts(l) }) : null,
       // Print: an empty ruled area so the buyer can write during the tour.
       ctx.print ? el(doc, 'div', { class: 'tour-notes', 'aria-hidden': 'true' }, el(doc, 'span', { class: 'tour-notes-label', text: 'Notes' })) : null,
-      ctx.print ? null : el(doc, 'div', { class: 'tour-links' },
-        el(doc, 'a', { class: 'btn ghost tour-maps', href: mapsLink(l), target: '_blank', rel: 'noopener noreferrer', text: 'Open in Maps',
-          on: ctx.onOpenMaps ? { click: () => ctx.onOpenMaps(l.uid) } : null }),
+      ctx.print || (!maps && !ctx.interactive) ? null : el(doc, 'div', { class: 'tour-links' },
+        // v2.16.6 (B20): no "Open in Maps" without a map pin or a street address (it opened an empty search).
+        maps ? el(doc, 'a', { class: 'btn ghost tour-maps', href: maps, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Maps',
+          on: ctx.onOpenMaps ? { click: () => ctx.onOpenMaps(l.uid) } : null }) : null,
         ctx.interactive ? el(doc, 'span', { class: 'tour-move' },
           el(doc, 'button', { type: 'button', class: 'btn text move-btn', 'aria-label': `Move stop ${n} earlier`, disabled: n === 1 ? true : null, text: '▲', on: { click: () => ctx.onMove && ctx.onMove(l.uid, -1) } }),
           el(doc, 'button', { type: 'button', class: 'btn text move-btn', 'aria-label': `Move stop ${n} later`, disabled: n === total ? true : null, text: '▼', on: { click: () => ctx.onMove && ctx.onMove(l.uid, 1) } })) : null),

@@ -17,6 +17,9 @@ import { stripPrivateRemarksText, stripPrivateRemarksList, clientReportTypeLabel
 import { THEMES } from './themes.js';
 import { notesParagraphs } from './commentary.js';
 import { localDateISO } from './format.js';
+import { noiForMath, effectiveUnitMix, usableYear } from './derive.js';
+import { dedupeRegionalFields } from './regional.js';
+import { tourTitle } from './tour.js';
 
 export const SHARE_PAYLOAD_VERSION = 1;
 export const SHARE_MAX_LISTINGS = 60;
@@ -48,17 +51,26 @@ export function shareViewFromLabel(label) {
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const n = (v) => (isNum(v) ? v : null);
 const i = (v) => (isNum(v) ? Math.round(v) : null);
+/** v2.16.6: 0 or below is "not reported" (an older viewer then leaves it out of every figure). */
+const pn = (v) => (isNum(v) && v > 0 ? v : null);
 const s = (v, max) => {
   if (v == null) return null;
   const t = String(v).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
   return t ? t.slice(0, max) : null;
 };
 const d = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+/** v2.16.6: the same line twice (case and spacing aside) travels once, so an older viewer shows it once. */
+const uniqText = (list) => { const seen = new Set(); return list.filter((t) => { const k = t.toLowerCase().replace(/\s+/g, ' '); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const HEX = /^#[0-9A-F]{6}$/i;
 const UID = /^[A-Za-z0-9_.:~-]{1,64}$/;
 
 function shareListing(l, assets, includePhotos) {
   const inc = l.income;
+  // v2.16.6: the payload carries the numbers the extension shows, so a viewer that is not redeployed shows them too:
+  // NOI as the cap rate uses it (null when not reported; an MLS NOI at or above gross becomes gross minus expenses),
+  // pro forma rents per month (null when hidden), and no 0 or negative prices, sizes or years.
+  const noi = inc ? (l.role === 'subject' ? pn(inc.noi) : noiForMath(l).noi) : null;
+  const mix = inc ? effectiveUnitMix(l).lines : [];
   let photo = null;
   if (includePhotos && l.photo && typeof l.photo.data_url === 'string' && assets.length < SHARE_MAX_ASSETS) {
     photo = { asset: assets.length, width: i(l.photo.width), height: i(l.photo.height) };
@@ -73,20 +85,22 @@ function shareListing(l, assets, includePhotos) {
       ? { lat: Math.round(l.geo.lat * 1e6) / 1e6, lng: Math.round(l.geo.lng * 1e6) / 1e6, quality: ['rooftop', 'street', 'approximate'].includes(l.geo.quality) ? l.geo.quality : 'street' } : null,
     status: STATUSES.includes(l.status) ? l.status : 'unknown',
     property_type: PROPERTY_TYPES.includes(l.property_type) ? l.property_type : 'other',
-    prices: { orig_list: n(l.prices?.orig_list), list: n(l.prices?.list), close: n(l.prices?.close), printed_price_per_sqft: n(l.prices?.printed_price_per_sqft), printed_price_per_unit: n(l.prices?.printed_price_per_unit) },
+    prices: { orig_list: pn(l.prices?.orig_list), list: pn(l.prices?.list), close: pn(l.prices?.close), printed_price_per_sqft: n(l.prices?.printed_price_per_sqft), printed_price_per_unit: n(l.prices?.printed_price_per_unit) },
     dates: { on_market: d(l.dates?.on_market), contract: d(l.dates?.contract), close: d(l.dates?.close) },
-    dom: i(l.dom), cdom: i(l.cdom), beds: n(l.beds), baths_total: n(l.baths_total), sqft: n(l.sqft), lot_sqft: n(l.lot_sqft), year_built: i(l.year_built),
+    dom: i(l.dom), cdom: i(l.cdom), beds: n(l.beds), baths_total: n(l.baths_total), sqft: pn(l.sqft), lot_sqft: pn(l.lot_sqft), year_built: i(usableYear(l.year_built)),
     income: inc ? {
-      units_total: i(inc.units_total), gsi: n(inc.gsi), goi: n(inc.goi), op_exp: n(inc.op_exp), noi: n(inc.noi),
+      units_total: i(inc.units_total), gsi: n(inc.gsi), goi: n(inc.goi), op_exp: n(inc.op_exp), noi: n(noi),
       reported_cap_rate: n(inc.reported_cap_rate), reported_grm: n(inc.reported_grm),
-      unit_mix: (inc.unit_mix || []).slice(0, 40).map((u) => ({ count: i(u.count) ?? 1, beds: n(u.beds), baths: n(u.baths), actual_rent: n(u.actual_rent), pro_forma_rent: n(u.pro_forma_rent) })),
+      unit_mix: mix.slice(0, 40).map((u) => ({ count: i(u.count) ?? 1, beds: n(u.beds), baths: n(u.baths), actual_rent: n(u.actual_rent), pro_forma_rent: n(u.pro_forma_rent) })),
     } : null,
     carrying_costs: {
-      items: (l.carrying_costs?.items || []).slice(0, 20).map((c) => ({ kind: COST_KINDS_SHARE.includes(c.kind) ? c.kind : 'other', label_raw: s(c.label_raw, 80) || '', amount: n(c.amount) ?? 0, period: COST_PERIODS_SHARE.includes(c.period) ? c.period : 'annual' })),
+      // v2.16.6 (B19): a $0 or blank cost item is not sent (an older viewer would print "$0 monthly").
+      items: (l.carrying_costs?.items || []).filter((c) => c && isNum(c.amount) && c.amount !== 0).slice(0, 20).map((c) => ({ kind: COST_KINDS_SHARE.includes(c.kind) ? c.kind : 'other', label_raw: s(c.label_raw, 80) || '', amount: n(c.amount) ?? 0, period: COST_PERIODS_SHARE.includes(c.period) ? c.period : 'annual' })),
       tax_rate: n(l.carrying_costs?.tax_rate),
     },
     // Compensation fields and blank-masked labels never travel (the projection already dropped them; defense in depth).
-    regional_fields: clientRegionalFields(l.regional_fields).filter((f) => f.client_visible !== false).slice(0, 16).map((f) => ({
+    // v2.16.6 (B18): one field per key and one Prop 13 note.
+    regional_fields: dedupeRegionalFields(clientRegionalFields(l.regional_fields).filter((f) => f.client_visible !== false)).slice(0, 16).map((f) => ({
       // Key rebuilt from the (masked) label; never carries contact text (see redact.js clientRegionalKey).
       key: clientRegionalKey({ key: s(f.key, 80), label: s(f.label, 80) || '' }).slice(0, 80), label: s(f.label, 80) || '',
       value: typeof f.value === 'boolean' || isNum(f.value) ? f.value : s(f.value, 400),
@@ -94,7 +108,7 @@ function shareListing(l, assets, includePhotos) {
       severity: ['info', 'notice', 'warning'].includes(f.severity) ? f.severity : 'info',
     })),
     public_remarks: s(l.public_remarks, 4000),
-    feature_bullets: (l.feature_bullets || []).map((b) => s(b, 160)).filter(Boolean).slice(0, 4),
+    feature_bullets: uniqText((l.feature_bullets || []).map((b) => s(b, 160)).filter(Boolean)).slice(0, 4),
     photo,
     // Agent names are never shared: a share link is always a client link with agent contacts hidden (the viewer renders
     // with tier2_visible.agent_contacts:false, and share-report nulls these two keys server-side too). Offices stay.
@@ -125,20 +139,24 @@ export function toSharePayload(projection, opts = {}) {
     basis_note: BASIS_NOTE_ENUM.includes(c.basis_note) ? c.basis_note : 'insufficient',
   } : null;
   // Agent Notes: only text the agent typed; blank notes and legacy generated filler are left out (null).
-  const notes = notesParagraphs(projection.commentary).map((b) => s(b, 220)).filter(Boolean).slice(0, 3);
+  const notes = uniqText(notesParagraphs(projection.commentary).map((b) => s(b, 220)).filter(Boolean)).slice(0, 3);
   const commentary = notes.length ? { bullets: notes, grounded: false } : null;
   // The view the link renders: a CMA link needs its subject (else the viewer shows the multi-listing view).
   const view = projection.archetype === 'cma' ? (cma ? 'cma' : null) : projection.archetype === 'market_stats' ? 'market_stats' : null;
   const tourOrder = opts.tourMode && opts.tour && Array.isArray(opts.tour.order) ? opts.tour.order.filter((u) => uids.has(u)) : [];
+  const tourOn = !!opts.tourMode && tourOrder.length > 0;
+  // v2.16.6 (B10): a tour link's automatic title counts the stops ("Santa Ana 92707: 6 stops"), also in a viewer that
+  // is not redeployed (it shows payload.title as is). Only the multi-listing view is a tour.
+  const baseTitle = s(projection.title, 200) || 'MLS Report';
   const payload = {
     v: SHARE_PAYLOAD_VERSION,
-    title: s(projection.title, 200) || 'MLS Report',
+    title: tourOn && !view && projection.archetype !== 'single_property' ? s(tourTitle(baseTitle, tourOrder.length), 200) : baseTitle,
     archetype: projection.archetype === 'single_property' ? 'single_property' : 'multi_listing',
     compiled_on: d(projection.created_at ? localDateISO(projection.created_at) : ''), // the agent's local calendar date
     mls_name: s(projection.source?.mls_name, 80),
     // The view sentinel wins; an MLS label that happens to equal a sentinel is dropped so a link never flips view by accident.
     report_type_label: SHARE_VIEW_LABELS[view] ?? (shareViewFromLabel(projection.source?.report_type_label) ? null : s(projection.source?.report_type_label, 120)),
-    view: { investor: !!opts.investor, tour_mode: !!opts.tourMode && tourOrder.length > 0 },
+    view: { investor: !!opts.investor, tour_mode: tourOn },
     listings,
     cma,
     commentary,

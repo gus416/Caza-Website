@@ -12,6 +12,21 @@
 import { customKey } from './regional.js';
 
 export const MASK = '••••';
+const MASK_RUN_RE = /••••(?:[\s,;:.!?\-–—/|()]*••••)+/g;
+
+/**
+ * One mask for a run of masks, keeping any sentence or line end that was inside the run (v2.16.6 part E): joining two
+ * sentences would put a kept phrase ("Owner is unaware ...") in one sentence with a later sale word and match again.
+ * "A ••••. •••• B" → "A ••••. B"; "••••. ••••." → "••••."; "•••• - ••••" → "••••".
+ */
+function collapseMaskRun(run, offset, str) {
+  const sep = run.split(MASK).join('');
+  const next = str.charAt(offset + run.length);
+  const term = (sep.match(/[.!?]/g) || []).pop() || '';
+  let end = term && !/[.!?]/.test(next) ? term : '';
+  if (sep.includes('\n') && next !== '' && next !== '\n') end += '\n';
+  return MASK + end;
+}
 
 /** Agent-only fields → redaction categories (structural, Tier 1). */
 export const AGENT_ONLY_FIELDS = [
@@ -55,12 +70,42 @@ export const PATTERNS = [
     re: /\d(?:\.\d+)?\s*%\s*(?:to|for)\s*(?:the\s+)?(?:buyer|selling)(?:'?s)?(?:\s+(?:agent|broker|office|side))?/gi,
   },
   {
+    // v2.16.6 (B1): a note that the occupants or seller must not learn of the sale is masked to the end of its sentence.
+    // Tenant / occupant / resident / employee / staff awareness always masks. For seller / owner / they, and for a bare
+    // "do not tell / mention", the same sentence must also name the sale (or, for tell / mention, an occupant), so
+    // "Seller is not aware of any defects" stays. Both guards are bounded to one sentence (an ellipsis "..." does not end it) with no backtracking blowup.
+    key: 'disclosure', category: 'pattern_match', label: 'Occupancy note',
+    re: /\b(?:drive[\s-]?by\s+only|(?:please\s+)?be\s+discreet|(?:the\s+|this\s+)?(?:sale|listing)\s+is\s+confidential|confidential\s+(?:sale|listing)|(?:(?:please\s+)?(?:do\s+not|don['’]?t)|never)\s+(?:disturb|contact|approach|bother|alert|inform|tell|(?:talk|speak)\s+(?:to|with)|knock(?:\s+on)?|discuss(?:\s+(?:the\s+)?(?:sale|listing))?\s+with)\s+(?:(?:the|any|your|our|their|current|existing|present)\s+){0,2}(?:tenants?|occupants?|residents?|sellers?|owners?|employees?|staff)|(?:do\s+not|don['’]?t|never)\s+walk\s+(?:on\s+|onto\s+|around\s+)?(?:the\s+)?(?:property|grounds|premises|site)|(?:tenants?|occupants?|residents?|employees?|staff)\s+(?:(?:(?:are|is)\s+not|aren['’]?t|isn['’]?t|not)(?:\s+yet)?\s+aware|(?:(?:are|is)\s+)?unaware|(?:(?:do|does)\s+not|don['’]?t|doesn['’]?t)\s+know|(?:have|has)\s+no\s+idea|(?:(?:have|has)\s+not|haven['’]?t|hasn['’]?t)\s+been\s+(?:told|informed|notified|made\s+aware)|(?:(?:were|was)\s+not|weren['’]?t|wasn['’]?t)\s+(?:told|informed|notified|made\s+aware))|(?:sellers?|owners?|they)\s+(?:(?:(?:are|is)\s+not|aren['’]?t|isn['’]?t|not)(?:\s+yet)?\s+aware|(?:(?:are|is)\s+)?unaware|(?:(?:do|does)\s+not|don['’]?t|doesn['’]?t)\s+know|(?:have|has)\s+no\s+idea|(?:(?:have|has)\s+not|haven['’]?t|hasn['’]?t)\s+been\s+(?:told|informed|notified|made\s+aware)|(?:(?:were|was)\s+not|weren['’]?t|wasn['’]?t)\s+(?:told|informed|notified|made\s+aware))(?:(?<=\b(?:sell|selling|sale|sold|listed|listing|market|moving)\b(?:[^.!?\n]|\.{2,}(?!\.)){0,240})|(?=(?:[^.!?\n]|\.{2,}(?!\.)){0,200}\b(?:sell|selling|sale|sold|listed|listing|market|moving)\b))|(?:do\s+not|don['’]?t)\s+(?:tell|mention)\b(?:(?<=\b(?:(?:tenants?|occupants?|residents?|employees?|staff)|(?:sell|selling|sale|sold|listed|listing|market|moving))\b(?:[^.!?\n]|\.{2,}(?!\.)){0,240})|(?=(?:[^.!?\n]|\.{2,}(?!\.)){0,200}\b(?:(?:tenants?|occupants?|residents?|employees?|staff)|(?:sell|selling|sale|sold|listed|listing|market|moving))\b)))\b[^.!?\n]{0,160}/gi,
+  },
+  {
+    // v2.16.6 (B1): "Compensation: 2.5%", "comp 2.5%", "$5,000 bonus to selling agent". A bare "comp" needs a % or $ amount
+    // ("Sold comp: 123 Main St" stays).
+    key: 'comp_plain', category: 'compensation', label: 'Compensation',
+    re: /(?:\bcompensation\b(?:\s*[:=]\s*|\s+(?=\$?\d))|\bcomp\b\s*[:=]?\s*(?=\$\s?\d|\d[\d,]*(?:\.\d+)?\s*%))(?:[^.;\n]|\.(?=\d)){0,60}|(?:\$?\d[\d,]*(?:\.\d+)?\s*%?\s*)?\bbonus\s+(?:to|for)\s+(?:the\s+)?(?:selling|buyer'?s?|buying)\s+(?:agent|broker|office)(?:[^.;\n]|\.(?=\d)){0,60}/gi,
+  },
+  {
     key: 'occupancy', category: 'pattern_match', label: 'Occupancy note',
     re: /\b(?:drive[\s-]?by\s+only|do\s+not\s+disturb(?:\s+(?:the\s+)?(?:tenants?|occupants?|residents?|sellers?|owners?))?|tenants?\s+(?:are|is)\s+(?:not\s+|un)aware(?:\s+(?:of\s+(?:the\s+)?sale|(?:that\s+)?we\s+are\s+selling(?:\s+yet)?))?)\b/gi,
   },
   {
     key: 'showing', category: 'showing', label: 'Showing note',
     re: /\b(?:showing\s*time|supra(?:\s*(?:e?key|box))?|call\s+(?:the\s+)?(?:listing\s+)?(?:agent|LA|office)(?:\s+(?:first|for\s+(?:access|appointments?|showings?)))?|text\s+(?:the\s+)?(?:listing\s+)?agent)\b/gi,
+  },
+  {
+    // v2.16.6 (B1): Wi-Fi or door passwords. Not a bare "pin" (a parcel term).
+    key: 'credential', category: 'lockbox', label: 'Password',
+    re: /\b(?:wi-?fi\s*(?:(?:password|pass|pw|code|key)\s*(?:is\b|:|=)|[:=])|(?:password|passcode)\s*(?:is\b|[:=]|\s-\s))\s*[^\s.,;]+|\b(?:password|passcode)\s+(?=[^\s.,;]*\d)[^\s.,;]+/gi,
+  },
+  {
+    // v2.16.6 (B1): where the key is ("Key under mat", "keys are in the lockbox"). Never "keys at closing", "Turn-key inside",
+    // "Low-key hidden gem".
+    key: 'key_location', category: 'lockbox', label: 'Key location',
+    re: /(?<!\b(?:turn|low)[\s-])\bkeys?\s+(?:(?:is|are)\s+)?(?:(?:under|behind|inside|beneath)\b|hidden\s+(?:under|behind|in|inside|at)\b|(?:in|at|with)\s+(?:the\s+|a\s+)?(?:lock\s*-?\s*box|mail\s*box|mat|door\s*mat|planter|office|manager|neighbou?r))[^.;!?\n]{0,80}/gi,
+  },
+  {
+    // v2.16.6 (B1): "Vacant, go direct", "Go & show". Not "go directly to the beach".
+    key: 'showing_direct', category: 'showing', label: 'Showing note',
+    re: /\bgo\s+(?:direct|(?:and|&|n)\s+show)\b/gi,
   },
 ];
 
@@ -93,6 +138,8 @@ export function maskText(text, ctx) {
       return overridden ? match : MASK;
     });
   }
+  // v2.16.6: adjacent masks joined only by spaces or punctuation read as one ("•••• - ••••" → "••••").
+  if (out.includes(MASK)) out = out.replace(MASK_RUN_RE, collapseMaskRun);
   return { text: out, events };
 }
 
@@ -149,7 +196,7 @@ export const CATEGORY_LABELS = {
  */
 export const COMP_KEY_RE = /\b(bac|cbb|bbc|soc|commissions?|compensation|co ?op(erating)? comp\w*|co ?op ?(%|pct|percent|split)|comp(ensation)? (to|for) (the )?(buyer'?s?|selling|co ?op|cooperating|sub)|(buyer'?s?|coop|cooperating|sub)( (agent|agency|broker|office))? comp\w*|(selling|listing) (agent|agency|broker|office) comp\w*)(?!\w)/;
 
-const COMP_LABEL_PATTERNS = PATTERNS.filter((p) => p.key === 'commission' || p.key === 'commission_pct').map((p) => p.re);
+const COMP_LABEL_PATTERNS = PATTERNS.filter((p) => p.key === 'commission' || p.key === 'commission_pct' || p.key === 'comp_plain').map((p) => p.re);
 
 export function normalizeFieldKey(key) {
   return String(key ?? '').toLowerCase().replace(/[_\-.:\s]+/g, ' ').trim();
@@ -220,6 +267,7 @@ export const SHARE_FIELD_LABELS = Object.freeze({
 export const PATTERN_KIND_LABELS = Object.freeze({
   access_code: 'access code', email: 'email', phone: 'phone', commission: 'compensation', commission_pct: 'compensation',
   occupancy: 'occupancy note', showing: 'showing note',
+  disclosure: 'occupancy note', comp_plain: 'compensation', credential: 'password', key_location: 'key location', showing_direct: 'showing note',
 });
 
 /** Human label for a listing- or report-relative field path ("regional_fields.2.value" → "Local field"). */

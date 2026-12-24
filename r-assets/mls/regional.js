@@ -186,15 +186,37 @@ export function makeRegionalField(match, value, raw_text, opts = {}) {
 
 export const PROP13_MESSAGE = "Property taxes reassess to purchase price at sale; the seller's current bill is not a guide.";
 
+const PROP13_LABEL = /\bprop(?:osition)?\.?\s*13\b/i;
+const regionalKind = (f) => (f && (f.key === 'ca.prop13_reassessment' || PROP13_LABEL.test(String(f.label || ''))) ? 'prop13'
+  : f && /(^|\.)rent_control$/.test(String(f.key || '')) ? 'rent_control' : null);
+
+/**
+ * v2.16.6 (B18): one chip per field. A repeated key, or a second "Prop 13" (or rent control) field, is dropped; the
+ * first one wins, so a value the MLS printed is kept over the one Caza derives (derived fields are added last).
+ */
+export function dedupeRegionalFields(fields) {
+  const seen = new Set();
+  const out = [];
+  for (const f of Array.isArray(fields) ? fields : []) {
+    if (!f) continue;
+    const ids = [f.key ? `k:${f.key}` : null, regionalKind(f) ? `c:${regionalKind(f)}` : null].filter(Boolean);
+    if (ids.some((id) => seen.has(id))) continue;
+    ids.forEach((id) => seen.add(id));
+    out.push(f);
+  }
+  return out;
+}
+
 /** Derived regional fields (computed locally, idempotent). */
 export function deriveRegionalFields(listing) {
-  const fields = (listing.regional_fields || []).filter((f) => f.origin !== 'derived');
+  const fields = dedupeRegionalFields((listing.regional_fields || []).filter((f) => f.origin !== 'derived'));
   const state = listing.address?.state;
-  if (state === 'CA' && deriveMetrics(listing).price_basis != null) {
+  // v2.16.6 (B18): the Prop 13 note is added only when the listing does not already carry one.
+  if (state === 'CA' && deriveMetrics(listing).price_basis != null && !fields.some((f) => regionalKind(f) === 'prop13')) {
     fields.push({ key: 'ca.prop13_reassessment', state_scope: 'CA', label: 'Prop 13 reassessment', value: PROP13_MESSAGE,
       value_type: 'text', raw_text: null, severity: 'notice', origin: 'derived', client_visible: true });
   }
-  if (state === 'CA' && listing.income?.rent_control != null && !fields.some((f) => f.key === 'ca.rent_control')) {
+  if (state === 'CA' && listing.income?.rent_control != null && !fields.some((f) => regionalKind(f) === 'rent_control')) {
     fields.push({ key: 'ca.rent_control', state_scope: 'CA', label: 'Rent control / stabilization', value: listing.income.rent_control,
       value_type: 'bool', raw_text: null, severity: 'notice', origin: 'derived', client_visible: true });
   }
