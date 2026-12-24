@@ -22,10 +22,9 @@
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20261217a">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,82 +80,168 @@
       <a href="/tools">Tools</a>
       <a href="/#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=pricing">Add to Chrome</a>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=pricing">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="/#features">Features</a>
+        <a href="/pricing" aria-current="page">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </details>
   </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
 </header>
 
-<main id="main">
-<div class="page-band"><div class="wrap page-head doc-head">
+<main id="main" class="pricing-page">
+<div class="page-band price-hero"><div class="wrap page-head doc-head price-head">
 <h1>Pricing</h1>
-<p class="updated">Last updated: December 17, 2026 (Caza 2.13.2)</p>
+<p class="updated">Last updated December 23, 2026 (Caza 2.16.3)</p>
 </div></div>
-<div class="wrap"><article class="doc">
+<div class="price-wrap">
+<div class="wrap">
+<div class="bill">
+<fieldset>
+<legend>Show membership price</legend>
+<label><input type="radio" name="bill" id="bill-y" value="yearly" checked>Yearly <span class="save">Save $44.88</span></label>
+<label><input type="radio" name="bill" id="bill-m" value="monthly">Monthly</label>
+</fieldset>
+</div>
+<div class="plans">
+<section class="plan plan-free" aria-labelledby="plan-free-h">
+<h2 id="plan-free-h">Without a membership</h2>
+<p class="amt"><b>$0</b><span>a month</span></p>
+<p class="per">No Caza account and no card.</p>
+<ul>
+<li>Demand Score, sorting, investor numbers and renter view</li>
+<li>3 sales comps and 3 rental comps reports a month</li>
+<li>Unlimited CSV and TSV compiles, 2 MLS PDFs a month</li>
+<li>CMA and Market Stats views</li>
+<li>PDF export with your name and phone</li>
+</ul>
+<a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=pricing">Add to Chrome</a>
+<p class="after">Works in Chrome on desktop.</p>
+</section>
+<section class="plan plan-pro" aria-labelledby="plan-pro-h">
+<h2 id="plan-pro-h">Caza membership</h2>
+<p class="amt"><span class="price-y"><b>$99</b> <span>a year</span></span><span class="price-m"><b>$11.99</b> <span>a month</span></span></p>
+<p class="per"><span class="price-y">Save $44.88 compared with paying monthly.</span><span class="price-m">Or $99 a year, and save $44.88.</span></p>
+<ul>
+<li>Everything without a membership</li>
+<li>Unlimited sales comps and rental comps reports</li>
+<li>40 MLS PDFs a month</li>
+<li>Excel export</li>
+<li>Logo, headshot, colors and themes</li>
+<li>Client links and Buyer Tour</li>
+</ul>
+<a class="btn btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=pricing">Add to Chrome</a>
+<p class="after">Then choose Join in the Caza popup.</p>
+</section>
+</div>
+<p class="price-terms"><span>No trial.</span><span>Cancel anytime.</span><span>Full refund within 7 days of first payment.</span><span>Checkout starts in the Caza popup.</span></p>
 
+<article class="price-body">
 <div class="summary">
-<p><strong>Summary.</strong> The Demand Score, sorting, hover cards, Investor numbers and the renter view work without a membership. Sales comps and rental comps include 3 reports a month each. A Caza membership makes both unlimited for $11.99 a month or $99 a year. No trial. Cancel anytime.</p>
+<p class="summary-k">Summary</p>
+<p>The Demand Score, sorting, hover cards, Investor numbers and the renter view work without a membership. Sales comps and rental comps include 3 reports a month each. The MLS Report Compiler handles CSV and TSV exports without a limit and 2 MLS PDFs a month. A Caza membership makes comps reports unlimited and adds 40 MLS PDFs a month, Excel export, full branding, client links and Buyer Tour, for $11.99 a month or $99 a year. No trial. Cancel anytime.</p>
 </div>
 
+<section class="compare" aria-labelledby="compare-h">
+<h2 id="compare-h" class="h2">Compare plans</h2>
 <div class="table-wrap">
-<table>
-<thead><tr><th scope="col">&nbsp;</th><th scope="col">Without a membership</th><th scope="col">Caza membership</th></tr></thead>
+<table class="ptable">
+<thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Without a membership</th><th scope="col">Caza membership</th></tr></thead>
 <tbody>
-<tr><td>Demand Score, sort by score, saves, views or price cuts, hover cards</td><td>Included</td><td>Included</td></tr>
-<tr><td>Investor numbers on the listing (cap rate, cash flow, DSCR, cash-on-cash)</td><td>Included</td><td>Included</td></tr>
-<tr><td>Renter view on rental listings</td><td>Included</td><td>Included</td></tr>
-<tr><td>Sales comps reports (drawer and PDF)</td><td>3 a month</td><td>Unlimited</td></tr>
-<tr><td>Rental comps reports (drawer and PDF, including Find rents for a unit)</td><td>3 a month</td><td>Unlimited</td></tr>
-<tr><td>Report branding on comps reports and PDFs: your logo, headshot, name, brokerage, contact details, license number and report color; the &ldquo;Comps by Caza&rdquo; footer is optional</td><td>&mdash;</td><td>Included</td></tr>
-<tr><td>Price</td><td>$0</td><td><strong>$11.99 a month</strong>, or $99 a year (save $44.88)</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="3">On Zillow</th></tr>
+<tr><th scope="row">Demand Score, sort by score, saves, views or price cuts, hover cards</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">Investor numbers on the listing (cap rate, cash flow, DSCR, cash-on-cash)</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">Renter view on rental listings</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">Sales comps reports (drawer and PDF)</th><td>3 a month</td><td class="yes">Unlimited</td></tr>
+<tr><th scope="row">Rental comps reports (drawer and PDF, including Find rents for a unit)</th><td>3 a month</td><td class="yes">Unlimited</td></tr>
+<tr><th scope="row">Report branding on comps reports and PDFs: your logo, headshot, name, brokerage, contact details, license number and report color; the &ldquo;Comps by Caza&rdquo; footer is optional</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="3">MLS Report Compiler</th></tr>
+<tr><th scope="row">MLS CSV and TSV compiles</th><td class="yes">Unlimited</td><td class="yes">Unlimited</td></tr>
+<tr><th scope="row">MLS PDF compiles</th><td>2 a month</td><td class="yes">40 a month</td></tr>
+<tr><th scope="row">CMA and Market Stats views</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">PDF export</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">Excel export</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+<tr><th scope="row">Client links and Buyer Tour</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+<tr class="price-row"><th scope="row">Price</th><td>$0</td><td><strong>$11.99 a month</strong>, or $99 a year (save $44.88)</td></tr>
 </tbody>
 </table>
 </div>
+</section>
 
+<div class="price-qs">
+<section class="doc-sec">
 <h2>How to join</h2>
 <p>Membership starts from the Caza popup in Chrome: click Join and choose monthly or yearly. The website can&rsquo;t start checkout, because ExtensionPay ties the membership to your Caza install. <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=pricing">Add Caza to Chrome</a> first if you haven&rsquo;t.</p>
-
+</section>
+<section class="doc-sec">
 <h2>What counts as a report</h2>
 <p>Sales comps and rental comps are counted separately, 3 of each a month. One report is one listing a month (or, for an apartment building or an address you type, one address): the first time Caza shows comps for it. Changing the distance, adding older sales, reopening, printing or copying that listing never uses another. A search that fails (Zillow&rsquo;s check, an expired click, no results) never counts. Both counts start over on the 1st.</p>
-
-<h2>Restore after a reinstall or on a new computer</h2>
-<p>Members: Caza popup &rarr; &ldquo;Already paid? Log in&rdquo;, with the email you paid with.</p>
-
-<h2>Cancel anytime</h2>
-<p>Caza popup &rarr; Manage membership. Your membership stays active until the end of the period you paid for. Refunds are in the <a href="/terms#refunds">terms of sale</a>.</p>
-
+</section>
+<section class="doc-sec">
 <h2>Seller and payment</h2>
 <p>Caza, not Google, sells the membership. Payment is handled by ExtensionPay on Stripe; Caza never sees your card. Sales tax may be added where Caza is required to collect it. See the <a href="/privacy#membership">privacy policy</a> for what ExtensionPay and Stripe receive.</p>
+</section>
+<section class="doc-sec">
+<h2>Cancel anytime</h2>
+<p>Caza popup &rarr; Manage membership. Your membership stays active until the end of the period you paid for. Refunds are in the <a href="/terms#refunds">terms of sale</a>.</p>
+</section>
+<section class="doc-sec">
+<h2>Restore after a reinstall or on a new computer</h2>
+<p>Members: Caza popup &rarr; &ldquo;Already paid? Log in&rdquo;, with the email you paid with.</p>
+</section>
+</div>
 
-<h2>Questions</h2>
-<h3>Is there a trial?</h3>
-<p>No, there is no trial. Without a membership you get 3 sales comps and 3 rental comps reports every month, plus the Demand Score, sorting, Investor numbers and the renter view.</p>
-<h3>Do I need an account?</h3>
-<p>No Caza account. Members check out with an email on ExtensionPay, and use the same email to log in on another computer.</p>
-<h3>What happens if I cancel?</h3>
-<p>Reports stay unlimited until the end of the period you paid for. After that you are back to 3 sales comps and 3 rental comps reports a month.</p>
-<h3>Can I get a refund?</h3>
-<p>Yes. You get a full refund if you ask within 7 days of your first payment, monthly or yearly. After that there are no partial refunds unless the law requires one, and billing errors are always refunded. See the <a href="/terms#refunds">terms of sale</a>.</p>
-</article></div>
+<section class="price-faq" aria-labelledby="pq-h">
+<h2 id="pq-h" class="h2">Questions</h2>
+<div class="qa"><h3>Is there a trial?</h3>
+<p>No, there is no trial. Without a membership you get 3 sales comps and 3 rental comps reports every month, plus the Demand Score, sorting, Investor numbers and the renter view.</p></div>
+<div class="qa"><h3>Do I need an account?</h3>
+<p>No Caza account. Members check out with an email on ExtensionPay, and use the same email to log in on another computer.</p></div>
+<div class="qa"><h3>What happens if I cancel?</h3>
+<p>Reports stay unlimited until the end of the period you paid for. After that you are back to 3 sales comps and 3 rental comps reports a month.</p></div>
+<div class="qa"><h3>Can I get a refund?</h3>
+<p>Yes. You get a full refund if you ask within 7 days of your first payment, monthly or yearly. After that there are no partial refunds unless the law requires one, and billing errors are always refunded. See the <a href="/terms#refunds">terms of sale</a>.</p></div>
+</section>
+</article>
+</div>
+</div>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
+  <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
-      <p>Demand, comps and investor numbers for Zillow listings. A Chrome extension.</p>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="/#features">Features</a>
-      <a href="/examples">Examples</a>
-      <a href="/blog">Guides</a>
-      <a href="/tools">Tools</a>
-      <a href="/blog#renters">For renters</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/how-caza-gets-its-numbers">How Caza works</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms of sale</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="mailto:gus@usecaza.com">Contact</a>
-      <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
     </nav>
   </div>
   <div class="wrap foot-legal">

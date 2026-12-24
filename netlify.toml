@@ -37,6 +37,19 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Self-hosted woff2 fonts (Inter, Newsreader). Not /*.woff2, so the /r-assets/* one-hour rule stays as is.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+# Revamp crops (Dec 2026): new files get new names, so long cache
+[[headers]]
+  for = "/img/v3/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Demo videos: file names are versioned by content, so long cache
 [[headers]]
   for = "/video/*.mp4"
