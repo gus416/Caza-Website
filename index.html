@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261223b">
+<link rel="stylesheet" href="/site.css?v=20261223d">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -279,7 +279,7 @@
       </nav>
     </details>
   </div>
-  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
 </header>
 
 <main id="main">
@@ -287,11 +287,11 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap g12">
     <div class="hero-copy">
-      <h1 id="hero-h">Turn an MLS export into a report your client can read.</h1>
-      <p class="lede">Caza is a Chrome extension for agents and brokers. Drop in an MLS PDF, CSV or TSV and get a branded report with private remarks, lockbox notes and compensation taken out. It works without board setup or an IDX feed.</p>
+      <h1 id="hero-h">Turn MLS exports and Zillow listings into client reports.</h1>
+      <p class="lede">Caza is a Chrome extension for agents and brokers: drop in an MLS export for a branded report, CMA range and share link, or open a Zillow listing for sales comps, rental comps and investor numbers.</p>
       <div class="hero-cta">
         <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=home">Add to Chrome</a>
-        <a class="link link-light arrow" href="/guides/mls-report-compiler-tutorial">Read the tutorial</a>
+        <a class="link link-light arrow" href="#mls-reports">See how it works</a>
       </div>
       <p class="hero-fine"><b>Rated 5.0 from 6 ratings</b> on the Chrome Web Store. Free to start, no Caza account.</p>
     </div>
@@ -336,11 +336,15 @@
       <p class="art-tag t2" aria-hidden="true"><i>2</i>Client-Ready report</p>
       <div class="hero-report">
         <picture>
-          <source media="(max-width: 859px)" srcset="/img/v3/hero-report-m-640.webp 640w, /img/v3/hero-report-m-760.webp 760w, /img/v3/hero-report-m-1280.webp 1280w" sizes="(max-width: 600px) calc(100vw - 40px), 560px" width="1280" height="605">
+          <source media="(max-width: 1099px)" srcset="/img/v3/hero-report-m-640.webp 640w, /img/v3/hero-report-m-760.webp 760w, /img/v3/hero-report-m-1280.webp 1280w" sizes="(max-width: 600px) calc(100vw - 40px), 560px" width="1280" height="605">
           <img src="/img/v3/hero-report-1280.webp" srcset="/img/v3/hero-report-640.webp 640w, /img/v3/hero-report-1280.webp 1280w" sizes="(min-width: 1100px) 470px, 40vw" width="1280" height="1010" fetchpriority="high" alt="A Client-Ready MLS report made with Caza: Harbor Point Realty logo, agent Maya Castillo, Santa Ana 92707 with 10 listings, agent notes, a median price of $1,725,000, a median of $421.18 per square foot and a street map of the comps. Sample data.">
         </picture>
       </div>
-      <figcaption class="bars-note"><b>Orange bars</b> mark what Client-Ready mode takes out: private remarks, showing instructions, lockbox and compensation. Sample data.</figcaption>
+      <p class="art-tag t3" aria-hidden="true"><i>3</i>On a Zillow listing</p>
+      <div class="hero-zillow">
+        <img class="zl-panel" src="/img/v3/hero-zillow-420.webp" srcset="/img/v3/hero-zillow-420.webp 420w, /img/v3/hero-zillow-838.webp 838w" sizes="(max-width: 859px) min(calc(100vw - 40px), 560px), 400px" width="838" height="380" fetchpriority="low" alt="The Caza bar on a Zillow listing: Demand Score 90, Hot, with 365 saves, 3,661 views, 30 days and 12 saves a day, buttons for Sales comps, Investor numbers and Rental comps, a cap rate after capex of 1.8% and a monthly cash flow of -$7,790. Sample data.">
+      </div>
+      <figcaption class="bars-note"><b>Orange bars</b> mark what Client-Ready mode takes out: private remarks, showing instructions, lockbox and compensation. On Zillow, Caza adds the Demand Score, comps and investor numbers to the listing. Sample data.</figcaption>
     </figure>
   </div>
 </section>
@@ -348,7 +352,7 @@
 <section class="band" id="mls-reports" aria-labelledby="mls-h">
   <div class="wrap">
     <div class="steps-head">
-      <h2 id="mls-h" class="h2">From export to client report in three steps.</h2>
+      <h2 id="mls-h" class="h2">Turn an MLS export into a report your client can read.</h2>
       <p class="links"><a class="arrow" href="/guides/mls-report-compiler-tutorial">Step-by-step tutorial</a><a class="arrow" href="/guides/mls-report-compiler">What&rsquo;s new in the MLS Report Compiler</a></p>
     </div>
     <ol class="mls-steps">
@@ -362,7 +366,7 @@
         <span class="n" aria-hidden="true">2</span>
         <h3>Choose what clients see.</h3>
         <p>Client-Ready mode removes private remarks, lockbox and showing instructions, compensation and listing agent contacts. Remove a listing with one click, undo any time.</p>
-        <div class="frame"><div><img class="fade-r" src="/img/v3/step-share-465.webp" width="465" height="310" loading="lazy" alt="Caza's Share this report dialog: agent-only content, private remarks, showing instructions, compensation and listing-agent contacts are never included. 14 listings, Client-Ready version, expires in 30 days."></div></div>
+        <div class="frame"><div><picture><source media="(max-width: 859px)" srcset="/img/v3/step-share-m-776.webp" width="776" height="536"><img class="fade-r" src="/img/v3/step-share-465.webp" width="465" height="310" loading="lazy" alt="Caza's Share this report dialog: agent-only content, private remarks, showing instructions, compensation and listing-agent contacts are never included. 14 listings, Client-Ready version, expires in 30 days."></picture></div></div>
       </li>
       <li>
         <span class="n" aria-hidden="true">3</span>
@@ -814,7 +818,7 @@
   });
 })();
 </script>
-<script src="/m.js?v=20261217a" defer></script>
+<script src="/m.js?v=20261223a" defer></script>
 <script src="/ga.js?v=20261104a" defer></script>
 </body>
 </html>

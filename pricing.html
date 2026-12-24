@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261223b">
+<link rel="stylesheet" href="/site.css?v=20261223d">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -93,7 +93,7 @@
       </nav>
     </details>
   </div>
-  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
 </header>
 
 <main id="main" class="pricing-page">
@@ -248,7 +248,7 @@
     <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
   </div>
 </footer>
-<script src="/m.js?v=20261217a" defer></script>
+<script src="/m.js?v=20261223a" defer></script>
 <script src="/ga.js?v=20261104a" defer></script>
 </body>
 </html>
