@@ -25,6 +25,12 @@ export function fmtNum(v, decimals = 0) {
   return v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
+/** Baths with up to 2 decimals, trailing zeros trimmed: 2 → "2", 1.5 → "1.5", 1.75 → "1.75" (v2.16.4). */
+export function fmtBaths(v) {
+  if (!isNum(v)) return '—';
+  return fmtNum(v, Math.round(v * 100) % 10 ? 2 : Math.round(v * 10) % 10 ? 1 : 0);
+}
+
 export function fmtPct(v, decimals = 2) {
   if (!isNum(v)) return '—';
   return (v * 100).toFixed(decimals) + '%';

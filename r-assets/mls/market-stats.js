@@ -75,12 +75,16 @@ export function binStep(min, max) {
   return ok.find((s) => count(s) >= 4) || ok[0] || steps[steps.length - 1];
 }
 
-/** "$900K", "$1.0M", "$1.25M" */
+/** "$2.5K", "$12K", "$900K", "$1.0M", "$1.25M". v2.16.4 (N10): 999,600 → "$1.0M" (never "$1000K"); under 10K keeps one decimal. */
 export function fmtShortUSD(v) {
   if (!isNum(v)) return '';
   const a = Math.abs(v);
-  if (a >= 1e6) { const m = a / 1e6; return `$${m.toFixed(Math.round(m * 100) % 10 === 0 ? 1 : 2)}M`; }
-  if (a >= 1e3) return `$${Math.round(a / 1e3)}K`;
+  const toM = (x) => { const m = x / 1e6; return `$${m.toFixed(Math.round(m * 100) % 10 === 0 ? 1 : 2)}M`; };
+  if (a >= 1e6 || Math.round(a / 1e3) >= 1000) return toM(a);
+  if (a >= 1e3) {
+    const k1 = Math.round(a / 100) / 10;
+    return k1 < 10 && k1 % 1 ? `$${k1.toFixed(1)}K` : `$${Math.round(a / 1e3)}K`;
+  }
   return `$${Math.round(a)}`;
 }
 

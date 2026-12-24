@@ -12,11 +12,14 @@ import { brandHeader, brandFooter, statusChip, listingThumb, listingCard, remove
 import { commentaryBlock } from './commentary.js';
 import { rangeCard, indicatorTable, manualRangeEditor } from './cma.js';
 import { compTable } from './multi-listing.js';
-import { CMA_DISCLAIMER, BASIS_NOTES, netAdjustment, computeCma } from '../cma.js';
+import { CMA_DISCLAIMER, BASIS_NOTES, netAdjustment, computeCma, noiForMath } from '../cma.js';
 import { deriveMetrics, unitsOf, xlMedian } from '../derive.js';
 import { fmtUSD, fmtNum, fmtPct, fmtDate, displayAddress, cityStateZip, propertyTypeLabel } from '../format.js';
 import { resolveView, classifyListing } from '../property-mode.js';
 import { GROUP_OF_STATUS } from '../status-style.js';
+
+/** v2.16.4 (N6): true in every case (agent adjustments, a redacted price or a trimmed payload), so no logic depends on it. */
+export const ADJ_NOTE = 'This range was set by your agent and may reflect adjustments not shown here.';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const DASH = '–';
@@ -117,7 +120,7 @@ function rangeSection(doc, report, ctx, info) {
       el(doc, 'p', { class: 'nodata-text', text: reason }),
       interactive ? el(doc, 'details', { class: 'manual-range-wrap', open: ui.manualOpen ? true : null }, el(doc, 'summary', { text: 'Enter your own range' }), manualRangeEditor(doc, cma, ui)) : null);
   }
-  const ind = indicatorTable(doc, cma);
+  const ind = indicatorTable(doc, cma, { subject: (report.listings || []).find((l) => l.role === 'subject') || null, edit: interactive ? ui : null });
   return el(doc, 'section', { class: 'cma-range-section' },
     el(doc, 'div', { class: 'cma-range-head' },
       el(doc, 'div', {}, el(doc, 'div', { class: 'section-eyebrow', text: 'Opinion of value' }), el(doc, 'h2', { class: 'cma-title', text: 'Suggested value range' }))),
@@ -131,12 +134,13 @@ function compRow(l, cma, subject, hideAdj) {
   const price = d.price_basis;
   const adjPrice = isNum(price) ? price + adj : null;
   const units = d.units;
-  const inc = l.income || {};
+  const capNoi = noiForMath(l).noi;
   return {
     l, d, adj, price, adjPrice, sqft: isNum(l.sqft) ? l.sqft : null,
     ppsf: isNum(adjPrice) && isNum(l.sqft) && l.sqft > 0 ? adjPrice / l.sqft : null,
     ppu: isNum(adjPrice) && isNum(units) && units > 0 ? adjPrice / units : null,
-    cap: isNum(adjPrice) && adjPrice > 0 && isNum(inc.noi) && inc.noi > 0 ? inc.noi / adjPrice : null,
+    // Same NOI as the range math (v2.16.4): unreported (0) is blank, a printed NOI equal to gross uses gross minus expenses.
+    cap: isNum(adjPrice) && adjPrice > 0 && isNum(capNoi) ? capNoi / adjPrice : null,
     sqftDiff: isNum(l.sqft) && isNum(subject.sqft) && subject.sqft > 0 ? (l.sqft - subject.sqft) / subject.sqft : null,
   };
 }
@@ -334,7 +338,7 @@ export function renderCmaReport(doc, report, ctx0) {
         !ctx.print ? el(doc, 'div', { class: 'section-actions' },
           ctx.cmaUi && ctx.cmaUi.interactive && Array.isArray(cma.comps_selected) ? el(doc, 'button', { type: 'button', class: 'btn text small-btn', dataset: { action: 'auto-comps' }, text: 'Use automatic selection', on: { click: () => ctx.cmaUi.onResetComps && ctx.cmaUi.onResetComps() } }) : null,
           removedPill(doc, ctx)) : null),
-      sharedAdj ? el(doc, 'p', { class: 'cma-note adj-note', text: 'The range includes your agent’s adjustments to the comparables.' }) : null,
+      sharedAdj ? el(doc, 'p', { class: 'cma-note adj-note', text: ADJ_NOTE }) : null,
       el(doc, 'div', { class: 'table-wrap cma-table-wrap' }, compsVsSubject(doc, report, subject, ctx, { hideAdj, mf })),
       mapBand),
     el(doc, 'p', { class: 'cma-basis', text: BASIS_NOTES[cma.basis_note] || '' }),

@@ -7,14 +7,18 @@
 import { el } from './dom.js';
 import { brandHeader, brandFooter, listingCard, statusChip, agentOnlyBlock, listingThumb, removeButton, removedPill } from './common.js';
 import { deriveMetrics, marketSummary, hoaMonthly } from '../derive.js';
-import { fmtUSD, fmtNum, fmtPct, fmtRatio, displayAddress, cityStateZip } from '../format.js';
+import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtBaths, displayAddress, cityStateZip } from '../format.js';
+import { fmtShortUSD } from '../market-stats.js';
 import { resolveView } from '../property-mode.js';
-import { filterByGroups } from '../status-style.js';
+import { filterByGroups, legendItems } from '../status-style.js';
 import { statusLegend } from './legend.js';
 import { cmaBlock, addSubjectCard } from './cma.js';
 import { commentaryBlock } from './commentary.js';
 import { tourCards, feedbackControls } from './tour.js';
 import { stopNumber } from '../tour.js';
+
+/** Number of distinct legend groups among these listings (0 without a palette). */
+const legendGroups = (ls, palette) => (palette ? new Set(legendItems(ls, palette).map((x) => x.group)).size : 0);
 
 const bedsBaths = (l) => (l.beds == null && l.baths_total == null ? null : `${l.beds ?? '—'} / ${l.baths_total ?? '—'}`);
 
@@ -76,10 +80,23 @@ export function columnsFor(listings, view = { propertyMode: 'multifamily', inves
   return cols.filter((c) => (!c.income || income) && (!c.optional || has[c.optional]));
 }
 
-export function kpiBar(doc, listings, view = { propertyMode: 'multifamily', investor: true }) {
+/** "4 stops · Suggested order" / "· Order set by your agent" (the same wording as the tour list). */
+export const tourSubLine = (n, orderSource) => `${n} stop${n === 1 ? '' : 's'} · ${orderSource === 'manual' ? 'Order set by your agent' : 'Suggested order'}`;
+
+/**
+ * KPI strip. opts.tour (v2.16.4): Buyer Tour tiles describe the stops only, all active homes, so sale/list, average
+ * price and year built are left out: Stops · Median price · Price range · Median $/SqFt · Median DOM.
+ */
+export function kpiBar(doc, listings, view = { propertyMode: 'multifamily', investor: true }, opts = {}) {
   const s = marketSummary(listings);
   let tiles;
-  if (view.propertyMode === 'multifamily' && view.investor) {
+  if (opts.tour) {
+    const range = s.min_price == null ? '—' : s.min_price === s.max_price ? fmtShortUSD(s.min_price) : `${fmtShortUSD(s.min_price)} to ${fmtShortUSD(s.max_price)}`;
+    tiles = [
+      ['Stops', String(s.count)], ['Median price', fmtUSD(s.median_price)], ['Price range', range],
+      ['Median $/SqFt', fmtUSD(s.median_ppsf, 2)], ['Median DOM', fmtNum(s.median_dom, s.median_dom % 1 ? 1 : 0)],
+    ];
+  } else if (view.propertyMode === 'multifamily' && view.investor) {
     tiles = [
       ['Listings', String(s.count)], ['Median price', fmtUSD(s.median_price)], ['Average price', fmtUSD(s.avg_price)],
       ['Median $/SqFt', fmtUSD(s.median_ppsf, 2)], ['Median DOM', fmtNum(s.median_dom, s.median_dom % 1 ? 1 : 0)],
@@ -98,7 +115,7 @@ export function kpiBar(doc, listings, view = { propertyMode: 'multifamily', inve
     }
   }
   const PRIMARY = new Set(['Median price', 'Median $/SqFt']);
-  return el(doc, 'section', { class: `kpi-bar kpi-${view.propertyMode}${view.investor ? ' kpi-investor' : ''}`, dataset: { count: String(tiles.length) }, 'aria-label': 'Market summary' },
+  return el(doc, 'section', { class: `kpi-bar kpi-${view.propertyMode}${view.investor ? ' kpi-investor' : ''}${opts.tour ? ' kpi-tour' : ''}`, dataset: { count: String(tiles.length) }, 'aria-label': 'Market summary' },
     tiles.map(([k, v]) => el(doc, 'div', { class: `kpi${PRIMARY.has(k) ? ' primary' : ''}${v === '—' ? ' empty' : ''}` },
       el(doc, 'div', { class: 'kpi-label', text: k }), el(doc, 'div', { class: 'kpi-value', text: v }))));
 }
@@ -204,7 +221,7 @@ const cardSpecs = (l, d, view) => {
     return out;
   }
   if (l.beds != null) out.push(`${fmtNum(l.beds)} bd`);
-  if (l.baths_total != null) out.push(`${fmtNum(l.baths_total, l.baths_total % 1 ? 1 : 0)} ba`);
+  if (l.baths_total != null) out.push(`${fmtBaths(l.baths_total)} ba`);
   if (l.sqft != null) out.push(`${fmtNum(l.sqft)} SqFt`);
   if (d.price_per_sqft != null) out.push(`${fmtUSD(d.price_per_sqft)} / SqFt`);
   if (view.investor && d.implied_cap_rate != null) out.push(`Cap ${fmtPct(d.implied_cap_rate)}`);
@@ -272,27 +289,36 @@ export function renderMultiListing(doc, report, ctx0) {
   const photos = listings.some((l) => l.photo);
   const cards = !ctx.print && photos && ctx.listingView === 'cards';
   const toggle = !ctx.print && photos && typeof ctx.onListingView === 'function' ? listingViewToggle(doc, cards ? 'cards' : 'table', ctx.onListingView) : null;
-  const legend = ctx.palette ? statusLegend(doc, report.listings, ctx.palette, { filter: ctx.statusFilter, onToggle: ctx.onToggleStatus, print: ctx.print }) : null;
+  // v2.16.4: in Buyer Tour mode every count, KPI and legend describes the stops only (never the sold comps behind them).
+  const byUid = tourOn ? new Map(report.listings.map((l) => [l.uid, l])) : null;
+  const stops = tourOn ? ctx.tour.order.map((u) => byUid.get(u)).filter(Boolean) : null;
+  const tourGroups = tourOn ? legendGroups(stops, ctx.palette) : 0;
+  // Tour: read-only chips (no filter while touring), and no Show row at all when every stop is in the same group.
+  const legend = !ctx.palette ? null
+    : tourOn ? (tourGroups > 1 ? statusLegend(doc, stops, ctx.palette, { print: true }) : null)
+      : statusLegend(doc, report.listings, ctx.palette, { filter: ctx.statusFilter, onToggle: ctx.onToggleStatus, print: ctx.print });
   let pane;
   if (tourOn && !ctx.print) {
-    const byUid = new Map(report.listings.map((l) => [l.uid, l]));
-    pane = cards ? propertyCards(doc, ctx.tour.order.map((u) => byUid.get(u)).filter(Boolean), { ...ctx, tourOn: true })
-      : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name, onRemove: ctx.onRemove, canRemove: ctx.canRemove }));
+    pane = cards ? propertyCards(doc, stops, { ...ctx, tourOn: true })
+      : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), noHead: true, orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name, onRemove: ctx.onRemove, canRemove: ctx.canRemove }));
+  } else if (tourOn) {
+    pane = null; // Tour PDF is an itinerary: no comp table (v2.16.4); the stop list follows the map on page 1.
   } else {
     pane = cards ? propertyCards(doc, shown, ctx) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
   }
-  const count = filtered.length === listings.length ? `${listings.length} listing${listings.length === 1 ? '' : 's'}` : `${filtered.length} of ${listings.length} listings shown`;
+  const count = tourOn ? tourSubLine(stops.length, ctx.tour.order_source)
+    : filtered.length === listings.length ? `${listings.length} listing${listings.length === 1 ? '' : 's'}` : `${filtered.length} of ${listings.length} listings shown`;
   // Print: the status legend rides on the map (top-left pill, like the screen) instead of taking its own line on page 1.
   const printLegendOnMap = !!(ctx.print && ctx.mapNode && legend);
   const mapBand = ctx.print ? (ctx.mapNode ? el(doc, 'div', { class: 'map-band print-map' }, ctx.mapNode,
     printLegendOnMap ? el(doc, 'div', { class: 'map-legend' }, legend) : null) : null)
     : el(doc, 'div', { class: 'map-band' },
       el(doc, 'div', { class: 'split-map map-slot' }, ctx.mapNode || null),
-      ctx.palette ? el(doc, 'div', { class: 'map-legend', 'aria-hidden': 'true' }, statusLegend(doc, [...report.listings.filter((l) => l.role === 'subject'), ...filtered], ctx.palette, { print: true })) : null);
+      ctx.palette ? el(doc, 'div', { class: 'map-legend', 'aria-hidden': 'true' }, statusLegend(doc, tourOn ? stops : [...report.listings.filter((l) => l.role === 'subject'), ...filtered], ctx.palette, { print: true })) : null);
   return el(doc, 'div', { class: `report-view multi-listing mode-${ctx.mode} property-${ctx.view.propertyMode}${ctx.view.investor ? ' investor-on' : ' investor-off'}${tourOn ? ' tour-on' : ''}${cards ? ' listing-cards' : ' listing-table'}`, dataset: { propertyMode: ctx.view.propertyMode, investor: ctx.view.investor ? 'on' : 'off' } },
     brandHeader(doc, report, ctx),
     blocks.take,
-    kpiBar(doc, filtered, ctx.view), // KPIs follow the status filter (visible listings only)
+    tourOn ? kpiBar(doc, stops, ctx.view, { tour: true }) : kpiBar(doc, filtered, ctx.view), // KPIs follow the status filter (visible listings only)
     blocks.cma,
     listings.length > 500 ? el(doc, 'div', { class: 'notice', text: `Showing the first 500 of ${listings.length} listings. The Excel export includes all of them.` }) : null,
     el(doc, 'section', { class: 'listings-section' },
@@ -305,12 +331,13 @@ export function renderMultiListing(doc, report, ctx0) {
       legend && !printLegendOnMap ? el(doc, 'div', { class: 'report-toolbar' }, legend) : null,
       mapBand,
       pane,
-      ctx.print && ctx.mode === 'agent' && !tourOn && pane.querySelector && pane.querySelector('td.verify')
+      ctx.print && ctx.mode === 'agent' && !tourOn && pane && pane.querySelector && pane.querySelector('td.verify')
         ? el(doc, 'p', { class: 'footnote verify-note', text: '* Agent check: value flagged to verify against the MLS source (not shown on client copies).' }) : null,
-      tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, orderSource: ctx.tour.order_source }) : null),
+      tourOn && ctx.print ? tourCards(doc, report, ctx.tour, { print: true, noHead: true, orderSource: ctx.tour.order_source }) : null),
     // Appendix: compact cards flow two per page (print CSS); the first follows the table when it fits (no half-empty page 2).
     ctx.print && ctx.appendix ? el(doc, 'section', { class: 'appendix' },
       el(doc, 'div', { class: 'section-eyebrow appendix-eyebrow', text: 'Property details' }),
-      shown.map((l) => el(doc, 'div', { class: 'appendix-page' }, listingCard(doc, l, { ...ctx, showFlags: false })))) : null,
+      // Tour: only the stops, in stop order, badged with the stop number like the map and the stop list.
+      (tourOn ? stops.map((l, i) => ({ ...l, index: i + 1 })) : shown).map((l) => el(doc, 'div', { class: 'appendix-page' }, listingCard(doc, l, { ...ctx, showFlags: false })))) : null,
     brandFooter(doc, report, ctx));
 }

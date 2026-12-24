@@ -5,7 +5,7 @@
  */
 import { el } from './dom.js';
 import { deriveMetrics, unitMixTable } from '../derive.js';
-import { fmtUSD, fmtNum, fmtPct, fmtRatio, fmtDate, localDateISO, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
+import { fmtUSD, fmtNum, fmtBaths, fmtPct, fmtRatio, fmtDate, localDateISO, statusLabel, propertyTypeLabel, displayAddress, cityStateZip, unitTypeLabel } from '../format.js';
 import { licenseLine, CAZA_REPORT_CREDIT } from '../branding.js';
 import { attributionFooter } from '../regional.js';
 import { resolveView } from '../property-mode.js';
@@ -72,6 +72,8 @@ export function agentTitleLine(b, agentTitle) {
 
 function reportEyebrow(report, ctx) {
   const pm = ctx.view && ctx.view.propertyMode === 'sfr' ? 'Residential' : ctx.view && ctx.view.propertyMode === 'multifamily' ? 'Multifamily' : '';
+  // v2.16.4: a Buyer Tour (tour mode with stops) is labelled as one, not as a comp report.
+  if (ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length && (!report.archetype || report.archetype === 'multi_listing')) return [pm, 'Buyer Tour'].filter(Boolean).join(' · ');
   const kind = { single_property: 'Property Brief', cma: 'Comparative Market Analysis', market_stats: 'Market Statistics' }[report.archetype] || 'Comparable Market Report';
   return [pm, kind].filter(Boolean).join(' · ');
 }
@@ -147,7 +149,7 @@ export function kv(doc, label, value, { listing, path, cls } = {}) {
 export function specStrip(doc, l, view = { investor: true }) {
   const d = deriveMetrics(l);
   const items = [
-    ['Beds', fmtNum(l.beds)], ['Baths', fmtNum(l.baths_total, l.baths_total % 1 ? 1 : 0)], ['SqFt', fmtNum(l.sqft)],
+    ['Beds', fmtNum(l.beds)], ['Baths', fmtBaths(l.baths_total)], ['SqFt', fmtNum(l.sqft)],
     ['Lot SqFt', fmtNum(l.lot_sqft)], ['Year Built', l.year_built ?? '—'], view.investor ? ['Units', d.units ?? '—'] : null,
     ['DOM / CDOM', `${l.dom ?? '—'} / ${l.cdom ?? '—'}`],
   ].filter(Boolean);
@@ -158,7 +160,7 @@ export function priceBlock(doc, l, view = { investor: true }) {
   const d = deriveMetrics(l);
   return el(doc, 'dl', { class: 'price-block' },
     kv(doc, l.prices.close != null ? 'Close Price' : 'List Price', fmtUSD(d.price_basis), { listing: l, path: l.prices.close != null ? 'prices.close' : 'prices.list' }),
-    kv(doc, 'List Price', fmtUSD(l.prices.list), { listing: l, path: 'prices.list' }),
+    l.prices.close != null ? kv(doc, 'List Price', fmtUSD(l.prices.list), { listing: l, path: 'prices.list' }) : null,
     kv(doc, 'Original List', fmtUSD(l.prices.orig_list), { listing: l, path: 'prices.orig_list' }),
     kv(doc, '$/SqFt', fmtUSD(d.price_per_sqft, 2), { listing: l, path: 'prices.printed_price_per_sqft' }),
     view.investor ? kv(doc, '$/Unit', fmtUSD(d.price_per_unit), { listing: l, path: 'prices.printed_price_per_unit' }) : null,
