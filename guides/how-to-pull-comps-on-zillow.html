@@ -38,15 +38,18 @@
    "headline": "How to pull comps on Zillow (without the MLS)",
    "description": "Find comparable sales on Zillow in ten minutes: the Sold filter, a drawn boundary, four matching rules, median price per square foot, and where comps go wrong.",
    "datePublished": "2026-10-23",
-   "dateModified": "2026-12-24",
+   "dateModified": "2026-12-25",
    "wordCount": 950,
    "image": "https://usecaza.com/og-image.png",
    "inLanguage": "en-US",
    "author": {
-    "@type": "Organization",
-    "@id": "https://usecaza.com/#org",
-    "name": "Caza",
-    "url": "https://usecaza.com/"
+    "@type": "Person",
+    "name": "Gustavo Fimbres",
+    "jobTitle": "Founder, Caza",
+    "url": "https://usecaza.com/",
+    "worksFor": {
+     "@id": "https://usecaza.com/#org"
+    }
    },
    "publisher": {
     "@id": "https://usecaza.com/#org"
@@ -205,12 +208,18 @@
  "inLanguage": "en",
  "publisher": {
   "@type": "Organization",
+  "@id": "https://usecaza.com/#org",
   "name": "Caza",
   "url": "https://usecaza.com/",
   "logo": {
    "@type": "ImageObject",
    "url": "https://usecaza.com/apple-touch-icon.png"
-  }
+  },
+  "sameAs": [
+   "https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk",
+   "https://x.com/CazaRealEstate",
+   "https://www.youtube.com/@CazaRealEstate"
+  ]
  }
 }
 </script>
@@ -223,7 +232,7 @@
   <figcaption><span class="sample">Sample data</span> Sales comps and the PDF report, 42 seconds. Caza is optional; the guide below works by hand.</figcaption>
 </figure>
 
-<p><strong>Short answer:</strong> open Zillow&rsquo;s map search, switch the filter to <em>Sold</em>, draw a boundary around the home, match on property type, bedrooms, size and sale date, then take the median price per square foot of the closest 3&ndash;6 sales. That is a free CMA-style sales comps check without MLS access, about ten minutes of work once you&rsquo;ve done it twice, and it is not an appraisal.</p>
+<p><strong>Short answer:</strong> open Zillow&rsquo;s map search, switch to <em>Sold</em>, draw a boundary around the home, match property type, bedrooms, size and sale date, and take the median price per square foot of the closest 3 to 6 sales. Caza, a Chrome extension, runs that Recently Sold search from the listing and stars the closest matches. Not an appraisal.</p>
 
 <p><strong>What Caza shows:</strong> Caza is a Chrome extension that pulls sales comps on a Zillow listing in one click. It opens Zillow&rsquo;s Recently Sold search around the home, keeps houses, condos, townhomes, 2&ndash;4 units and 5+ units apart, stars the closest matches and shows the median sold price and price per square foot. Every comp gets a 0&ndash;100 similarity score that never uses price, and sales that look like non-market sales are set aside with the reason. Without a membership you get 3 sales comps and 3 rental comps reports a month.</p>
 
