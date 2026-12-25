@@ -198,3 +198,189 @@ test('v2.16.4: 410, 404, 5xx and a rejected fetch each render the right calm pag
   const html = readFileSync(resolve(SITE, 'report.html'), 'utf8');
   assert.match(html, /noindex/);
 });
+
+/* ---------------------------------------------------------------- v2.16.7 phone polish */
+
+/** Boot the real report.js against a stubbed share API (200) and a stubbed matchMedia; returns the document + module. */
+/**
+ * Boot the real report.js against a stubbed share API (200) and a stubbed matchMedia; returns the document + module.
+ * head: give the page report.html's two stylesheets. live: keep the stubs installed (with window / document listeners
+ * recorded in `listeners`) until restore() is called, and let `env.phone` change to simulate a rotation.
+ */
+async function bootReport(body, { phone = false, touch = false, tag, head = false, live = false }) {
+  const { createDocument } = await import(resolve(EXT, 'test/mls/helpers/mini-dom.js'));
+  const doc = createDocument();
+  if (head) {
+    const h = doc.createElement('head');
+    for (const href of ['/r-assets/print-core.css', '/report.css']) { const l = doc.createElement('link'); l.setAttribute('rel', 'stylesheet'); l.setAttribute('href', href); h.appendChild(l); }
+    doc.documentElement.insertBefore(h, doc.body);
+    doc.head = h;
+  }
+  const app = doc.createElement('main'); app.setAttribute('id', 'app'); app.setAttribute('class', 'viewer-main'); doc.body.appendChild(app);
+  const saved = { document: globalThis.document, location: globalThis.location, fetch: globalThis.fetch, localStorage: globalThis.localStorage, matchMedia: globalThis.matchMedia, innerWidth: globalThis.innerWidth, addEventListener: globalThis.addEventListener };
+  const store = new Map();
+  const env = { phone };
+  const listeners = [];
+  const mq = (q) => ({ matches: /max-width: (640|760)px/.test(q) ? env.phone : /pointer: coarse/.test(q) ? touch : false, addEventListener() {} });
+  if (live) doc.addEventListener = (type, fn) => listeners.push({ on: 'document', type, fn });
+  Object.assign(globalThis, {
+    document: doc, location: { hostname: '127.0.0.1', search: '', pathname: '/r/Abcdefgxxxxxxxxxxxxxxx', reload() {} },
+    fetch: async (_u, init) => { const b = JSON.parse(init.body); return { status: 200, json: async () => (b.action === 'view' ? body : { ok: true }) }; },
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) },
+    matchMedia: mq, innerWidth: phone ? 390 : 1280,
+    ...(live ? { addEventListener: (type, fn) => listeners.push({ on: 'window', type, fn }) } : {}),
+  });
+  const restore = () => Object.assign(globalThis, saved);
+  try {
+    const mod = await import(pathToFileURL(resolve(SITE, 'report.js')).href + `?case=${tag}`);
+    for (let i = 0; i < 100 && !doc.querySelector('.report-view'); i++) await new Promise((r) => setTimeout(r, 5));
+    return { doc, mod, env, listeners, restore };
+  } finally { if (!live) restore(); }
+}
+
+async function sharedBody({ photos = false, label = null, archetypeLabel = null, website = 'harborandmain.com', phone = '(714) 555-0142', email = 'dana@harborandmain.com', tour = false } = {}) {
+  const { loadSample } = await import(resolve(EXT, 'test/mls/helpers/common.js'));
+  const { compileSampleJson } = await import(resolve(EXT, 'mls/compile.js'));
+  const { toClientProjection } = await import(resolve(EXT, 'mls/schema.js'));
+  const { toSharePayload, SHARE_VIEW_LABELS } = await import(resolve(EXT, 'mls/share-payload.js'));
+  let r = compileSampleJson(loadSample(), { id: 'v167', currentYear: 2026 });
+  if (archetypeLabel === 'cma') {
+    const { promoteToSubject } = await import(resolve(EXT, 'mls/removal.js'));
+    const { buildCmaBlock } = await import(resolve(EXT, 'mls/cma.js'));
+    r = promoteToSubject(r, r.listings[0].uid);
+    r.cma = buildCmaBlock(r);
+  }
+  const p = toClientProjection(r);
+  p.listings.forEach((l, i) => { l.photo = photos && i < 3 ? { data_url: 'data:image/png;base64,' + 'A'.repeat(400), width: 640, height: 480 } : null; });
+  if (label) p.source = { ...p.source, report_type_label: label };
+  const { body, assets } = toSharePayload(p, { view: archetypeLabel || undefined, branding: {}, ...(tour ? { tourMode: true, tour: { order: p.listings.slice(0, 3).map((l) => l.uid) } } : {}) });
+  if (archetypeLabel) body.payload.report_type_label = SHARE_VIEW_LABELS[archetypeLabel];
+  return { payload: body.payload, branding: { name: 'Dana Whitfield', phone, email, website, theme: { id: 'caza' } }, assets: Object.fromEntries((assets || []).map((a) => [String(a.n), a.data_url])), expires_at: '2027-01-22T18:00:00.000Z', feedback: [] };
+}
+
+test('v2.16.7: agent phone, email and website are links (tel / mailto / https) on phone and desktop; bad values stay text', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  for (const phone of [true, false]) {
+    const { doc } = await bootReport(await sharedBody(), { phone, tag: `links-${phone}` });
+    const head = doc.querySelector('.brand-agent-text');
+    assert.equal(head.querySelector('a.agent-phone').getAttribute('href'), 'tel:7145550142');
+    assert.equal(head.querySelector('a.agent-phone').textContent, '(714) 555-0142', 'same text');
+    assert.equal(head.querySelector('a.agent-email').getAttribute('href'), 'mailto:dana@harborandmain.com');
+    const web = head.querySelector('.agent-web a');
+    assert.equal(web.getAttribute('href'), 'https://harborandmain.com/');
+    assert.equal(web.getAttribute('rel'), 'noopener noreferrer');
+  }
+  const { doc, mod } = await bootReport(await sharedBody({ phone: 'call me', email: 'not an email', website: 'javascript:alert(1)' }), { tag: 'badlinks' });
+  assert.equal(doc.querySelectorAll('a.agent-phone, a.agent-email, .agent-web a').length, 0);
+  assert.ok(doc.querySelector('span.agent-phone') && doc.querySelector('span.agent-email'));
+  assert.equal(mod.telHref('+1 (714) 555-0142 ext. 9'), 'tel:+17145550142');
+  assert.equal(mod.telHref('555'), null);
+  // v2.16.7 review: one number per link; other separators stay plain text
+  assert.equal(mod.telHref('555-1234 / 555-9876'), null);
+  assert.equal(mod.telHref('714-555-0142, 714-555-0199'), null);
+  assert.equal(mod.telHref('714.555.0142 or 714.555.0199'), null);
+  assert.equal(mod.telHref('714-555-0142 | cell'), null);
+  assert.equal(mod.telHref('714.555.0142'), 'tel:7145550142');
+  assert.equal(mod.telHref('+44 20 7946 0958 x12'), 'tel:+442079460958');
+  assert.equal(mod.mailHref('a@b.co?subject=x'), null);
+  assert.equal(mod.webHref('http://user:pw@evil.example'), null);
+  assert.equal(mod.webHref('https://www.example.com/agent'), 'https://www.example.com/agent');
+});
+
+test('v2.16.7: phones open in Cards (compact when there are no photos); desktop stays Table with no toggle; "CSV export" is not shown', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const body = await sharedBody({ label: 'CSV export' });
+  const ph = await bootReport(body, { phone: true, tag: 'cards-phone' });
+  assert.ok(ph.doc.querySelector('.prop-grid.compact'), 'compact cards on a phone');
+  assert.equal(ph.doc.querySelectorAll('table.comp-table').length, 0);
+  assert.deepEqual(ph.doc.querySelectorAll('.view-toggle .view-btn').map((b) => b.getAttribute('aria-pressed')), ['false', 'true']);
+  assert.doesNotMatch(ph.doc.querySelector('.report-sub').textContent, /CSV export/);
+  const cma = await bootReport(await sharedBody({ archetypeLabel: 'cma' }), { phone: true, tag: 'cma-phone' });
+  assert.ok(cma.doc.querySelector('table.cma-table'), 'CMA link renders its comps table');
+  assert.equal(cma.doc.querySelector('table.cma-table thead th.col-price') && cma.doc.querySelector('table.cma-table thead').querySelectorAll('th')[2].getAttribute('class').split(' ')[0], 'col-price', 'CMA price beside the property on phones');
+  const dk = await bootReport(body, { phone: false, tag: 'cards-desk' });
+  assert.ok(dk.doc.querySelector('table.comp-table'));
+  assert.equal(dk.doc.querySelectorAll('.view-toggle, .prop-card').length, 0, 'desktop exactly as v2.16.6 for a report without photos');
+  const photos = await bootReport(await sharedBody({ photos: true }), { phone: false, tag: 'cards-desk-photos' });
+  assert.deepEqual(photos.doc.querySelectorAll('.view-toggle .view-btn').map((b) => b.getAttribute('aria-pressed')), ['true', 'false'], 'desktop default stays Table');
+});
+
+test('v2.16.7: MapLibre is loaded by report.js only for reports with a map (not Market Stats); report.html has no blocking map script', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const html = readFileSync(resolve(SITE, 'report.html'), 'utf8');
+  assert.ok(!/maplibre/.test(html.replace(/<!--[\s\S]*?-->/g, '')), 'no MapLibre script or CSS in the page head');
+  assert.match(html, /viewport-fit=cover/);
+  assert.ok(!/user-scalable|maximum-scale/.test(html), 'pinch zoom stays on');
+  assert.match(html, /<link rel="preload" href="\/r-assets\/fonts\/Inter-latin-wght400-600\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  const multi = await bootReport(await sharedBody(), { tag: 'ml-multi' });
+  assert.equal(multi.doc.querySelectorAll('script[src="/r-assets/vendor/maplibre-gl-csp.js"]').length, 1);
+  assert.equal(multi.doc.querySelectorAll('link[href="/r-assets/vendor/maplibre-gl.css"]').length, 1);
+  const stats = await bootReport(await sharedBody({ archetypeLabel: 'market_stats' }), { tag: 'ml-stats' });
+  assert.ok(stats.doc.querySelector('.market-stats'));
+  assert.equal(stats.doc.querySelectorAll('script, link').length, 0);
+  const js = readFileSync(resolve(SITE, 'report.js'), 'utf8');
+  assert.match(js, /cooperativeGestures: matches\(TOUCH_Q\)/, 'one-finger page scroll over the map only on touch screens');
+});
+
+test('v2.16.7 review: the injected MapLibre stylesheet sits before print-core.css and report.css (report.css popup styles win, as in v2.16.6)', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  for (const phone of [false, true]) {
+    const { doc } = await bootReport(await sharedBody(), { phone, head: true, tag: `css-order-${phone}` });
+    const order = doc.head.querySelectorAll('link[rel="stylesheet"]').map((l) => l.getAttribute('href'));
+    assert.deepEqual(order, ['/r-assets/vendor/maplibre-gl.css', '/r-assets/print-core.css', '/report.css']);
+    assert.equal(doc.head.querySelectorAll('script[src="/r-assets/vendor/maplibre-gl-csp.js"]').length, 1);
+  }
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  assert.match(css, /\.maplibregl-popup-content \{ padding: 10px 12px 11px; border-radius: 12px;/, 'the popup overrides report.css relies on');
+});
+
+test('v2.16.7 review: rotating a Buyer Tour never re-renders it; other reports re-render once (after typing ends)', { skip: !existsSync(resolve(EXT, 'test/mls/helpers/mini-dom.js')) && 'extension test helpers not present' }, async () => {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fire = (listeners, on, type) => { for (const l of listeners) if (l.on === on && l.type === type) l.fn({}); };
+  const tour = await bootReport(await sharedBody({ tour: true }), { phone: true, live: true, tag: 'rotate-tour' });
+  try {
+    const view = tour.doc.querySelector('.report-view');
+    assert.ok(tour.doc.querySelector('.tour-card'), 'tour cards');
+    tour.env.phone = false; // portrait -> landscape across 640 px
+    fire(tour.listeners, 'window', 'resize');
+    await wait(320);
+    assert.equal(tour.doc.querySelector('.report-view'), view, 'same DOM: status lines, map and unsaved notes stay');
+  } finally { tour.restore(); }
+  const multi = await bootReport(await sharedBody(), { phone: true, live: true, tag: 'rotate-multi' });
+  try {
+    const view = multi.doc.querySelector('.report-view');
+    assert.ok(multi.doc.querySelector('.prop-grid.compact'));
+    multi.doc.activeElement = { matches: (q) => /textarea/.test(q) }; // a focused note: the rotation is skipped
+    multi.env.phone = false;
+    fire(multi.listeners, 'window', 'resize');
+    await wait(320);
+    assert.equal(multi.doc.querySelector('.report-view'), view, 'no re-render under a typing client');
+    multi.doc.activeElement = null; // focus leaves the field: the skipped layout change is applied
+    fire(multi.listeners, 'document', 'focusout');
+    await wait(480);
+    assert.notEqual(multi.doc.querySelector('.report-view'), view);
+    assert.ok(multi.doc.querySelector('table.comp-table') && !multi.doc.querySelector('.prop-grid.compact'), 'desktop-width layout after rotation');
+  } finally { multi.restore(); }
+});
+
+test('v2.16.7: every new phone rule is screen-only with a max-width; print rules untouched by the phone pass', () => {
+  const css = readFileSync(resolve(SITE, 'report.css'), 'utf8');
+  const start = css.lastIndexOf('/*', css.indexOf('v2.16.7 phone polish'));
+  const end = css.indexOf('/* print-only street map');
+  assert.ok(start > 0 && end > start);
+  const sec = css.slice(start, end);
+  const medias = [...sec.matchAll(/@media ([^{]+)\{/g)].map((m) => m[1].trim());
+  assert.ok(medias.length >= 6);
+  for (const m of medias) {
+    if (m === 'screen' || m === '(hover: hover)') continue; // map placeholder (all widths, screen) and the link hover underline
+    assert.match(m, /^screen and .*\(max-width: \d+px\)/, m);
+  }
+  // rules outside any @media in this section: only the masthead link reset and the hidden-by-default hint
+  const top = sec.replace(/@media[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sels = [...top.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim());
+  assert.deepEqual(sels, ['.brand-agent-text a', '.brand-agent-text a:focus-visible', '.swipe-hint']);
+  const print = css.slice(css.indexOf('@media print {'));
+  for (const s of ['swipe-hint', 'has-more', 'fb-choices', 'ml-pin::after', 'safe-area', 'prop-card.no-photo']) assert.ok(!print.includes(s), s);
+  // v2.16.7 review: compact cards printed from a phone keep their compact layout (no empty image tile). Scoped to
+  // .prop-grid.compact, which only the viewer's phone flag renders, so desktop and the extension PDF are unaffected.
+  const compactRules = [...print.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*([^{}@]*\.prop-grid\.compact[^{}]*)\{/gm)].map((m) => m[1].trim());
+  assert.ok(compactRules.length >= 3, 'print rules for compact cards');
+  for (const r of compactRules) for (const sel of r.split(/,(?![^(]*\))/)) assert.match(sel.trim(), /^\.prop-grid\.compact\b/, sel);
+  assert.match(print, /\.prop-grid\.compact \.prop-media \{ aspect-ratio: auto;/);
+});

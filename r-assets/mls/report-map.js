@@ -286,7 +286,8 @@ function createMapLibreMap(container, opts) {
       bounds: [[b.minLng, b.minLat], [b.maxLng, b.maxLat]], fitBoundsOptions: { padding: PAD, maxZoom: 16 },
       // MapLibre ≥ 5: WebGL context options moved under canvasContextAttributes (preserveDrawingBuffer for capture()).
       canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
-      attributionControl: { compact: true }, cooperativeGestures: false, dragRotate: false, pitchWithRotate: false,
+      // v2.16.7: cooperativeGestures is a viewer opt-in on touch screens (one finger scrolls the page); false everywhere else.
+      attributionControl: { compact: true }, cooperativeGestures: opts.cooperativeGestures === true, dragRotate: false, pitchWithRotate: false,
     });
   } catch (e) {
     if (root.parentNode) root.parentNode.removeChild(root); // WebGL init failed → caller falls back to SVG
@@ -401,7 +402,7 @@ function createMapLibreMap(container, opts) {
  * otherwise (or when the style/tiles fail, time out or the GL context is lost) the offline SVG map with the same API.
  * @param {HTMLElement} container
  * @param {{ doc:Document, listings:object[], accent:string, subjectUid?:string, styleUrl?:string, maplibre?:object|null,
- *           online?:boolean, loadTimeoutMs?:number,
+ *           online?:boolean, loadTimeoutMs?:number, cooperativeGestures?:boolean (v2.16.7, default false: one finger scrolls the page, two move the map),
  *           onSelect?:(uid)=>void, onHover?:(uid|null)=>void, onLocate?:(uid,{lat,lng})=>void, onFallback?:(api)=>void }} opts
  */
 export function createReportMap(container, opts) {

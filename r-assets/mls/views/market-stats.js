@@ -81,10 +81,13 @@ export function renderMarketStats(doc, report, ctx0) {
     tile(doc, 'Months of inventory', s.moi, (v) => `${fmtNum(v, 1)} mo`, "Estimated from this report's listings"),
   ].filter(Boolean);
 
-  const width = ctx.print ? 340 : 560;
-  const chartH = ctx.print ? 170 : 210;
+  // v2.16.7: ctx.chartWidth (share viewer on phones) draws the charts at about their shown size, so tick and bar labels
+  // stay readable; the compiler and PDF never pass it (560 screen, 340 print).
+  const screenW = Number.isFinite(ctx.chartWidth) && ctx.chartWidth >= 280 && ctx.chartWidth < 560 ? Math.round(ctx.chartWidth) : 560;
+  const width = ctx.print ? 340 : screenW;
+  const chartH = ctx.print ? 170 : screenW < 560 ? 200 : 210;
   const panels = [
-    panel(doc, 'Activity', `${plural(s.counts.total, 'listing')} by status`, statusBar(doc, s.counts, pal, { width: ctx.print ? 340 : 560 }), 'panel-activity'),
+    panel(doc, 'Activity', `${plural(s.counts.total, 'listing')} by status`, statusBar(doc, s.counts, pal, { width: ctx.print ? 340 : screenW }), 'panel-activity'),
     panel(doc, 'Price distribution', s.histogram.basis === 'sold' ? `${plural(s.histogram.n, 'sale')}, sale price` : s.histogram.basis === 'list' ? `${plural(s.histogram.n, 'listing')}, list price` : '',
       s.histogram.bins.length ? histogram(doc, s.histogram, { width, height: chartH, print: !!ctx.print }) : emptyChart(doc, s.histogram.reason), 'panel-hist'),
     panel(doc, 'Time on market', s.dom_buckets.buckets.length ? `${plural(s.dom_buckets.n, 'listing')}, days on market` : '',
