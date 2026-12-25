@@ -238,12 +238,15 @@ export function propertyCards(doc, listings, ctx) {
   const view = ctx.view || resolveView({ listings });
   const tour = ctx.tourOn ? ctx.tour : null;
   const fbOn = !!(tour && ctx.tourUi && ctx.tourUi.onFeedback);
-  return el(doc, 'div', { class: 'prop-grid', role: 'list' }, listings.map((l) => {
+  // v2.16.7: a report with no photos at all gets compact cards (pin + status beside the price, no image tile).
+  // Set only by renderMultiListing under ctx.cardsWithoutPhotos (share viewer on phones); the compiler and PDF never pass it.
+  const compact = ctx.compactCards === true;
+  return el(doc, 'div', { class: `prop-grid${compact ? ' compact' : ''}`, role: 'list' }, listings.map((l) => {
     const d = deriveMetrics(l);
     const n = tour ? stopNumber(tour, l.uid) : null;
     const fb = fbOn ? (ctx.tourUi.feedback && ctx.tourUi.feedback[l.uid]) || {} : null;
     return el(doc, 'article', {
-      class: ['prop-card', ctx.selectedUid === l.uid ? 'selected' : '', fb && fb.choice ? `fb-${fb.choice}` : ''].filter(Boolean).join(' '),
+      class: ['prop-card', compact ? 'no-photo' : '', ctx.selectedUid === l.uid ? 'selected' : '', fb && fb.choice ? `fb-${fb.choice}` : ''].filter(Boolean).join(' '),
       dataset: { uid: l.uid }, tabindex: '0', role: 'listitem', 'aria-label': `${displayAddress(l.address) || 'Listing'}, ${fmtUSD(d.price_basis)}`,
       on: {
         click: (e) => { const t = e && e.target; if (t && t.closest && ['.fb-wrap', 'a', 'button', 'textarea'].some((q) => t.closest(q))) return; ctx.onRowClick && ctx.onRowClick(l.uid); },
@@ -253,7 +256,7 @@ export function propertyCards(doc, listings, ctx) {
       },
     },
     el(doc, 'div', { class: 'prop-media' },
-      listingThumb(doc, l, { cls: 'prop-photo' }),
+      compact ? null : listingThumb(doc, l, { cls: 'prop-photo' }),
       el(doc, 'span', { class: `prop-pin${n != null ? ' stop' : ''}`, 'aria-label': n != null ? `Stop ${n}` : `Listing ${l.index}`, text: String(n != null ? n : l.index) }),
       statusChip(doc, l.status),
       removeButton(doc, l, ctx, { cls: 'row-remove card-x' })),
@@ -278,7 +281,8 @@ export function listingViewToggle(doc, current, onChange) {
  * @param {Document} doc
  * @param {object} report projection (client or agent)
  * @param {object} ctx {mode, branding, compiledDate, tier, print, appendix, sort, selectedUid, handlers..., mapNode, + v2Blocks ctx,
- *                      listingView:'table'|'cards', onListingView(v) (offered only when photos exist), footerNote}
+ *                      listingView:'table'|'cards', onListingView(v) (offered only when photos exist, or with
+ *                      cardsWithoutPhotos: viewer phones, v2.16.7), footerNote}
  */
 export function renderMultiListing(doc, report, ctx0) {
   const ctx = { ...ctx0, view: ctx0.view || resolveView(report) };
@@ -288,8 +292,10 @@ export function renderMultiListing(doc, report, ctx0) {
   const blocks = v2Blocks(doc, report, ctx);
   const tourOn = !!(ctx.tourMode && ctx.tour && ctx.tour.order && ctx.tour.order.length);
   const photos = listings.some((l) => l.photo);
-  const cards = !ctx.print && photos && ctx.listingView === 'cards';
-  const toggle = !ctx.print && photos && typeof ctx.onListingView === 'function' ? listingViewToggle(doc, cards ? 'cards' : 'table', ctx.onListingView) : null;
+  // v2.16.7: ctx.cardsWithoutPhotos (share viewer on phones only) offers Cards when no listing has a photo.
+  const cardsOk = photos || !!ctx.cardsWithoutPhotos;
+  const cards = !ctx.print && cardsOk && ctx.listingView === 'cards';
+  const toggle = !ctx.print && cardsOk && typeof ctx.onListingView === 'function' ? listingViewToggle(doc, cards ? 'cards' : 'table', ctx.onListingView) : null;
   // v2.16.4: in Buyer Tour mode every count, KPI and legend describes the stops only (never the sold comps behind them).
   const byUid = tourOn ? new Map(report.listings.map((l) => [l.uid, l])) : null;
   const stops = tourOn ? ctx.tour.order.map((u) => byUid.get(u)).filter(Boolean) : null;
@@ -300,12 +306,12 @@ export function renderMultiListing(doc, report, ctx0) {
       : statusLegend(doc, report.listings, ctx.palette, { filter: ctx.statusFilter, onToggle: ctx.onToggleStatus, print: ctx.print });
   let pane;
   if (tourOn && !ctx.print) {
-    pane = cards ? propertyCards(doc, stops, { ...ctx, tourOn: true })
+    pane = cards ? propertyCards(doc, stops, { ...ctx, tourOn: true, compactCards: !photos })
       : el(doc, 'div', { class: 'listings-pane tour-pane' }, tourCards(doc, report, ctx.tour, { ...(ctx.tourUi || {}), noHead: true, orderSource: ctx.tour.order_source, brokerName: ctx.branding && ctx.branding.name, onRemove: ctx.onRemove, canRemove: ctx.canRemove }));
   } else if (tourOn) {
     pane = null; // Tour PDF is an itinerary: no comp table (v2.16.4); the stop list follows the map on page 1.
   } else {
-    pane = cards ? propertyCards(doc, shown, ctx) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
+    pane = cards ? propertyCards(doc, shown, { ...ctx, compactCards: !photos }) : el(doc, 'div', { class: 'listings-pane table-wrap split-table' }, compTable(doc, shown, ctx));
   }
   const count = tourOn ? tourSubLine(stops.length, ctx.tour.order_source)
     : filtered.length === listings.length ? `${listings.length} listing${listings.length === 1 ? '' : 's'}` : `${filtered.length} of ${listings.length} listings shown`;

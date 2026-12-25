@@ -176,8 +176,10 @@ function compsVsSubject(doc, report, subject, ctx, { hideAdj, mf }) {
   const comps = report.listings.filter((l) => l.role !== 'subject');
   const rows = comps.map((l) => compRow(l, cma, subject, hideAdj));
   const photos = report.listings.some((l) => l.photo);
+  // v2.16.7: ctx.priceFirst (share viewer on phones only) moves Price beside the property so it shows without swiping.
+  const lead = ctx.priceFirst === true && !ctx.print ? [['price', 'Price'], ['status', 'Status'], ['date', 'Date']] : [['status', 'Status'], ['date', 'Date'], ['price', 'Price']];
   const cols = [
-    ['idx', '#'], ['addr', 'Property'], ['status', 'Status'], ['date', 'Date'], ['price', 'Price'],
+    ['idx', '#'], ['addr', 'Property'], ...lead,
     hideAdj ? null : ['adj', 'Adjustment'], hideAdj ? null : ['adjprice', 'Adjusted price'],
     ['ppsf', hideAdj ? '$/SqFt' : 'Adj. $/SqFt'],
     mf ? ['units', 'Units'] : null, mf ? ['ppu', hideAdj ? '$/Unit' : 'Adj. $/Unit'] : null, mf ? ['cap', 'Cap'] : null,
