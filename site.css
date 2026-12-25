@@ -542,7 +542,15 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 /* Guide articles */
 .post{max-width:68ch;padding:64px 0 0}
 .post+.post{margin-top:72px;border-top:1px solid var(--rule)}
-.post .post-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.875rem;color:var(--sub);margin-bottom:18px}
+.post .post-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.875rem;color:var(--sub);margin-bottom:18px}
+/* Hairline between meta items, centered in the 16px column gap. overflow:hidden clips the
+   hairline of any item that wraps to the start of a line, so phones never show a dangling rule.
+   The tag pill already has its own border, so no hairline follows it. */
+.post-meta{overflow:hidden}
+.post-meta>*{position:relative}
+.post-meta>:not(.tag)+*::before{content:"";position:absolute;left:-8.5px;top:50%;width:1px;height:1em;transform:translateY(-50%);background:var(--rule);pointer-events:none}
+.post-meta .byline{color:var(--sub)}
+.post-meta .byline-name{color:var(--ink);font-weight:500}
 .post h2{font-size:clamp(1.625rem,1.2rem + 1.4vw,2.125rem);margin-bottom:20px}
 .post h3{font-size:1.25rem;margin:32px 0 10px}
 .post p{margin-bottom:18px}

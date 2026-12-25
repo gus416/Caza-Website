@@ -97,6 +97,7 @@ a.fn.fn-next sup::before{content:", "}
    "image": "https://usecaza.com/og-image.png",
    "author": {
     "@type": "Person",
+    "@id": "https://usecaza.com/#gustavo-fimbres",
     "name": "Gustavo Fimbres",
     "jobTitle": "Founder, Caza",
     "url": "https://usecaza.com/",
@@ -205,15 +206,15 @@ a.fn.fn-next sup::before{content:", "}
      "name": "Does it work with my MLS?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It reads MLS PDF, CSV and TSV exports, so it works with any MLS that lets you export results. There is no board setup, IDX feed or MLS login inside Caza."
+      "text": "Yes, if your MLS lets you export results. The MLS Report Compiler reads MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. There is no board setup, IDX feed or MLS login inside Caza. If your MLS exports Excel, save it as CSV first."
      }
     },
     {
      "@type": "Question",
-     "name": "Can I make a CMA from an MLS export?",
+     "name": "How do I make a CMA from an MLS export?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Compile the export in Caza, pick a subject, and the CMA view suggests a low, mid and high value from the comps. Type your own adjustments and switch comps in or out, and the range follows. Market Stats from the same export is included too, with or without a membership. It is not an appraisal."
+      "text": "Export your comps from the MLS as a PDF, CSV or TSV file, open Compile MLS Report in the Caza popup and drop the file in. Check the listings and pick a subject; the CMA view suggests a low, mid and high value you can adjust. Not an appraisal. Then save a PDF or, with a membership, share a client link."
      }
     },
     {
@@ -222,6 +223,14 @@ a.fn.fn-next sup::before{content:", "}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes, in Client-Ready mode. It removes agent-only fields such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. You can review what was removed in the Redactions list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I share a client link or Buyer Tour with buyers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with a membership. Publish a shareable client link at usecaza.com/r/ that opens on a phone or computer with no login and expires after 30 days by default, or 7 or 90. With Buyer Tour Mode, clients mark Active and Coming Soon stops Favorite, Maybe or Pass and leave you a note."
      }
     },
     {
@@ -285,7 +294,7 @@ a.fn.fn-next sup::before{content:", "}
 
   <div class="wrap">
     <article class="post post-page">
-      <div class="post-meta"><span class="tag">For agents and brokers</span><span id="read-time">4 min read</span><span>Last updated <time datetime="2026-12-25">December 25, 2026</time></span></div>
+      <div class="post-meta"><span class="tag">For agents and brokers</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span id="read-time">4 min read</span><span>Last updated <time datetime="2026-12-25">December 25, 2026</time></span></div>
 
 <p><strong>Short answer:</strong> Caza&rsquo;s MLS Report Compiler turns an MLS export into a CMA and client report. Drop in your MLS PDF, CSV or TSV export and you get a branded report with a comps map, a CMA view with a low, mid and high value (not an appraisal), and Market Stats. Save a PDF or, with a membership, share a client link.</p>
 
@@ -362,11 +371,13 @@ a.fn.fn-next sup::before{content:", "}
   <h3>What is the Caza MLS Report Compiler?</h3>
   <p>A tool in the Caza Chrome extension, added in version 2.16.0, that turns an MLS export (PDF, CSV or TSV) into a branded comps report you can save as a PDF, export to Excel, or share with a client as a link.</p>
   <h3>Does it work with my MLS?</h3>
-  <p>It reads MLS PDF, CSV and TSV exports, so it works with any MLS that lets you export results. There is no board setup, IDX feed or MLS login inside Caza.</p>
-  <h3>Can I make a CMA from an MLS export?</h3>
-  <p>Yes. Compile the export in Caza, pick a subject, and the CMA view suggests a low, mid and high value from the comps. Type your own adjustments and switch comps in or out, and the range follows. Market Stats from the same export is included too, with or without a membership. It is not an appraisal.</p>
+  <p>Yes, if your MLS lets you export results. The MLS Report Compiler reads MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. There is no board setup, IDX feed or MLS login inside Caza. If your MLS exports Excel, save it as CSV first.</p>
+  <h3>How do I make a CMA from an MLS export?</h3>
+  <p>Export your comps from the MLS as a PDF, CSV or TSV file, open <strong>Compile MLS Report</strong> in the Caza popup and drop the file in. Check the listings and pick a subject; the CMA view suggests a low, mid and high value you can adjust. Not an appraisal. Then save a PDF or, with a membership, share a client link.</p>
   <h3>Does it remove private MLS details before I send a report to a client?</h3>
   <p>Yes, in Client-Ready mode. It removes agent-only fields such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. You can review what was removed in the Redactions list.</p>
+  <h3>Can I share a client link or Buyer Tour with buyers?</h3>
+  <p>Yes, with a membership. Publish a shareable client link at usecaza.com/r/ that opens on a phone or computer with no login and expires after 30 days by default, or 7 or 90. With Buyer Tour Mode, clients mark Active and Coming Soon stops Favorite, Maybe or Pass and leave you a note.</p>
   <h3>What is Buyer Tour Mode?</h3>
   <p>An option on a shareable client link. Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for the agent, and opens each stop in Maps, with no login.</p>
   <h3>What does the MLS Report Compiler cost?</h3>
