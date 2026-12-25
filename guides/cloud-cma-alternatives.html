@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud CMA Alternative: Caza vs RPR, ToolkitCMA and More | Caza</title>
+<meta name="description" content="A Cloud CMA alternative that works from any MLS export: CMA, Client-Ready reports, client links and Buyer Tours. Compared with RPR and more. Free plan.">
+<link rel="canonical" href="https://usecaza.com/guides/cloud-cma-alternatives">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/guides/cloud-cma-alternatives">
+<meta property="og:title" content="Cloud CMA alternatives: CMA software for real estate agents, compared">
+<meta property="og:description" content="A Cloud CMA alternative that works from any MLS export: CMA, Client-Ready reports, client links and Buyer Tours. Compared with RPR and more. Free plan.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="Cloud CMA alternatives: CMA software for real estate agents, compared">
+<meta name="twitter:description" content="A Cloud CMA alternative that works from any MLS export: CMA, Client-Ready reports, client links and Buyer Tours. Compared with RPR and more. Free plan.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+.gfaq h3{font-size:18px;margin:18px 0 6px}
+.vs .ref,.sources .ref{font-size:12px;white-space:nowrap}
+.sources li{margin-bottom:6px}
+/* Comparison table. Under 1100px a radio picker shows the row labels, Caza and one chosen tool;
+   from 1100px all seven columns show at full .wrap width with the row labels sticky. */
+.cmp{--bw:min(var(--wrap),calc(100vw - 2*var(--gutter)));margin:20px 0 26px}
+.cmp-pick{border:0;margin:0 0 14px;padding:0;min-width:0}
+.cmp-pick legend{padding:0;margin-bottom:10px;font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.cmp-opts{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font-size:.9375rem;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.cmp-opts label:hover{border-color:var(--lot)}
+.cmp-opts input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+.cmp-opts input:focus-visible+label{outline:2px solid var(--harbor);outline-offset:3px}
+.vs-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.post .vs{border-collapse:separate;border-spacing:0;width:100%;margin:0;font-size:.875rem;line-height:1.45}
+.post .vs caption{caption-side:bottom;padding:12px 14px;font-size:.8125rem;line-height:1.5;color:var(--sub);border-top:1px solid var(--rule)}
+.post .vs th,.post .vs td{padding:11px 12px;text-align:left;vertical-align:top;white-space:normal;border-bottom:1px solid var(--rule-soft)}
+.post .vs tbody tr:last-child th,.post .vs tbody tr:last-child td{border-bottom:0}
+.post .vs thead th{padding-top:14px;font-size:.8125rem;letter-spacing:.02em;text-transform:none;color:var(--ink);font-weight:600;line-height:1.3;border-bottom:1px solid var(--ink)}
+.post .vs tbody th{font-weight:600;color:var(--ink)}
+.post .vs .rh{width:24%}
+.post .vs .cz{background:var(--mist)}
+.post .vs thead .cz{box-shadow:inset 0 3px 0 var(--orange)}
+.post .vs .ns{color:var(--sub)}
+.vs .co{display:none}
+.cmp:has(#k-cc:checked) .vs .cc,.cmp:has(#k-rp:checked) .vs .rp,.cmp:has(#k-tk:checked) .vs .tk,.cmp:has(#k-mx:checked) .vs .mx,.cmp:has(#k-rm:checked) .vs .rm,.cmp:has(#k-ml:checked) .vs .ml{display:table-cell}
+@supports not selector(:has(a)){.cmp-pick{display:none}.vs .co{display:table-cell}.post .vs{min-width:1000px}}
+@media (max-width:519px){.post .vs th,.post .vs td{padding:10px 9px}.post .vs .rh{width:27%}}
+@media (min-width:1100px){
+  .cmp{width:var(--bw);margin-left:calc(50% - var(--bw)/2)}
+  .cmp-pick{display:none}
+  .vs .co{display:table-cell}
+  .post .vs{min-width:1000px}
+  .post .vs .rh{width:118px;position:sticky;left:0;z-index:1;background:#fff;box-shadow:inset -1px 0 0 var(--rule-soft)}
+}
+@media print{.cmp-pick{display:none}.vs .co{display:table-cell}.vs-wrap{overflow:visible}}
+/* Verdicts: a ruled editorial list, name left, verdict right */
+.verdicts{margin:8px 0 26px;border-top:1px solid var(--ink)}
+.verdicts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.verdicts dt{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.3;letter-spacing:-0.005em}
+.verdicts dd{margin:0}
+@media (max-width:519px){.verdicts div{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* Advantages: a numbered editorial list, serif numerals left, copy right */
+.post .adv{list-style:none;margin:6px 0 28px;padding:0;counter-reset:adv;border-top:1px solid var(--ink)}
+.post .adv li{counter-increment:adv;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;margin:0;padding:20px 0;border-bottom:1px solid var(--rule)}
+.adv li::before{content:counter(adv,decimal-leading-zero);font-family:var(--serif);font-weight:500;font-size:1.625rem;line-height:1.1;color:var(--rust)}
+.post .adv h3{margin:0 0 6px;font-size:1.25rem;line-height:1.3}
+.post .adv p{margin:0}
+@media (max-width:519px){.post .adv li{grid-template-columns:34px minmax(0,1fr);gap:12px}.adv li::before{font-size:1.25rem}}
+/* Plans: a split, Free on paper, Pro on navy */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0 0 4px}
+.plans>div{padding:22px 22px 8px}
+.plans .pro{background:var(--navy);color:#fff}
+.post .plans .plan-h{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;margin:0 0 2px}
+.post .plans .plan-p{font-size:.875rem;font-weight:600;color:var(--sub);margin:0 0 14px}
+.post .plans .pro .plan-p{color:var(--orange)}
+.post .plans ul{margin:0 0 14px 18px;font-size:.9375rem;line-height:1.45}
+.post .plans li{margin-bottom:6px}
+@media (max-width:599px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* Inline calls to action */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:4px 0 8px}
+.post .cta-row p{margin:0;font-size:.9375rem;color:var(--sub);max-width:44ch}
+.cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;margin:0 0 8px;padding:20px 22px;background:var(--mist);border-left:3px solid var(--orange);border-radius:0 10px 10px 0}
+.post .cta-band p{margin:0;max-width:46ch}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://usecaza.com/guides/cloud-cma-alternatives#article",
+   "url": "https://usecaza.com/guides/cloud-cma-alternatives",
+   "mainEntityOfPage": "https://usecaza.com/guides/cloud-cma-alternatives",
+   "headline": "Cloud CMA alternatives: CMA software for real estate agents, compared",
+   "description": "A Cloud CMA alternative that works from any MLS export: CMA, Client-Ready reports, client links and Buyer Tours. Compared with RPR and more. Free plan.",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "wordCount": 2250,
+   "image": "https://usecaza.com/og-image.png",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://usecaza.com/#org",
+    "name": "Caza",
+    "url": "https://usecaza.com/"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   },
+   "articleSection": "Tools guide",
+   "keywords": "Cloud CMA alternative, RPR vs Cloud CMA, best CMA software for real estate agents, Cloud CMA pricing, is RPR free, ToolkitCMA price, CMA from MLS export",
+   "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://usecaza.com/#app",
+    "name": "Caza"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://usecaza.com/blog#blog",
+    "name": "Caza Guides",
+    "url": "https://usecaza.com/blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://usecaza.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cloud CMA alternatives: CMA software for real estate agents, compared",
+     "item": "https://usecaza.com/guides/cloud-cma-alternatives"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good Cloud CMA alternative?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Caza, if you want to work from the MLS export you already download. It reads PDF (scanned too), CSV and TSV files with no board setup and no IDX feed, and turns them into a CMA with a low, mid and high value, a Client-Ready report, a client link and a Buyer Tour. There is a free plan, and Pro is $11.99 a month or $99 a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RPR vs Cloud CMA: what is the difference?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RPR is a NAR member benefit at no extra cost, with a CMA based on price per square foot. Cloud CMA is a Lone Wolf product that builds branded CMA reports from MLS data, and the pages we read show no public price. Caza works next to either one: it starts from your MLS export and gives you Client-Ready reports, client links and Buyer Tours with client ratings and notes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the best CMA software for real estate agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The one that works with your MLS, gives you a number you can defend and gets a clean report to your client. Caza works from any MLS export, suggests a low, mid and high value you can adjust, removes private remarks, showing instructions, lockbox details and compensation with Client-Ready mode, and sends a link that opens on any phone with no login. It starts free, and Pro is $11.99 a month or $99 a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is RPR free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For NAR members, yes in practice. RPR calls itself a no cost NAR member benefit, available at no extra cost because it is part of your yearly membership. You log in with your NAR Member ID. Caza also has a free plan, and you can use it alongside RPR."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Cloud CMA cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Cloud CMA pages we read on December 25, 2026 show no public price. Lone Wolf offers a free 14 day trial and special pricing for teams and brokers. Check the site or ask your MLS. Caza publishes its price: a free plan, and Pro at $11.99 a month or $99 a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I make a CMA without an MLS integration?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Caza works from an MLS export you download, a PDF, CSV or TSV file, with no board setup and no IDX feed. If you can export from your MLS, you can build a CMA and a client report in Caza."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can one agent buy Caza without a brokerage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Caza is a Chrome extension you add yourself from the Chrome Web Store, with no brokerage contract. Start on the free plan and move to Pro at $11.99 a month or $99 a year when you want your logo, client links and Buyer Tours."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-cloud-cma-alternatives">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </details>
+  </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/blog">Guides</a> · Tools guide</p>
+    <h1>Cloud CMA alternatives: CMA software for real estate agents, compared</h1>
+    <p class="lede">Why Caza is the Cloud CMA alternative you can start today, and how it lines up against RPR, ToolkitCMA, MoxiPresent and Remine on their own pages.</p>
+  </div></div>
+
+  <div class="wrap">
+    <article class="post post-page">
+      <div class="post-meta"><span class="tag">Tools guide</span><span>9 min read</span><span>Updated December 2026</span></div>
+<p><strong>Disclosure:</strong> We make Caza, and this page makes the case for it. Every competitor fact comes from that company&rsquo;s own pages, checked December 25, 2026, with a numbered source. We have not tested the other tools.</p>
+
+<p><strong>Short answer:</strong> If you want a CMA built from the MLS export already on your desktop, Caza is the Cloud CMA alternative made for that. Drop in a PDF, CSV or TSV file with no board setup and no IDX feed, and get a low, mid and high value, Market Stats, a branded report with private details removed, and a link your client opens on any phone. Start on the free plan. Pro is $11.99 a month or $99 a year, and one agent can add it from the Chrome Web Store with no brokerage contract.</p>
+
+<div class="cta-row">
+  <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-cloud-cma-alternatives" class="btn">Add to Chrome</a>
+  <p>Free plan. Works with the MLS export you already have.</p>
+</div>
+
+<h2>What you get with Caza</h2>
+<ol class="adv">
+  <li><div><h3>Any MLS, straight from the export</h3><p>Drop in a PDF export, scanned PDFs included, or a CSV or TSV file. There is no board setup, no IDX feed and no integration to wait on. CSV and TSV files are read on your device (<a href="/privacy">privacy</a>). See the <a href="/guides/mls-report-compiler">MLS Report Compiler</a>.</p></div></li>
+  <li><div><h3>Client-Ready before it leaves your desk</h3><p>Client-Ready mode removes private remarks, showing instructions, lockbox details and compensation, so the report is fit for your client the moment you export it.</p></div></li>
+  <li><div><h3>A value you can stand behind</h3><p>The CMA view suggests a low, mid and high value from comparable sales. Type your own adjustments and switch sales in or out, and the range follows. Market Stats adds median price, price per square foot, days on market and list to sale ratio, with charts.</p></div></li>
+  <li><div><h3>Reports that carry your brand</h3><p>Every report is a clean PDF with the key numbers, photos from PDF exports and every comp on a map. Your name and phone go on free reports. Pro adds your logo, headshot, colors and themes, plus Excel export.</p></div></li>
+  <li><div><h3>Clients answer from their phone</h3><p>With Pro, one link opens on any phone with no login. On a Buyer Tour, clients mark each home Favorite, Maybe or Pass and leave a note, and you see opens, ratings and notes.</p></div></li>
+  <li><div><h3>Zillow comps and investor numbers in the same tool</h3><p>On Zillow listings, Caza adds sales and rental comps, investor numbers (cap rate, cash flow, cash on cash and DSCR) and a Demand Score from saves, views and days on market that <a href="/guides/buyer-demand-data-listing-presentation">some agents bring to a listing presentation</a>.</p></div></li>
+</ol>
+
+<div class="plans">
+  <div>
+    <p class="plan-h">Free</p>
+    <p class="plan-p">$0, for any agent</p>
+    <ul>
+      <li>CMA, Market Stats and PDF export with your name and phone</li>
+      <li>2 PDF exports compiled a month, plus unlimited CSV and TSV files</li>
+      <li>Demand Score, sorting and investor numbers</li>
+      <li>3 sales and 3 rental comps reports a month</li>
+    </ul>
+  </div>
+  <div class="pro">
+    <p class="plan-h">Pro</p>
+    <p class="plan-p">$11.99 a month or $99 a year</p>
+    <ul>
+      <li>Everything in Free</li>
+      <li>40 PDF exports compiled a month</li>
+      <li>Logo, headshot, colors and themes</li>
+      <li>Excel export, client links and Buyer Tours</li>
+      <li>Unlimited sales and rental comps reports</li>
+    </ul>
+  </div>
+</div>
+<p class="fine">Caza is a Chrome extension you add yourself from the Chrome Web Store, with no brokerage contract. Cancel Pro anytime, with a full refund within 7 days of your first payment. See <a href="/pricing">pricing</a>, <a href="/examples">examples</a> and the <a href="/guides/mls-report-compiler-tutorial">five step tutorial</a>.</p>
+
+<h2>Cloud CMA alternatives at a glance</h2>
+<p>Caza beside five CMA tools and the CMA that many MLSs build in. On a phone, pick one tool to set beside Caza.</p>
+<div class="cmp">
+<fieldset class="cmp-pick" aria-controls="cmp-table">
+  <legend>Compare Caza with</legend>
+  <div class="cmp-opts">
+    <input class="sr" type="radio" name="cmp" id="k-cc" checked><label for="k-cc">Cloud CMA</label>
+    <input class="sr" type="radio" name="cmp" id="k-rp"><label for="k-rp">RPR</label>
+    <input class="sr" type="radio" name="cmp" id="k-tk"><label for="k-tk">ToolkitCMA</label>
+    <input class="sr" type="radio" name="cmp" id="k-mx"><label for="k-mx">MoxiPresent</label>
+    <input class="sr" type="radio" name="cmp" id="k-rm"><label for="k-rm">Remine</label>
+    <input class="sr" type="radio" name="cmp" id="k-ml"><label for="k-ml">Your MLS</label>
+  </div>
+</fieldset>
+<div class="vs-wrap">
+<table class="vs" id="cmp-table">
+<caption>Rows follow what Caza offers. Caza cells come from its Chrome Web Store listing for version 2.16.6. Competitor cells are what each company&rsquo;s own page said, checked December 25, 2026; numbers in brackets point to the sources list. &ldquo;Not stated on the pages we read&rdquo; means the page text we read doesn&rsquo;t say, which is not the same as &ldquo;it can&rsquo;t&rdquo;. &ldquo;Varies by MLS&rdquo; means it depends on the CMA tool your MLS provides.</caption>
+<thead><tr><th scope="col" class="rh"><span class="sr">Feature</span></th><th scope="col" class="cz">Caza (made by us)</th><th scope="col" class="co cc">Cloud CMA</th><th scope="col" class="co rp">RPR</th><th scope="col" class="co tk">ToolkitCMA</th><th scope="col" class="co mx">MoxiPresent</th><th scope="col" class="co rm">Remine</th><th scope="col" class="co ml">Your MLS&rsquo;s CMA</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="rh">Price</th><td class="cz">Free plan. Pro is $11.99 a month or $99 a year.</td><td class="co cc">Check site</td><td class="co rp">No extra cost for NAR members <a class="ref" href="#s3">[3]</a></td><td class="co tk">$25.00 per month or $276.00 for a full year <a class="ref" href="#s5">[5]</a></td><td class="co mx">Check site</td><td class="co rm">Check site</td><td class="co ml">Ask your MLS</td></tr>
+<tr><th scope="row" class="rh">Works from an MLS export</th><td class="cz">Yes. PDF (scanned too), CSV or TSV. No board setup, no IDX feed.</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk">Needs a working MLS interface and MLS membership <a class="ref" href="#s5">[5]</a></td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">CMA</th><td class="cz">Suggested low, mid and high value from comparable sales. Type your own adjustments, switch sales in or out.</td><td class="co cc">Branded CMA reports from MLS data, comps and market insights <a class="ref" href="#s1">[1]</a></td><td class="co rp">CMA or Advanced CMA, based on price per square foot <a class="ref" href="#s4">[4]</a></td><td class="co tk">Branded CMA reports <a class="ref" href="#s5">[5]</a></td><td class="co mx">Interactive CMA presentation tool <a class="ref" href="#s6">[6]</a></td><td class="co rm">CMA 360 PDF reports (2019 article) <a class="ref" href="#s7">[7]</a></td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Client-Ready redaction</th><td class="cz">Removes private remarks, showing instructions, lockbox details and compensation</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk ns">Not stated on the pages we read</td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Branding</th><td class="cz">Name and phone free. Pro adds logo, headshot, colors and themes.</td><td class="co cc">Branded templates and custom pages <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk">Branded reports <a class="ref" href="#s5">[5]</a></td><td class="co mx">Colors and branding <a class="ref" href="#s6">[6]</a></td><td class="co rm">Color scheme, photo and logo <a class="ref" href="#s7">[7]</a></td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Excel export</th><td class="cz">Pro</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk">Email, print or PDF <a class="ref" href="#s5">[5]</a></td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm">PDF <a class="ref" href="#s7">[7]</a></td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Shareable client link</th><td class="cz">Pro: opens on any phone with no login, and you see opens</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk">Email link access that notifies you <a class="ref" href="#s5">[5]</a></td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Buyer Tour client feedback</th><td class="cz">Pro: clients mark each home Favorite, Maybe or Pass and leave a note; you see ratings and notes</td><td class="co cc">Buyer tours with notes and feedback fields <a class="ref" href="#s1">[1]</a></td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk">Property tours <a class="ref" href="#s5">[5]</a></td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Free plan</th><td class="cz">Yes: CMA, Market Stats and PDF export with your name and phone. 2 PDF exports compiled a month plus unlimited CSV and TSV files.</td><td class="co cc">Free 14 day trial <a class="ref" href="#s1">[1]</a></td><td class="co rp">No extra cost for NAR members <a class="ref" href="#s3">[3]</a></td><td class="co tk ns">Not stated on the pages we read</td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Ask your MLS</td></tr>
+<tr><th scope="row" class="rh">Buy as a single agent</th><td class="cz">Yes. Add it from the Chrome Web Store, no brokerage contract.</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp">NAR members log in with their NAR Member ID <a class="ref" href="#s3">[3]</a></td><td class="co tk">Agent and team subscriptions; MLS membership required <a class="ref" href="#s5">[5]</a></td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+<tr><th scope="row" class="rh">Zillow comps and investor numbers</th><td class="cz">Sales and rental comps, cap rate, cash flow, cash on cash, DSCR and Demand Score</td><td class="co cc ns">Not stated on the pages we read</td><td class="co rp ns">Not stated on the pages we read</td><td class="co tk ns">Not stated on the pages we read</td><td class="co mx ns">Not stated on the pages we read</td><td class="co rm ns">Not stated on the pages we read</td><td class="co ml">Varies by MLS</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="cta-band">
+  <p><strong>Every Caza row above comes with the free plan or with Pro at $11.99 a month or $99 a year.</strong> Add it now and open your next MLS export in Caza.</p>
+  <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-cloud-cma-alternatives" class="btn">Add to Chrome</a>
+</div>
+
+<h2>RPR vs Cloud CMA</h2>
+<p>RPR is a NAR member benefit. Its blog says members get it &ldquo;at no extra cost, because it was part of your yearly membership&rdquo; <a class="ref" href="#s3">[3]</a>, and its CMA calculation is based on price per square foot <a class="ref" href="#s4">[4]</a>. Cloud CMA is a Lone Wolf product that turns MLS data, comps and market insights into branded CMA reports <a class="ref" href="#s1">[1]</a>. The Cloud CMA pages we read show no public price, so check the site or ask your MLS <a class="ref" href="#s2">[2]</a>.</p>
+<p>Whichever one you use, Caza can sit right next to it. It starts from the export file, so it needs no setup with RPR, Lone Wolf or your MLS, and it gives you:</p>
+<ul>
+  <li><strong>Client-Ready reports.</strong> Private remarks, showing instructions, lockbox details and compensation come out before your client sees the report.</li>
+  <li><strong>A range you control.</strong> A suggested low, mid and high value, your own adjustments, and the sales you choose to keep.</li>
+  <li><strong>A link your client opens on any phone</strong>, with no login, and you see when it was opened (Pro).</li>
+  <li><strong>Buyer Tours with answers.</strong> Clients mark each home Favorite, Maybe or Pass and leave a note (Pro).</li>
+  <li><strong>A published price.</strong> A free plan, and Pro at $11.99 a month or $99 a year.</li>
+</ul>
+
+<h2>Which is the best CMA software for real estate agents?</h2>
+<p>The best CMA software works with your MLS today, gives you a number you can defend, and puts a clean report in your client&rsquo;s hands. Here is how Caza answers each of those.</p>
+<dl class="verdicts">
+  <div><dt>Your MLS</dt><dd>Any MLS that lets you export a PDF, CSV or TSV file, scanned PDFs included. No board setup, no IDX feed.</dd></div>
+  <div><dt>Your number</dt><dd>A suggested low, mid and high value from comparable sales, with your adjustments and your choice of sales. Market Stats backs it with median price, price per square foot, days on market and list to sale ratio.</dd></div>
+  <div><dt>Your client</dt><dd>Client-Ready mode strips private details, and a branded PDF or Excel file (Pro) is ready to send. With Pro, one link opens on any phone with no login.</dd></div>
+  <div><dt>Your buyers</dt><dd>On a Buyer Tour, clients rate each home Favorite, Maybe or Pass and leave a note, and you see opens, ratings and notes (Pro).</dd></div>
+  <div><dt>Your budget</dt><dd>Start free. Pro is $11.99 a month or $99 a year, and you buy it yourself from the Chrome Web Store with no brokerage contract.</dd></div>
+</dl>
+
+<h2>FAQ</h2>
+<div class="gfaq">
+<h3>What is a good Cloud CMA alternative?</h3>
+<p>Caza, if you want to work from the MLS export you already download. It reads PDF (scanned too), CSV and TSV files with no board setup and no IDX feed, and turns them into a CMA with a low, mid and high value, a Client-Ready report, a client link and a Buyer Tour. There is a free plan, and Pro is $11.99 a month or $99 a year.</p>
+<h3>RPR vs Cloud CMA: what is the difference?</h3>
+<p>RPR is a NAR member benefit at no extra cost, with a CMA based on price per square foot. Cloud CMA is a Lone Wolf product that builds branded CMA reports from MLS data, and the pages we read show no public price. Caza works next to either one: it starts from your MLS export and gives you Client-Ready reports, client links and Buyer Tours with client ratings and notes.</p>
+<h3>What is the best CMA software for real estate agents?</h3>
+<p>The one that works with your MLS, gives you a number you can defend and gets a clean report to your client. Caza works from any MLS export, suggests a low, mid and high value you can adjust, removes private remarks, showing instructions, lockbox details and compensation with Client-Ready mode, and sends a link that opens on any phone with no login. It starts free, and Pro is $11.99 a month or $99 a year.</p>
+<h3>Is RPR free?</h3>
+<p>For NAR members, yes in practice. RPR calls itself a no cost NAR member benefit, available at no extra cost because it is part of your yearly membership. You log in with your NAR Member ID. Caza also has a free plan, and you can use it alongside RPR.</p>
+<h3>How much does Cloud CMA cost?</h3>
+<p>The Cloud CMA pages we read on December 25, 2026 show no public price. Lone Wolf offers a free 14 day trial and special pricing for teams and brokers. Check the site or ask your MLS. Caza publishes its price: a free plan, and Pro at $11.99 a month or $99 a year.</p>
+<h3>Can I make a CMA without an MLS integration?</h3>
+<p>Yes. Caza works from an MLS export you download, a PDF, CSV or TSV file, with no board setup and no IDX feed. If you can export from your MLS, you can build a CMA and a client report in Caza.</p>
+<h3>Can one agent buy Caza without a brokerage?</h3>
+<p>Yes. Caza is a Chrome extension you add yourself from the Chrome Web Store, with no brokerage contract. Start on the free plan and move to Pro at $11.99 a month or $99 a year when you want your logo, client links and Buyer Tours.</p>
+</div>
+
+<h2 id="sources">Sources</h2>
+<p>Each competitor fact above comes from the company&rsquo;s own page. Nothing is from reviews, listicles or memory. Caza facts come from its Chrome Web Store listing for version 2.16.6.</p>
+<ol class="sources">
+  <li id="s1"><a href="https://www.lwolf.com/engage/cma" rel="nofollow noopener">Lone Wolf: Cloud CMA</a>, checked December 25, 2026</li>
+  <li id="s2"><a href="https://cloudagentsuite.com/tools/cma" rel="nofollow noopener">Cloud Agent Suite: Cloud CMA</a>, checked December 25, 2026</li>
+  <li id="s3"><a href="https://blog.narrpr.com/tips/rpr-no-cost-benefit/" rel="nofollow noopener">RPR blog: RPR is a no cost NAR member benefit</a>, checked December 25, 2026</li>
+  <li id="s4"><a href="https://blog.narrpr.com/support/how-to-create-a-cma-comp-analysis/" rel="nofollow noopener">RPR support: How to create a CMA</a>, checked December 25, 2026</li>
+  <li id="s5"><a href="https://web.realtytools.com/faq/" rel="nofollow noopener">Realty Tools: FAQ</a>, checked December 25, 2026</li>
+  <li id="s6"><a href="https://support.moxiworks.com/hc/en-us/articles/205183385-Introducing-Moxi-Present" rel="nofollow noopener">MoxiWorks support: Introducing Moxi Present</a> (updated December 8, 2026), checked December 25, 2026</li>
+  <li id="s7"><a href="https://support.remine.com/hc/en-us/articles/360033279652-How-to-Create-a-CMA-in-Remine" rel="nofollow noopener">Remine support: How to create a CMA in Remine</a> (article dated 2019), checked December 25, 2026</li>
+</ol>
+<p class="fine">Review and listing sites print dollar figures for some of these tools that differ from each other and, for ToolkitCMA, from its own FAQ, so none of them are used here. Where a company&rsquo;s own pages show no price, this page says &ldquo;Check site&rdquo;.</p>
+
+      <div class="post-cta">
+        <p><strong>Have an MLS export on your desktop? Turn it into a CMA and a Client-Ready report today, free. Add Pro for client links and Buyer Tours.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=guide-cloud-cma-alternatives" class="btn">Add to Chrome</a>
+      </div>
+      <p class="fine">Caza is independent and is not affiliated with or endorsed by Lone Wolf Technologies, Cloud CMA, RPR, the National Association of REALTORS, Realty Tools, MoxiWorks, Remine, any MLS, or Zillow. Product names belong to their owners. Competitor descriptions come from each company&rsquo;s own pages as of December 25, 2026, and they change, so check before you buy. Caza value ranges are estimates, not appraisals; check your MLS rules before you share listing data with clients.</p>
+      <div class="related">
+        <h3>Related guides</h3>
+<p><a href="/guides/mls-report-compiler">MLS Report Compiler: turn an MLS export into a CMA and client report</a></p>
+<p><a href="/guides/mls-report-compiler-tutorial">MLS Report Compiler tutorial: from MLS export to client report in five steps</a></p>
+<p><a href="/guides/buyer-demand-data-listing-presentation">How real estate agents use buyer demand data to win listings</a></p>
+<p><a href="/guides/caza-vs-dealcheck-rentcast-biggerpockets">Caza vs DealCheck vs RentCast vs BiggerPockets: which to use at which step</a></p>
+        <p><a href="/blog">All guides</a> · <a href="/pricing">Pricing</a></p>
+      </div>
+    </article>
+    <a class="back" href="/blog">Back to all guides</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&amp;utm_medium=referral&amp;utm_campaign=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/guides/mls-report-compiler">MLS CMA reports</a>
+        <a href="/guides/cloud-cma-alternatives">CMA software compared</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script src="/m.js?v=20261223a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>
