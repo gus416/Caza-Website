@@ -20,8 +20,8 @@
     if (a.closest('.post-cta')) return 'guide_cta';
     return 'content';
   }
-  function campaign(href) {
-    var m = /[?&]utm_campaign=([^&#]+)/.exec(href || '');
+  function param(href, name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]+)').exec(href || '');
     try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m ? m[1] : ''; }
   }
   function clean(s, n) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n || 60); }
@@ -44,7 +44,7 @@
       if (href.indexOf('mailto:?subject=Caza') === 0) {
         send('send_to_desktop', { page_path: path(), link_location: where, method: navigator.share ? 'share_sheet' : 'email' });
       } else if (/^https?:\/\/chromewebstore\.google\.com\//.test(href)) {
-        send('store_click', { page_path: path(), link_location: where, utm_campaign: campaign(href) });
+        send('store_click', { page_path: path(), link_location: where, utm_campaign: param(href, 'utm_campaign'), utm_content: param(href, 'utm_content') });
       } else if (a.closest('.top-nav, .foot-nav, header.top')) {
         var area = a.closest('.foot-nav') ? 'footer' : (window.innerWidth <= 820 ? 'mobile' : 'header');
         send('nav_click', { page_path: path(), nav_item: clean(a.textContent) || (a.getAttribute('aria-label') || 'logo'), nav_area: area });
