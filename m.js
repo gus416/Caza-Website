@@ -5,7 +5,18 @@
   var mq = window.matchMedia ? window.matchMedia('(max-width: 820px) and (pointer: coarse)') : null;
   if (!mq || !mq.matches) return;
   document.documentElement.classList.add('is-phone');
-  var url = 'https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza&utm_medium=mobile-share&utm_campaign=send-to-desktop';
+  // Store link sent to the visitor's computer, tagged with the page it was sent from.
+  function campaign() {
+    if (/^Page not found/i.test(document.title)) return '404';
+    var p = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
+    if (p === '' || p === '/index') return 'home';
+    var parts = p.split('/').filter(Boolean);
+    if (parts[0] === 'guides' && parts[1]) return parts[1];
+    if (parts[0] === 'tools' && parts[1]) return 'tools-' + parts[1];
+    return parts[parts.length - 1] || 'home';
+  }
+  var url = 'https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&utm_medium=website&utm_campaign=' +
+            encodeURIComponent(campaign()) + '&utm_content=mobile-share';
   var title = 'Caza for Chrome';
   var text = 'Open this on your computer to add Caza to Chrome:';
   var mail = 'mailto:?subject=' + encodeURIComponent(title + ' (open on your computer)') +
