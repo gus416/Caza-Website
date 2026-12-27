@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Caza works on a real listing: four example walkthroughs</title>
-<meta name="description" content="Four example scenarios with sample data: a buyer's agent, a listing agent, an investor and a renter each use Caza on a Zillow listing.">
+<title>Caza examples: MLS client reports, Buyer Tours and Zillow comps</title>
+<meta name="description" content="Example walkthroughs with sample data: an MLS export becomes a CMA, a client link and a Buyer Tour, then four Zillow listing scenarios.">
 <link rel="canonical" href="https://usecaza.com/examples">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,18 +14,164 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/examples">
-<meta property="og:title" content="How Caza works on a real listing: four example walkthroughs">
-<meta property="og:description" content="Example scenarios with sample data: what an agent, an investor and a renter click on a Zillow listing, what Caza shows, and what they do next.">
+<meta property="og:title" content="Caza examples: MLS client reports, Buyer Tours and Zillow comps">
+<meta property="og:description" content="Example walkthroughs with sample data: an MLS export becomes a CMA, a client link and a Buyer Tour, then four Zillow listing scenarios.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
-<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta property="og:image:alt" content="Caza: MLS client reports, Buyer Tours and Zillow comps">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="How Caza works on a real listing: four example walkthroughs">
-<meta name="twitter:description" content="Example scenarios with sample data: what an agent, an investor and a renter click on a Zillow listing, what Caza shows, and what they do next.">
+<meta name="twitter:title" content="Caza examples: MLS client reports, Buyer Tours and Zillow comps">
+<meta name="twitter:description" content="Example walkthroughs with sample data: an MLS export becomes a CMA, a client link and a Buyer Tour, then four Zillow listing scenarios.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+/* examples.html only: role tabs, CMA sandbox, Buyer Tour preview, Client-Ready toggle. Tokens from site.css. */
+.ex-panel+.ex-panel>.post:first-child,.ex-panel+.post{margin-top:72px;border-top:1px solid var(--rule)}
+.ex-tabs{position:sticky;top:76px;z-index:40;display:flex;gap:6px;max-width:760px;margin:32px auto 0;padding:6px;background:rgba(243,245,249,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--rule-soft);border-radius:14px;overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 24px -18px rgba(13,20,48,.45)}
+.ex-tabs[hidden]{display:none}
+.ex-tabs::-webkit-scrollbar{display:none}
+.ex-tabs button{flex:1 0 auto;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:.9375rem;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.ex-tabs button:hover{background:#fff}
+.ex-tabs button[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 -2px 0 var(--orange)}
+.ex-tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+html.ex-tabs-on{scroll-padding-top:148px}
+.ex-tabs-on .ex-panel:not(.is-active){display:none}
+.ex-tabs-on .ex-panel>.post:first-child{margin-top:0;border-top:0;padding-top:40px}
+.ex-tabs-on .post.ex{scroll-margin-top:0}
+
+.lab{margin:32px 0;padding:24px;border:1px solid var(--rule);border-radius:14px;background:#fff;box-shadow:var(--shot)}
+.lab h3{margin:0 0 6px}
+.lab .ex-label{margin-bottom:12px}
+.lab-sub{font-size:.9375rem;color:var(--sub);margin:0 0 16px!important}
+.lab .fine{margin:14px 0 0}
+.lab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.lab-btn:hover{border-color:var(--ink)}
+.lab-tag{display:inline-block;font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;padding:3px 7px;border-radius:4px;background:var(--orange-tint);color:var(--rust-deep);white-space:nowrap}
+
+/* CMA sandbox */
+.sb-t{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums;margin:0!important}
+.sb-t th,.sb-t td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule-soft);vertical-align:middle;text-align:left}
+.sb-t th:last-child,.sb-t td:last-child{text-align:right;padding-right:0}
+.sb-t thead th{font-size:.75rem;color:var(--sub);font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-top:0}
+.sb-t tbody th{font-weight:500}
+.sb-t tbody th label{cursor:pointer}
+.sb-num{text-align:right!important;white-space:nowrap}
+.sb-chk{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:-10px;cursor:pointer}
+.sb-chk input{width:22px;height:22px;margin:0;accent-color:var(--rust);cursor:pointer}
+.sb-adj{width:100%;max-width:120px;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;font:inherit;font-size:.9375rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff}
+.sb-adj:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.sb-adj.is-set{border-color:var(--ink);background:var(--orange-tint)}
+.sb-out-c{font-weight:600}
+.sb-t tr.is-off .sb-addr,.sb-t tr.is-off .sb-sold,.sb-t tr.is-off .sb-out-c,.sb-t tr.is-off .sb-adj{opacity:.42}
+.sb-t tr.is-off .sb-addr label{text-decoration:line-through;text-decoration-thickness:1px}
+.sb-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:20px;padding:18px 8px;background:var(--navy);border-radius:12px;color:#fff;text-align:center}
+.sb-out div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sb-out span{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-navy)}
+.sb-out b{font-family:var(--serif);font-weight:500;font-size:clamp(1rem,.7rem + 1.6vw,1.625rem);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb-out .mid b{color:var(--orange);font-size:clamp(1.125rem,.75rem + 2vw,2rem)}
+.sb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.sb-count{font-size:.9375rem;font-weight:600;margin:0!important}
+
+/* Buyer Tour preview */
+.tl-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.tl-phone{position:relative;border:10px solid var(--navy);border-radius:36px;background:var(--navy);box-shadow:var(--shot);min-width:0}
+.tl-phone::before{content:"";position:absolute;top:-4px;left:50%;width:72px;height:6px;margin-left:-36px;border-radius:999px;background:#2A3358}
+.tl-screen{background:var(--mist);border-radius:26px;max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding:16px 12px 22px}
+.tl-brand{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;color:var(--sub);margin:0 2px 4px!important}
+.tl-brand b{color:var(--ink);font-size:.8125rem}
+.tl-title{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;margin:0 2px 10px!important;color:var(--ink)}
+.tl-stops{list-style:none;margin:0!important;padding:0}
+.tl-stop{background:#fff;border:1px solid var(--rule-soft);border-radius:12px;padding:12px;margin:0 0 10px!important;font-variant-numeric:tabular-nums}
+.tl-head{display:flex;align-items:flex-start;min-width:0}
+.tl-stop-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tl-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1F9D55;color:#fff;font-size:.75rem;font-weight:600;flex:none;margin-right:8px}
+.tl-price{font-size:1.0625rem;font-weight:600;line-height:1.2;margin:0!important}
+.tl-addr{font-size:.875rem;font-weight:500;margin:2px 0 0!important}
+.tl-meta{font-size:.8125rem;color:var(--sub);margin:0!important}
+.tl-status{font-size:.6875rem;font-weight:600;color:#1F7A45;background:#E6F5EC;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.tl-rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tl-rate button{min-height:44px;padding:4px 2px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.tl-rate button:hover{border-color:var(--ink)}
+.tl-rate button:focus-visible,.tl-note:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.tl-rate button[aria-pressed="true"]{font-weight:600}
+.tl-rate button[aria-pressed="true"]::before{content:"\2713\00a0"}
+.tl-rate button[data-r="fav"][aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.tl-rate button[data-r="maybe"][aria-pressed="true"]{background:var(--ice);border-color:var(--harbor);color:var(--navy)}
+.tl-rate button[data-r="pass"][aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tl-note{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px;border:1px solid var(--rule);border-radius:8px;font:inherit;font-size:16px;line-height:1.3;color:var(--ink);background:#fff;resize:vertical}
+.tl-shared{font-size:.75rem;color:var(--sub);margin:6px 0 0!important}
+.tl-agent{border:1px solid var(--rule);border-radius:14px;padding:20px;background:#fff;min-width:0}
+.tl-agent .kicker{margin-bottom:6px}
+.tl-agent h4{font-size:1.125rem;margin:0 0 4px}
+.tl-agent-meta{font-size:.875rem;color:var(--sub);margin:0 0 14px!important}
+.tl-tally{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px!important;padding:0}
+.tl-tally li{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0!important;padding:10px 4px;border-radius:10px;background:var(--mist);font-size:.75rem;color:var(--sub);text-align:center;min-width:0}
+.tl-tally b{font-size:1.375rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tl-tally .t-fav{background:var(--orange-tint)}
+.tl-tally .t-fav b{color:var(--rust-deep)}
+.tl-log{list-style:none;margin:0!important;padding:0}
+.tl-log li{margin:0!important;padding:10px 0;border-top:1px solid var(--rule-soft);font-size:.9375rem;line-height:1.4}
+.tl-log .tl-log-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tl-log .tl-log-h b{font-weight:600}
+.tl-log .tl-chip{font-size:.75rem;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--mist);color:var(--ink);white-space:nowrap}
+.tl-log .tl-chip.fav{background:var(--orange);color:var(--navy)}
+.tl-log .tl-chip.maybe{background:var(--ice);color:var(--navy)}
+.tl-log .tl-chip.pass{background:var(--navy);color:#fff}
+.tl-log .tl-log-note{display:block;color:var(--sub);margin-top:2px;overflow-wrap:anywhere;white-space:pre-wrap}
+.tl-log .tl-empty{color:var(--sub)}
+.tl-updated{font-size:.8125rem;color:var(--sub);margin:10px 0 0!important}
+
+/* Client-Ready toggle */
+.crl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.crl-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.crl-switch:hover{border-color:var(--ink)}
+.crl-switch:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.crl-track{position:relative;width:52px;height:30px;border-radius:999px;background:var(--lot);transition:background-color .15s ease;flex:none}
+.crl-track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(13,20,48,.3);transition:transform .15s var(--ease)}
+.crl-switch[aria-checked="true"] .crl-track{background:var(--rust)}
+.crl-switch[aria-checked="true"] .crl-track::after{transform:translateX(22px)}
+.crl-card{border:1px solid var(--rule-soft);border-radius:12px;background:var(--mist);padding:14px}
+.crl-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px!important;font-variant-numeric:tabular-nums}
+.crl-card-h b{font-size:1rem}
+.crl-card-h span{font-size:.875rem;color:var(--sub)}
+.crl-dl{margin:0;display:grid;gap:6px}
+.crl-dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;padding:10px 12px;border-radius:8px;background:#fff;font-size:.9375rem}
+.crl-dl dt{font-weight:600;color:var(--sub);font-size:.875rem}
+.crl-dl dd{margin:0;overflow-wrap:anywhere}
+.crl-dl .crl-private{background:var(--orange-tint);box-shadow:inset 3px 0 0 var(--orange)}
+.crl-dl .crl-private dt{color:var(--rust-deep)}
+.crl-dl .crl-private dt::after{content:"Agent only";display:inline-block;margin-left:8px;font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:#fff;color:var(--rust-deep);vertical-align:1px}
+.crl-lab.crl-on .crl-private{display:none}
+.crl-status{font-weight:600;color:var(--ink)!important}
+
+@media (max-width:699px){
+  .tl-grid{grid-template-columns:minmax(0,1fr)}
+  .tl-phone{max-width:340px;width:100%;margin:0 auto}
+  .tl-screen{max-height:520px}
+}
+@media (max-width:639px){
+  .lab{padding:16px;margin:28px 0}
+  .sb-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .sb-t,.sb-t tbody{display:block}
+  .sb-t tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"chk addr sold" "chk adj out";align-items:center;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--rule-soft)}
+  .sb-t th,.sb-t td{display:block;padding:0;border:0}
+  .sb-t .sb-c-chk{grid-area:chk}
+  .sb-t .sb-addr{grid-area:addr;font-size:.9375rem}
+  .sb-t .sb-sold{grid-area:sold;text-align:right;color:var(--sub);font-size:.875rem}
+  .sb-t .sb-c-adj{grid-area:adj}
+  .sb-t .sb-out-c{grid-area:out;text-align:right}
+  .sb-chk{margin-left:0}
+  .sb-adj{font-size:16px;max-width:140px}
+  .sb-out{padding:14px 4px}
+  .sb-out b{font-size:clamp(.875rem,4.1vw,1.0625rem)}
+  .sb-out .mid b{font-size:clamp(.9375rem,4.6vw,1.1875rem)}
+  .crl-dl>div{grid-template-columns:minmax(0,1fr)}
+  .tl-agent{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.crl-track,.crl-track::after{transition:none}}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -35,10 +181,10 @@
    "@id": "https://usecaza.com/examples#article",
    "url": "https://usecaza.com/examples",
    "mainEntityOfPage": "https://usecaza.com/examples",
-   "headline": "How Caza works on a real listing: four example walkthroughs",
-   "description": "Four example scenarios with sample data: a buyer's agent, a listing agent, an investor and a renter each use Caza on a Zillow listing.",
+   "headline": "Caza examples: MLS client reports, Buyer Tours and Zillow comps",
+   "description": "Example walkthroughs with sample data: an MLS export becomes a CMA, a client link and a Buyer Tour, then four Zillow listing scenarios.",
    "datePublished": "2026-10-23",
-   "dateModified": "2026-11-02",
+   "dateModified": "2026-12-27",
    "image": "https://usecaza.com/og-image.png",
    "inLanguage": "en-US",
    "author": {
@@ -114,18 +260,211 @@
 <main id="main">
   <div class="page-band"><div class="wrap page-head">
     <p class="kicker">Examples</p>
-    <h1>How it works on a real listing</h1>
-    <p class="lede">Four example scenarios, each with sample data: what an agent, an investor and a renter click on a Zillow listing, what Caza shows them, and what they do next. The addresses and numbers are made up; the clicks are the real ones.</p>
+    <h1>See Caza on a real MLS export and a real Zillow listing</h1>
+    <p class="lede">Start with an MLS export: a CMA with a low, mid and high value, Market Stats, a client link and a Buyer Tour. Then four Zillow walkthroughs for a buyer&rsquo;s agent, a listing agent, an investor and a renter. The data is sample data; the clicks are the real ones.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=examples&amp;utm_content=hero">Add to Chrome</a>
+      <a class="link link-light arrow" href="#mls">See the MLS example</a>
+    </div>
+    <p class="hero-fine">Free to start. No Caza account. Works in Chrome on desktop.</p>
   </div></div>
 
   <div class="wrap">
     <nav class="ex-nav" aria-label="Walkthroughs">
-      <a href="#buyers-agent"><span class="kicker">1 · Buyer's agent</span>Replying to a client's Zillow link</a>
-      <a href="#listing-agent"><span class="kicker">2 · Listing agent</span>Comps for a seller meeting</a>
-      <a href="#investor"><span class="kicker">3 · Small investor</span>Screening a house as a rental</a>
-      <a href="#renter"><span class="kicker">4 · Renter</span>The all-in cost of an apartment</a>
+      <a href="#mls"><span class="kicker">1 · MLS export</span>A CMA with a value range</a>
+      <a href="#mls-stats"><span class="kicker">2 · Market Stats</span>The market in one view</a>
+      <a href="#mls-link"><span class="kicker">3 · Client link</span>A report that opens on a phone</a>
+      <a href="#mls-tour"><span class="kicker">4 · Buyer Tour</span>Favorite, Maybe or Pass</a>
+      <a href="#buyers-agent"><span class="kicker">5 · Buyer's agent</span>Replying to a client's Zillow link</a>
+      <a href="#listing-agent"><span class="kicker">6 · Listing agent</span>Comps for a seller meeting</a>
+      <a href="#investor"><span class="kicker">7 · Small investor</span>Screening a house as a rental</a>
+      <a href="#renter"><span class="kicker">8 · Renter</span>The all-in cost of an apartment</a>
     </nav>
 
+    <div class="ex-tabs" id="ex-tabs" hidden>
+      <button type="button" id="tab-mls" data-tab="mls" data-hash="mls">MLS Report &amp; Buyer Tour</button>
+      <button type="button" id="tab-buyers" data-tab="buyers" data-hash="buyers-agent">Buyer's Agent</button>
+      <button type="button" id="tab-listing" data-tab="listing" data-hash="listing-agent">Listing Agent</button>
+      <button type="button" id="tab-investor" data-tab="investor" data-hash="investor">Investor</button>
+      <button type="button" id="tab-renter" data-tab="renter" data-hash="renter">Renter</button>
+    </div>
+
+    <section class="ex-panel" data-tab="mls">
+    <article class="post post-page ex" id="mls">
+      <p class="ex-label">Example scenario · sample data</p>
+      <div class="post-meta"><span class="tag">Listing agent or buyer&rsquo;s agent</span><span>MLS Report Compiler · CMA · Client link · Buyer Tour</span></div>
+      <h2>An MLS export becomes a CMA, a client link and a Buyer Tour</h2>
+
+      <h3>What they click, and what they see</h3>
+      <ol class="ex-steps">
+        <li><strong>Drop in the export.</strong> Open Compile MLS Report from the Caza popup and drop in an MLS PDF, CSV or TSV. Scanned PDFs work. No board setup and no IDX feed.</li>
+        <li><strong>Check the listings.</strong> Client-Ready mode removes private remarks, showing instructions, compensation and listing agent contacts.</li>
+        <li><strong>Pick a subject.</strong> The CMA view suggests a low, mid and high value; type adjustments or switch comps in or out and the range follows. Not an appraisal.</li>
+        <li><strong>Share it.</strong> Export a PDF, or with a membership publish a client link.</li>
+      </ol>
+
+      <figure class="ex-shot">
+        <img src="/img/mls/mls-dropzone.webp" width="1600" height="1000" loading="lazy" alt="The MLS Report Compiler drop zone: Drop an MLS PDF, CSV or TSV, a note that several exports merge into one report, and a Choose files button.">
+        <figcaption>The MLS Report Compiler drop zone, with Client-Ready mode on. Sample data.</figcaption>
+      </figure>
+
+      <section class="lab crl-lab crl-on" id="cr-lab" aria-labelledby="cr-lab-h">
+        <p class="ex-label">Try it · Sample data</p>
+        <div class="crl-head">
+          <h3 id="cr-lab-h">Client-Ready mode</h3>
+          <button type="button" class="crl-switch" id="cr-switch" role="switch" aria-checked="true" aria-describedby="cr-status"><span class="crl-track" aria-hidden="true"></span><span class="crl-state">Client-Ready on</span></button>
+        </div>
+        <p class="lab-sub">One listing from the sample export. Switch Client-Ready off to see the agent-only rows it removes.</p>
+        <div class="crl-card">
+          <p class="crl-card-h"><b>1520 S Baker St, Santa Ana</b><span>$939,000 · 3 bd · 2 ba · Active</span></p>
+          <dl class="crl-dl">
+            <div><dt>Public remarks</dt><dd>Sample listing. Single-story home with an updated kitchen and a two-car garage.</dd></div>
+            <div class="crl-private"><dt>Private remarks</dt><dd>Sample only. Seller prefers a 30 day close.</dd></div>
+            <div class="crl-private"><dt>Lockbox</dt><dd>Sample only. Not a real code.</dd></div>
+            <div class="crl-private"><dt>Compensation</dt><dd>Sample only. See the MLS.</dd></div>
+            <div><dt>Showing</dt><dd>Open house Saturday, 1 to 4 pm (sample).</dd></div>
+          </dl>
+        </div>
+        <p class="fine crl-status" id="cr-status" aria-live="polite">Client-Ready on: 3 agent-only rows hidden.</p>
+        <p class="fine">Shared client links always use the Client-Ready version.</p>
+      </section>
+
+      <figure class="ex-shot">
+        <picture>
+          <source media="(max-width: 639px)" srcset="/img/v3/cma-table-m-506.webp" width="506" height="360">
+          <img src="/img/v3/cma-table-860.webp" srcset="/img/v3/cma-table-430.webp 430w, /img/v3/cma-table-860.webp 860w" sizes="(min-width: 800px) 760px, calc(100vw - 40px)" width="860" height="505" loading="lazy" alt="Caza's CMA comps table: the subject, 421 W Stevens Ave, estimated at $1,815,000, then comps with sale price, a typed adjustment (+25,000 on 2516 S Rosewood Ave), adjusted price, adjusted price per square foot and units. Sample data.">
+        </picture>
+        <figcaption>The CMA table with one typed adjustment. From 9 comps, 2 adjusted, the suggested range runs from a low of $1,540,000 through a midpoint of $1,815,000 to a high of $2,015,000. Sample data.</figcaption>
+      </figure>
+
+      <section class="lab sb-lab" id="cma-lab" aria-labelledby="cma-lab-h">
+        <p class="ex-label">Try it · Sample data · Not an appraisal</p>
+        <h3 id="cma-lab-h">Switch comps in or out and watch the range follow</h3>
+        <p class="lab-sub">Nine sample comps for the same subject, 421 W Stevens Ave. Untick a comp or type an adjustment in dollars.</p>
+        <table class="sb-t">
+          <thead><tr><th scope="col">Use</th><th scope="col">Comp</th><th scope="col" class="sb-num">Sold</th><th scope="col" class="sb-num">Adjustment ($)</th><th scope="col">Adjusted</th></tr></thead>
+          <tbody>
+            <tr data-price="1410000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb1" checked><span class="sr">Use 1608 S Olive St</span></label></td><th scope="row" class="sb-addr"><label for="sb1">1608 S Olive St</label></th><td class="sb-sold sb-num">$1,410,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 1608 S Olive St, in dollars"></td><td class="sb-out-c">$1,410,000</td></tr>
+            <tr data-price="1475000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb2" checked><span class="sr">Use 2104 S Sycamore St</span></label></td><th scope="row" class="sb-addr"><label for="sb2">2104 S Sycamore St</label></th><td class="sb-sold sb-num">$1,475,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 2104 S Sycamore St, in dollars"></td><td class="sb-out-c">$1,475,000</td></tr>
+            <tr data-price="1540000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb3" checked><span class="sr">Use 1915 S Ross St</span></label></td><th scope="row" class="sb-addr"><label for="sb3">1915 S Ross St</label></th><td class="sb-sold sb-num">$1,540,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 1915 S Ross St, in dollars"></td><td class="sb-out-c">$1,540,000</td></tr>
+            <tr data-price="1690000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb4" checked><span class="sr">Use 911 W Wilshire Ave</span></label></td><th scope="row" class="sb-addr"><label for="sb4">911 W Wilshire Ave</label></th><td class="sb-sold sb-num">$1,690,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 911 W Wilshire Ave, in dollars"></td><td class="sb-out-c">$1,690,000</td></tr>
+            <tr data-price="1790000" data-adj="25000"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb5" checked><span class="sr">Use 1432 S Cypress Ave</span></label></td><th scope="row" class="sb-addr"><label for="sb5">1432 S Cypress Ave</label></th><td class="sb-sold sb-num">$1,790,000</td><td class="sb-c-adj sb-num"><input class="sb-adj is-set" type="number" step="5000" min="-500000" max="500000" value="25000" aria-label="Adjustment for 1432 S Cypress Ave, in dollars"></td><td class="sb-out-c">$1,815,000</td></tr>
+            <tr data-price="1880000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb6" checked><span class="sr">Use 2010 S Parton St</span></label></td><th scope="row" class="sb-addr"><label for="sb6">2010 S Parton St</label></th><td class="sb-sold sb-num">$1,880,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 2010 S Parton St, in dollars"></td><td class="sb-out-c">$1,880,000</td></tr>
+            <tr data-price="2015000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb7" checked><span class="sr">Use 1226 S Halladay St</span></label></td><th scope="row" class="sb-addr"><label for="sb7">1226 S Halladay St</label></th><td class="sb-sold sb-num">$2,015,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 1226 S Halladay St, in dollars"></td><td class="sb-out-c">$2,015,000</td></tr>
+            <tr data-price="2105000" data-adj="-15000"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb8" checked><span class="sr">Use 707 W Myrtle St</span></label></td><th scope="row" class="sb-addr"><label for="sb8">707 W Myrtle St</label></th><td class="sb-sold sb-num">$2,105,000</td><td class="sb-c-adj sb-num"><input class="sb-adj is-set" type="number" step="5000" min="-500000" max="500000" value="-15000" aria-label="Adjustment for 707 W Myrtle St, in dollars"></td><td class="sb-out-c">$2,090,000</td></tr>
+            <tr data-price="2240000" data-adj="0"><td class="sb-c-chk"><label class="sb-chk"><input type="checkbox" id="sb9" checked><span class="sr">Use 1830 S Bristol St</span></label></td><th scope="row" class="sb-addr"><label for="sb9">1830 S Bristol St</label></th><td class="sb-sold sb-num">$2,240,000</td><td class="sb-c-adj sb-num"><input class="sb-adj" type="number" step="5000" min="-500000" max="500000" value="0" aria-label="Adjustment for 1830 S Bristol St, in dollars"></td><td class="sb-out-c">$2,240,000</td></tr>
+          </tbody>
+        </table>
+        <div class="sb-out" role="group" aria-label="Suggested range">
+          <div><span>Low</span><b id="sb-low">$1,540,000</b></div>
+          <div class="mid"><span>Mid</span><b id="sb-mid">$1,815,000</b></div>
+          <div><span>High</span><b id="sb-high">$2,015,000</b></div>
+        </div>
+        <div class="sb-foot">
+          <p class="sb-count" id="sb-count" aria-live="polite">From 9 comps, 2 adjusted.</p>
+          <button type="button" class="lab-btn" id="sb-reset">Reset</button>
+        </div>
+        <p class="fine">How the sandbox works: each comp&rsquo;s adjusted price is its sold price plus your adjustment. Mid is the median of the comps you keep, low and high are the lower and upper quartiles, rounded to the nearest $5,000. It uses sold prices only, so these nine sample comps are not the rows in the screenshot above. Sample data. Not an appraisal.</p>
+      </section>
+
+      <figure class="ex-shot ex-shot-tall">
+        <img src="/img/mls/mls-pdf-report.webp" width="1400" height="1812" loading="lazy" alt="A Client-Ready MLS report PDF made with Caza: Harbor Point Realty branding, agent Maya Castillo, Santa Ana 92707, 10 listings, agent notes, a median price of $1,725,000, a street map of the comps and the comps table. Sample data.">
+        <figcaption>The PDF with member branding: Santa Ana 92707, 10 listings. Sample data.</figcaption>
+      </figure>
+
+      <h3 id="mls-stats">Market Stats from the same export</h3>
+      <p>Median price, price per square foot, days on market and list to sale, with price and time charts. CMA and Market Stats are included on both plans.</p>
+
+      <figure class="ex-shot">
+        <picture>
+          <source media="(max-width: 639px)" srcset="/img/v3/market-stats-m-672.webp" width="672" height="245">
+          <img src="/img/v3/market-stats-1400.webp" srcset="/img/v3/market-stats-800.webp 800w, /img/v3/market-stats-1400.webp 1400w" sizes="(min-width: 800px) 760px, calc(100vw - 40px)" width="1400" height="732" loading="lazy" alt="Caza's Market Stats view: 14 listings (7 sold, 4 active, 3 pending), median sold price $790,000, median $553 per square foot, median 21 days on market, 99.3% list to sale, 3.5 months of inventory, an activity bar by status, a price distribution chart and a time on market chart. Sample data.">
+        </picture>
+        <figcaption>Market Stats for 14 listings: median sold price $790,000 and 99.3% list to sale. Sample data.</figcaption>
+      </figure>
+
+      <h3 id="mls-link">A client link that opens on a phone</h3>
+      <p>With a membership, publish the report to usecaza.com/r/. Your client opens it on a phone or computer with no login. Links expire after 30 days by default, or 7 or 90 if you choose.</p>
+
+      <figure class="ex-shot">
+        <img src="/img/mls/mls-share-dialog.webp" width="1600" height="1000" loading="lazy" alt="Caza's Share this report dialog: agent-only content, private remarks, showing instructions, compensation and listing-agent contacts are never included. 14 listings, Client-Ready version, expires in 30 days, and a Buyer Tour Mode checkbox.">
+        <figcaption>Share this report: the Client-Ready version, a 30-day expiry and the Buyer Tour Mode checkbox. Sample data.</figcaption>
+      </figure>
+
+      <h3 id="mls-tour">Buyer Tour</h3>
+      <p>Turn on Buyer Tour Mode and clients mark Active and Coming Soon stops Favorite, Maybe or Pass, leave a note and open each stop in Maps. You see opens, ratings and notes in Shared links.</p>
+
+      <figure class="ex-shot ex-shot-tall">
+        <img src="/img/mls/mls-buyer-tour.webp" width="1400" height="1844" loading="lazy" alt="A client link in Buyer Tour mode: Harbor Point Realty branding, a street map of Santa Ana with four numbered tour stops, and each stop with Open in Maps, Favorite, Maybe and Pass buttons and a note box for the agent. Sample data.">
+        <figcaption>What the client sees: four stops, each with Favorite, Maybe or Pass and a note. Sample data.</figcaption>
+      </figure>
+
+      <section class="lab tl-lab" id="tour-lab" aria-labelledby="tour-lab-h">
+        <p class="ex-label">Try it · Sample data</p>
+        <h3 id="tour-lab-h">Rate the stops like a client would</h3>
+        <p class="lab-sub">Tap Favorite, Maybe or Pass and leave a note on the phone. The agent&rsquo;s Shared links view updates as you go. Nothing is sent anywhere.</p>
+        <div class="tl-grid">
+          <div class="tl-phone" role="group" aria-label="Client view of a sample Buyer Tour">
+            <div class="tl-screen">
+              <p class="tl-brand"><b>Harbor Point Realty</b><span>Buyer Tour</span></p>
+              <p class="tl-title">Your tour, stop by stop</p>
+              <ol class="tl-stops">
+                <li class="tl-stop" data-stop="1" data-addr="1520 S Baker St">
+                  <div class="tl-stop-top"><div class="tl-head"><span class="tl-n" aria-hidden="true">1</span><div><p class="tl-price">$939,000</p><p class="tl-addr">1520 S Baker St</p><p class="tl-meta">3 bd · 2 ba · 1,540 sq ft</p></div></div><span class="tl-status">Active</span></div>
+                  <div class="tl-rate" role="group" aria-label="Rate stop 1, 1520 S Baker St"><button type="button" data-r="fav" aria-pressed="false">Favorite</button><button type="button" data-r="maybe" aria-pressed="false">Maybe</button><button type="button" data-r="pass" aria-pressed="false">Pass</button></div>
+                  <label class="sr" for="tl-n1">Note for your agent about stop 1</label>
+                  <textarea class="tl-note" id="tl-n1" rows="1" maxlength="140" placeholder="Add a note for your agent"></textarea>
+                </li>
+                <li class="tl-stop" data-stop="2" data-addr="1907 S Towner St">
+                  <div class="tl-stop-top"><div class="tl-head"><span class="tl-n" aria-hidden="true">2</span><div><p class="tl-price">$879,000</p><p class="tl-addr">1907 S Towner St</p><p class="tl-meta">3 bd · 1.8 ba · 1,310 sq ft</p></div></div><span class="tl-status">Active</span></div>
+                  <div class="tl-rate" role="group" aria-label="Rate stop 2, 1907 S Towner St"><button type="button" data-r="fav" aria-pressed="false">Favorite</button><button type="button" data-r="maybe" aria-pressed="false">Maybe</button><button type="button" data-r="pass" aria-pressed="false">Pass</button></div>
+                  <label class="sr" for="tl-n2">Note for your agent about stop 2</label>
+                  <textarea class="tl-note" id="tl-n2" rows="1" maxlength="140" placeholder="Add a note for your agent"></textarea>
+                </li>
+                <li class="tl-stop" data-stop="3" data-addr="1214 S Halladay St">
+                  <div class="tl-stop-top"><div class="tl-head"><span class="tl-n" aria-hidden="true">3</span><div><p class="tl-price">$905,000</p><p class="tl-addr">1214 S Halladay St</p><p class="tl-meta">3 bd · 2 ba · 1,420 sq ft</p></div></div><span class="tl-status">Active</span></div>
+                  <div class="tl-rate" role="group" aria-label="Rate stop 3, 1214 S Halladay St"><button type="button" data-r="fav" aria-pressed="false">Favorite</button><button type="button" data-r="maybe" aria-pressed="false">Maybe</button><button type="button" data-r="pass" aria-pressed="false">Pass</button></div>
+                  <label class="sr" for="tl-n3">Note for your agent about stop 3</label>
+                  <textarea class="tl-note" id="tl-n3" rows="1" maxlength="140" placeholder="Add a note for your agent"></textarea>
+                </li>
+                <li class="tl-stop" data-stop="4" data-addr="2318 S Flower St">
+                  <div class="tl-stop-top"><div class="tl-head"><span class="tl-n" aria-hidden="true">4</span><div><p class="tl-price">$865,000</p><p class="tl-addr">2318 S Flower St</p><p class="tl-meta">2 bd · 1 ba · 1,060 sq ft</p></div></div><span class="tl-status">Active</span></div>
+                  <div class="tl-rate" role="group" aria-label="Rate stop 4, 2318 S Flower St"><button type="button" data-r="fav" aria-pressed="false">Favorite</button><button type="button" data-r="maybe" aria-pressed="false">Maybe</button><button type="button" data-r="pass" aria-pressed="false">Pass</button></div>
+                  <label class="sr" for="tl-n4">Note for your agent about stop 4</label>
+                  <textarea class="tl-note" id="tl-n4" rows="1" maxlength="140" placeholder="Add a note for your agent"></textarea>
+                </li>
+              </ol>
+              <p class="tl-shared">Your ratings and notes are shared with Maya Castillo.</p>
+            </div>
+          </div>
+          <aside class="tl-agent" aria-labelledby="tl-agent-h">
+            <p class="kicker">Agent view</p>
+            <h4 id="tl-agent-h">Shared links</h4>
+            <p class="tl-agent-meta">Santa Ana 92707 · Buyer Tour · 4 stops · expires in 30 days</p>
+            <ul class="tl-tally">
+              <li>Opens<b id="tl-opens">1</b></li>
+              <li class="t-fav">Favorite<b id="tl-fav">0</b></li>
+              <li>Maybe<b id="tl-maybe">0</b></li>
+              <li>Pass<b id="tl-pass">0</b></li>
+            </ul>
+            <ul class="tl-log" id="tl-log" aria-live="polite"><li class="tl-empty">No ratings or notes yet. Rate a stop on the phone to see it here.</li></ul>
+            <p class="tl-updated" id="tl-updated">Opened once by your client.</p>
+          </aside>
+        </div>
+      </section>
+
+      <p class="fine">Without a membership: unlimited CSV and TSV compiles, 2 MLS PDFs a month, and PDF export with your name and phone. A membership ($11.99 a month or $99 a year) adds 40 MLS PDFs a month, Excel export, full branding, client links and Buyer Tour. See <a href="/pricing">pricing</a> or the <a href="/guides/mls-report-compiler-tutorial">MLS Report Compiler tutorial</a>.</p>
+    </article>
+
+    <div class="post post-page">
+      <div class="post-cta">
+        <p><strong>Your next client report is one MLS export away.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=examples&amp;utm_content=mls" class="btn">Add to Chrome</a>
+      </div>
+    </div>
+    </section>
+
+    <section class="ex-panel" data-tab="buyers">
     <article class="post post-page ex" id="buyers-agent">
       <p class="ex-label">Example scenario · sample data</p>
       <div class="post-meta"><span class="tag">Buyer's agent</span><span>Demand Score · Sales comps · Copy summary</span></div>
@@ -174,7 +513,7 @@
 
       <h3>What they click, and what they see</h3>
       <ol class="ex-steps">
-        <li><strong>Open the link.</strong> Caza&rsquo;s card sits under the price: <strong>90 &middot; Hot</strong>, 365 saves, 3,660 views, 30 days on market and 12 saves a day, with buttons for Sales comps, Investor numbers, Rental comps and Property report. Hovering the score shows which of the three signals is driving it.</li>
+        <li><strong>Open the link.</strong> Caza&rsquo;s card sits under the price: <strong>90 &middot; Hot</strong>, 365 saves, 3,660 views, 30 days on market and 12 saves a day, with buttons for Sales comps, Run Your Numbers (Investor numbers before 2.15.0), Rental comps and Property report. Hovering the score shows which of the three signals is driving it.</li>
         <li><strong>Click Sales comps.</strong> Caza opens Zillow&rsquo;s own Recently Sold search centered on the home in a new tab and reads the sold rows on that page. The drawer shows 8 single-family sales within 0.5 mi from the last 12 months, median $592,000 and $363 per square foot, with the subject pinned as row one at $363 per square foot: 5th lowest of 9, with best comps sold both higher and lower.</li>
         <li><strong>Read the stars.</strong> Caza stars the three closest matches: 137 Cedar Ave ($596,000, 0.2 mi), 100 Elm St ($588,000, 0.1 mi) and 174 Birch Ln ($579,000, 0.2 mi), all 3-bed homes within about 60 square feet of the subject and sold in the last two months.</li>
         <li><strong>Click Copy summary.</strong> A plain-text summary of the drawer lands on the clipboard. The agent pastes it into their notes for the morning.</li>
@@ -182,7 +521,7 @@
 
       <figure class="ex-shot">
         <img src="/img/listing-card.webp?v=20261217x" width="1712" height="296" loading="lazy" alt="Caza's card on a Zillow listing: 90 Hot, 365 saves, 3,660 views, 30 days, 12 saves a day, and buttons for Sales comps, Investor numbers, Rental comps and Property report.">
-        <figcaption>Caza&rsquo;s card on a Zillow listing in 2.13.3: 90 &middot; Hot, 365 saves, 3,660 views, 30 days, 12 saves a day, and the four buttons. Sample data.</figcaption>
+        <figcaption>Caza&rsquo;s card on a Zillow listing: 90 &middot; Hot, 365 saves, 3,660 views, 30 days, 12 saves a day, and the four buttons. From 2.15.0 the second button reads Run Your Numbers. Sample data.</figcaption>
       </figure>
 
       <h3>What they do next</h3>
@@ -201,7 +540,9 @@
         <figcaption>The Sales comps drawer for the same sample listing.</figcaption>
       </figure>
     </article>
+    </section>
 
+    <section class="ex-panel" data-tab="listing">
     <article class="post post-page ex" id="listing-agent">
       <p class="ex-label">Example scenario · sample data</p>
       <div class="post-meta"><span class="tag">Listing agent</span><span>Sales comps · Keep and remove · PDF report</span></div>
@@ -259,7 +600,7 @@
 
       <figure class="ex-shot">
         <img src="/img/comps-report.webp?v=20261217x" width="1602" height="2072" loading="lazy" alt="Page one of a Caza Property Report for 2342 Cynthia Ct, Costa Mesa, dated Dec 17, 2026: list price $1,999,000, listing photos, where it stands (asking $987 per square foot, about 10% over the $901 median of 12 nearby sales), a price-per-square-foot chart of the 12 sales with the Demand Score 90 Hot, and key observations.">
-        <figcaption>Page one of the 2.13.3 Property Report for 2342 Cynthia Ct, Costa Mesa: listing photos, where it stands against the $901 median of 12 nearby sales, the price-per-square-foot chart and the Demand Score. The sales comps table and map are on page 2. Sample data.</figcaption>
+        <figcaption>Page one of a Property Report for 2342 Cynthia Ct, Costa Mesa: listing photos, where it stands against the $901 median of 12 nearby sales, the price-per-square-foot chart and the Demand Score. The sales comps table and map are on page 2. Sample data.</figcaption>
       </figure>
 
       <figure class="ex-shot shot-map">
@@ -319,7 +660,9 @@
       <h3>By hand, for comparison</h3>
       <p>A comps page built by hand means a spreadsheet, a screenshot of a map, eight sale prices typed in and divided, and a layout in Word or Canva. The drawer plus the PDF is a few clicks, and the MLS check is the same either way.</p>
     </article>
+    </section>
 
+    <section class="ex-panel" data-tab="investor">
     <article class="post post-page ex" id="investor">
       <p class="ex-label">Example scenario · sample data</p>
       <div class="post-meta"><span class="tag">Small investor</span><span>Rental comps · Investor numbers · Edited inputs</span></div>
@@ -371,12 +714,12 @@
         <li><strong>Read the card.</strong> 90 &middot; Hot, 365 saves, 3,661 views, 30 days, 12 saves a day. Plenty of interest on Zillow.</li>
         <li><strong>Click Rental comps.</strong> Caza reads Zillow&rsquo;s active rentals within 0.5 mi and keeps the rentals with the same bedroom count (bathrooms are shown on each row, not matched) and shows the asking rents, their typical range, the median rent and median rent per square foot, and the median days listed. Each comp is listed by address, rent, size and distance. A banner says what these are: asking rents for active listings, not signed leases.</li>
         <li><strong>Pick a rent.</strong> The investor can send the rental comps median into the investor numbers with Use this rent, pick a single comp, or type a rent of their own. Until they do, the panel starts from Zillow&rsquo;s Rent Zestimate.</li>
-        <li><strong>Open Investor numbers.</strong> The strip reads: Rent $6,562/mo (Rent Zestimate) &middot; 25% down &middot; 7.75% (Assumed) &middot; 30 yr. Cap rate (after capex) 1.8%, or 2.0% on NOI before capex. Monthly cash flow &minus;$7,790, with a range of &minus;$8,820 to &minus;$6,670 if rent moves 10% or the rate half a point. Price per square foot $987. Taxes $22,081 a year are tagged Local rate &times; price, insurance $3,140 a year is tagged Estimate, and HOA is $0 a month, tagged From listing. A note warns that expenses take 55% of the rent here.</li>
+        <li><strong>Open Run Your Numbers.</strong> The strip reads: Rent $6,562/mo (Rent Zestimate) &middot; 25% down &middot; 7.75% (Assumed) &middot; 30 yr. Cap rate (after capex) 1.8%, or 2.0% on NOI before capex. Monthly cash flow &minus;$7,790, with a range of &minus;$8,820 to &minus;$6,770 if rent moves 10% or the rate half a point. Price per square foot $987. Taxes $22,081 a year are tagged Local rate &times; price, insurance $3,140 a year is tagged Estimate, and HOA is $0 a month, tagged From listing. A note warns that expenses take 55% of the rent here.</li>
         <li><strong>Click Edit.</strong> The investor replaces the assumed 7.75% with the rate their lender quoted last month and types the insurance figure from their existing rental. Each tag flips to Yours, the cap rate and cash flow recalculate on the spot, and &ldquo;Use as my default for this state&rdquo; keeps the insurance figure for the next listing. Vacancy, management, repairs and CapEx percentages sit in the same panel if the defaults don&rsquo;t match how they run things.</li>
       </ol>
 
       <figure class="ex-shot">
-        <img src="/img/investor-numbers.webp?v=20261217x" width="1616" height="1416" loading="lazy" alt="Caza's Investor numbers on a $1,999,000 listing: 90 Hot, rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years; cap rate after capex 1.8%; monthly cash flow minus $7,790 with a range of minus $8,820 to minus $6,670; price per square foot $987; taxes, insurance and HOA inputs; and a financing break-even table.">
+        <img src="/img/investor-numbers.webp?v=20261217x" width="1616" height="1416" loading="lazy" alt="Caza's Investor numbers on a $1,999,000 listing: 90 Hot, rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years; cap rate after capex 1.8%; monthly cash flow minus $7,790 with a range of minus $8,820 to minus $6,770; price per square foot $987; taxes, insurance and HOA inputs; and a financing break-even table.">
         <figcaption>Investor numbers on the $1,999,000 listing before the investor edits anything: 1.8% cap rate after capex, &minus;$7,790 a month cash flow, and the financing break-even table. Sample data.</figcaption>
       </figure>
 
@@ -388,7 +731,9 @@
       <p>Done by hand: search rentals, open ten of them, note the rents, find the median, look up the county&rsquo;s tax rate, guess at insurance, then a mortgage calculator and a spreadsheet for the operating costs. A lot of work for a house that turns out to be a pass. In Caza the first read is a few clicks, and the inputs that matter are labeled so nothing is trusted by accident.</p>
       <p class="fine">Estimates for discussion only, based on listing data, Zillow estimates and your own assumptions. Not a guarantee of income or return. Not an appraisal.</p>
     </article>
+    </section>
 
+    <section class="ex-panel" data-tab="renter">
     <article class="post post-page ex" id="renter">
       <p class="ex-label">Example scenario · sample data</p>
       <div class="post-meta"><span class="tag">Renter</span><span>Renter card · Rental comps · Far-below-market caution</span></div>
@@ -465,18 +810,20 @@
       <p>Adding up required fees from the fine print, working out what six free weeks come to over a year, and opening a dozen nearby listings to see where $2,450 falls is a chore per apartment, and most people skip it. Caza shows all three numbers on the card as the page loads, and the comps are one click.</p>
       <p class="fine">Rents shown are asking rents for active Zillow listings, not signed leases, and the comparison is to similar listings by bedrooms and property type only.</p>
     </article>
+    </section>
 
     <div class="post post-page">
       <div class="post-cta">
-        <p><strong>Every walkthrough above is a few clicks on a listing you already have open.</strong></p>
-        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=examples&amp;utm_content=end" class="btn">Try Caza</a>
+        <p><strong>Every example above starts with an MLS export or a listing you already have open.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=examples&amp;utm_content=end" class="btn">Add to Chrome</a>
       </div>
-      <p class="fine">These are example scenarios with sample data, not customer stories. Caza is independent and not affiliated with Zillow. Comps and rents come from public Zillow pages and are a starting point, not an appraisal. Caza&rsquo;s Demand Score and Investor numbers work without a membership; sales comps and rental comps each include 3 reports a month.</p>
+      <p class="fine">These are example scenarios with sample data, not customer stories. Caza is independent and not affiliated with Zillow. Comps and rents come from public Zillow pages and are a starting point, not an appraisal. Caza&rsquo;s Demand Score and Investor numbers work without a membership; sales comps and rental comps each include 3 reports a month. In the MLS Report Compiler, the CMA and Market Stats views work without a membership; client links, Buyer Tour and full branding need one.</p>
       <div class="related">
         <h3>Do it by hand</h3>
         <p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow</a></p>
         <p><a href="/guides/zillow-rental-comps-estimate-rent">How to estimate rent with rental comps</a></p>
         <p><a href="/guides/cap-rate-cash-flow-zillow-listing">Cap rate and cash flow on a listing</a></p>
+        <p><a href="/guides/mls-report-compiler">MLS Report Compiler guide</a></p>
         <p><a href="/blog">All guides</a> · <a href="/">What Caza adds to a Zillow listing</a></p>
       </div>
     </div>
@@ -520,6 +867,242 @@
     <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
   </div>
 </footer>
+<script>
+/* examples.html: CMA sandbox, Buyer Tour preview, Client-Ready toggle and role tabs.
+   Progressive enhancement: without this script every panel stays visible and the labs show their default state.
+   All generated text goes through textContent. */
+(function (d, w) {
+  'use strict';
+  function $(id) { return d.getElementById(id); }
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  /* 1. CMA sandbox: adjusted = sold + adjustment; mid = median, low/high = quartiles, rounded to $5,000. */
+  var cma = $('cma-lab');
+  if (cma) {
+    var rows = all(cma, 'tbody tr');
+    var LIMIT = 500000;
+    var round5k = function (n) { return Math.round(n / 5000) * 5000; };
+    var quant = function (a, p) {
+      var i = (a.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i);
+      return a[lo] + (a[hi] - a[lo]) * (i - lo);
+    };
+    var adjOf = function (input) {
+      var v = parseFloat(input.value);
+      if (!isFinite(v)) v = 0;
+      return Math.max(-LIMIT, Math.min(LIMIT, Math.round(v)));
+    };
+    var calc = function () {
+      var vals = [], adjusted = 0;
+      rows.forEach(function (tr) {
+        var on = tr.querySelector('input[type="checkbox"]').checked;
+        var input = tr.querySelector('.sb-adj');
+        var a = adjOf(input), v = Number(tr.getAttribute('data-price')) + a;
+        tr.classList.toggle('is-off', !on);
+        input.disabled = !on;
+        input.classList.toggle('is-set', a !== 0);
+        tr.querySelector('.sb-out-c').textContent = money(v);
+        if (on) { vals.push(v); if (a !== 0) adjusted++; }
+      });
+      vals.sort(function (x, y) { return x - y; });
+      var n = vals.length, low = $('sb-low'), mid = $('sb-mid'), high = $('sb-high'), count = $('sb-count');
+      if (!n) {
+        low.textContent = 'None'; mid.textContent = 'Add a comp'; high.textContent = 'None';
+        count.textContent = 'No comps in use. Tick a comp to bring it back.';
+        return;
+      }
+      var lo, md = quant(vals, 0.5), hi;
+      if (n < 3) { lo = vals[0]; hi = vals[n - 1]; } else { lo = quant(vals, 0.25); hi = quant(vals, 0.75); }
+      low.textContent = money(round5k(lo));
+      mid.textContent = money(round5k(md));
+      high.textContent = money(round5k(hi));
+      count.textContent = 'From ' + n + (n === 1 ? ' comp, ' : ' comps, ') + adjusted + ' adjusted.';
+    };
+    cma.addEventListener('input', calc);
+    cma.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('sb-adj') && t.value !== '') {
+        var a = adjOf(t);
+        if (String(a) !== t.value) t.value = a;
+      }
+      calc();
+    });
+    $('sb-reset').addEventListener('click', function () {
+      rows.forEach(function (tr) {
+        tr.querySelector('input[type="checkbox"]').checked = true;
+        tr.querySelector('.sb-adj').value = tr.getAttribute('data-adj');
+      });
+      calc();
+    });
+    calc();
+  }
+
+  /* 2a. Buyer Tour preview: client ratings and notes feed the agent's Shared links card. */
+  var tour = $('tour-lab');
+  if (tour) {
+    var LABEL = { fav: 'Favorite', maybe: 'Maybe', pass: 'Pass' };
+    var stops = all(tour, '.tl-stop');
+    var touched = false;
+    var render = function () {
+      var tally = { fav: 0, maybe: 0, pass: 0 }, log = $('tl-log');
+      while (log.firstChild) log.removeChild(log.firstChild);
+      stops.forEach(function (li) {
+        var pressed = li.querySelector('.tl-rate [aria-pressed="true"]');
+        var r = pressed ? pressed.getAttribute('data-r') : '';
+        var note = li.querySelector('.tl-note').value.trim();
+        if (r) tally[r]++;
+        if (!r && !note) return;
+        var item = d.createElement('li'), head = d.createElement('span'), name = d.createElement('b');
+        head.className = 'tl-log-h';
+        name.textContent = 'Stop ' + li.getAttribute('data-stop') + ' · ' + li.getAttribute('data-addr');
+        head.appendChild(name);
+        if (r) {
+          var chip = d.createElement('span');
+          chip.className = 'tl-chip ' + r;
+          chip.textContent = LABEL[r];
+          head.appendChild(chip);
+        }
+        item.appendChild(head);
+        if (note) {
+          var p = d.createElement('span');
+          p.className = 'tl-log-note';
+          p.textContent = '“' + note + '”';
+          item.appendChild(p);
+        }
+        log.appendChild(item);
+      });
+      if (!log.firstChild) {
+        var empty = d.createElement('li');
+        empty.className = 'tl-empty';
+        empty.textContent = 'No ratings or notes yet. Rate a stop on the phone to see it here.';
+        log.appendChild(empty);
+      }
+      $('tl-fav').textContent = tally.fav;
+      $('tl-maybe').textContent = tally.maybe;
+      $('tl-pass').textContent = tally.pass;
+      if (touched) $('tl-updated').textContent = 'Updated just now.';
+    };
+    tour.addEventListener('click', function (e) {
+      var b = e.target.closest('.tl-rate button');
+      if (!b) return;
+      var was = b.getAttribute('aria-pressed') === 'true';
+      all(b.parentNode, 'button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', was ? 'false' : 'true');
+      touched = true;
+      render();
+    });
+    tour.addEventListener('input', function (e) {
+      if (!e.target.classList.contains('tl-note')) return;
+      touched = true;
+      render();
+    });
+    render();
+  }
+
+  /* 2b. Client-Ready toggle: on hides the agent-only rows, off shows them. */
+  var sw = $('cr-switch');
+  if (sw) {
+    var crLab = $('cr-lab');
+    var setCR = function (on) {
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      crLab.classList.toggle('crl-on', on);
+      sw.querySelector('.crl-state').textContent = on ? 'Client-Ready on' : 'Client-Ready off';
+      $('cr-status').textContent = on
+        ? 'Client-Ready on: 3 agent-only rows hidden.'
+        : 'Client-Ready off: private remarks, lockbox and compensation are showing. Agent eyes only.';
+    };
+    sw.addEventListener('click', function () { setCR(sw.getAttribute('aria-checked') !== 'true'); });
+    setCR(true);
+  }
+
+  /* 3. Role tabs. Panels are hidden with CSS only; every id stays in the DOM and every hash still works. */
+  var strip = $('ex-tabs');
+  var panels = all(d, '.ex-panel');
+  if (!strip || !panels.length || !('closest' in d.documentElement)) return;
+  var tabs = all(strip, 'button[data-tab]');
+  var panelOf = function (name) {
+    for (var i = 0; i < panels.length; i++) if (panels[i].getAttribute('data-tab') === name) return panels[i];
+    return null;
+  };
+  var current = '';
+  tabs.forEach(function (t) {
+    var p = panelOf(t.getAttribute('data-tab'));
+    t.setAttribute('role', 'tab');
+    if (p) {
+      p.id = 'panel-' + t.getAttribute('data-tab');
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', t.id);
+      t.setAttribute('aria-controls', p.id);
+    }
+  });
+  strip.setAttribute('role', 'tablist');
+  strip.setAttribute('aria-label', 'Examples by role');
+  strip.hidden = false;
+  d.documentElement.classList.add('ex-tabs-on');
+
+  var activate = function (name) {
+    if (!panelOf(name)) name = 'mls';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) {
+        var l = t.offsetLeft, r = l + t.offsetWidth;
+        if (l < strip.scrollLeft) strip.scrollLeft = l - 6;
+        else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 6;
+      }
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-tab') === name;
+      if (!on && p.classList.contains('is-active')) all(p, 'video').forEach(function (v) { try { v.pause(); } catch (e) {} });
+      p.classList.toggle('is-active', on);
+    });
+    current = name;
+  };
+  var route = function () {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    if (!h) { activate('mls'); return; }
+    var el = $(h), p = el && el.closest('.ex-panel');
+    if (!p) { if (!current) activate('mls'); return; }
+    activate(p.getAttribute('data-tab'));
+    w.requestAnimationFrame(function () { el.scrollIntoView(); });
+  };
+  var select = function (t, focus) {
+    var name = t.getAttribute('data-tab');
+    activate(name);
+    if (focus) t.focus();
+    var hash = '#' + t.getAttribute('data-hash');
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    var p = panelOf(name);
+    if (p && p.getBoundingClientRect().top < strip.getBoundingClientRect().bottom) p.scrollIntoView();
+  };
+  strip.addEventListener('click', function (e) {
+    var t = e.target.closest('[role="tab"]');
+    if (t) select(t, false);
+  });
+  strip.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(d.activeElement), n = tabs.length, j = -1;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight') j = (i + 1) % n;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = n - 1;
+    if (j < 0) return;
+    e.preventDefault();
+    select(tabs[j], true);
+  });
+  // Same-hash clicks (an ex-nav card clicked twice) fire no hashchange, so route them here.
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) w.setTimeout(route, 0);
+  });
+  w.addEventListener('hashchange', route);
+  w.addEventListener('popstate', route);
+  route();
+  w.addEventListener('load', function () { if (location.hash) route(); });
+})(document, window);
+</script>
 <script src="/m.js?v=20261223a" defer></script>
 <script src="/ga.js?v=20261104a" defer></script>
 </body>

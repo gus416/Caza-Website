@@ -92,7 +92,7 @@ Caza is a Chrome extension for real estate agents and brokers. Its MLS Report Co
 
 ### How do I make a CMA from an MLS export?
 
-Export your comps from the MLS as a PDF, CSV or TSV file, open Compile MLS Report in the Caza popup and drop the file in. Check the listings and pick a subject; the CMA view suggests a low, mid and high value you can adjust. Not an appraisal. Then save a PDF or share a client link. https://usecaza.com/guides/mls-report-compiler
+Export your comps from the MLS as a PDF, CSV or TSV file, open Compile MLS Report in the Caza popup and drop the file in. Check the listings and pick a subject; the CMA view suggests a low, mid and high value you can adjust. Not an appraisal. Then save a PDF or, with a membership, share a client link. https://usecaza.com/guides/mls-report-compiler
 
 ### What is a good Cloud CMA alternative?
 
