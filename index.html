@@ -253,6 +253,13 @@
  ]
 }
 </script>
+<style>
+/* Homepage v2.16.7 visuals: fit the real Demand Score hover card and Run Your Numbers renders in their plates. */
+.tile-b .plate-in img{width:326px;max-width:calc(100% - 28px);height:auto;border-radius:0;box-shadow:none;background:transparent}
+@media (max-width:859px){.tile-b .plate-in img{width:320px;max-width:calc(100% - 28px)}}
+@media (max-width:639px){.tile-b .plate-in img{width:286px;max-width:calc(100% - 28px)}}
+@media (max-width:859px){.tile-c .plate-in{height:auto;padding:16px}.tile-c .plate-in picture{display:block}.tile-c .plate-in img{position:static;width:100%;transform:none}}
+</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -546,12 +553,12 @@
           <li>Sort by score, saves, views, days on market or price drops</li>
         </ul>
         <div class="plate"><div class="plate-in">
-          <img src="/img/v3/score-card-410.webp" width="410" height="340" loading="lazy" alt="Caza's hover card on a Zillow search result: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, saves pace 12.2 a day, and View Sales Comps and Property report buttons.">
+          <img src="/img/v3/score-card-v2167-800.webp" srcset="/img/v3/score-card-v2167-400.webp 380w, /img/v3/score-card-v2167-800.webp 760w, /img/v3/score-card-v2167-1200.webp 1140w" sizes="(max-width: 639px) 286px, (max-width: 859px) 320px, 326px" width="760" height="740" loading="lazy" alt="Caza 2.16.7 hover card on a Zillow search result: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, Zestimate $2.01M, saves pace 12.2 a day, the listing agent and phone, a note on what the Demand Score blends, and View Sales Comps and Property report buttons. Sample data.">
         </div></div>
       </article>
 
       <article class="tile tile-c" aria-labelledby="inv-h">
-        <h3 id="inv-h">Investor numbers with every input labeled</h3>
+        <h3 id="inv-h">Run Your Numbers: investor numbers with every input labeled</h3>
         <p class="body">Cap rate and monthly cash flow on homes; price per unit, GRM and cap rate on multifamily. Every figure says where it came from.</p>
         <ul class="specs">
           <li>Debt coverage and cash-on-cash return</li>
@@ -559,8 +566,8 @@
         </ul>
         <div class="plate"><div class="plate-in">
           <picture>
-            <source media="(max-width: 859px)" srcset="/img/v3/investor-m-502.webp" width="502" height="634">
-            <img src="/img/v3/investor-1020.webp" srcset="/img/v3/investor-510.webp 510w, /img/v3/investor-1020.webp 1020w" sizes="510px" width="1020" height="456" loading="lazy" alt="Caza's Investor numbers on a $1,999,000 listing: rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years; cap rate after capex 1.8%, monthly cash flow minus $7,790 and $987 per square foot, each tagged with its source.">
+            <source media="(max-width: 859px)" srcset="/img/v3/investor-v2167-m-502.webp 502w, /img/v3/investor-v2167-m-718.webp 718w" sizes="calc(100vw - 72px)" width="502" height="704">
+            <img src="/img/v3/investor-v2167-1488.webp" srcset="/img/v3/investor-v2167-744.webp 744w, /img/v3/investor-v2167-1488.webp 1488w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 60vw, 660px" width="1488" height="718" loading="lazy" alt="Caza's Run Your Numbers on a $1,999,000 listing: the 90 Hot Demand Score chip, Sales comps, Run Your Numbers, Rental comps and Property report buttons, rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years, and tiles for monthly cash flow minus $7,870, cap rate 1.9%, cash-on-cash minus 16.9% and DSCR 0.27x, each tagged with its source, plus $987 per square foot. Sample data.">
           </picture>
         </div></div>
       </article>
