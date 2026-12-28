@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller net sheet calculator: estimate net proceeds | Caza</title>
+<meta name="description" content="Estimate what a seller nets after broker fees, closing costs, credits, repairs and the mortgage payoff. Free seller net sheet that runs in your browser.">
+<link rel="canonical" href="https://usecaza.com/tools/seller-net-sheet-calculator">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/tools/seller-net-sheet-calculator">
+<meta property="og:title" content="Seller net sheet calculator">
+<meta property="og:description" content="Estimate what a seller nets after broker fees, closing costs, credits, repairs and the mortgage payoff. Free seller net sheet that runs in your browser.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="Seller net sheet calculator">
+<meta name="twitter:description" content="Estimate what a seller nets after broker fees, closing costs, credits, repairs and the mortgage payoff. Free seller net sheet that runs in your browser.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+.tool{max-width:760px;padding:48px 0 0}
+.tool-card{border:1px solid var(--rule);border-radius:12px;padding:24px;background:#fff}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.tool-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tool-f label{font-weight:700;font-size:16px}
+.tool-f .opt{font-weight:500;color:var(--sub)}
+.tool-f input,.tool-f select{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--lot);border-radius:7px}
+.tool-f input:focus-visible,.tool-f select:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.tool-f .hint{font-size:14px;color:var(--sub);line-height:1.4}
+.tool-wide{grid-column:1/-1}
+.tool-actions{margin-top:22px}
+.tool-actions .btn{min-height:48px;cursor:pointer;font-family:inherit}
+.tool-out{margin-top:24px;padding:22px;background:var(--vellum);border-radius:12px}
+.tool-out[hidden]{display:none}
+.tool-err{color:var(--rust-deep);font-weight:700;margin:0}
+.tool-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0 0 18px}
+.tool-nums div{min-width:0}
+.tool-nums dt{font-size:14px;color:var(--sub);font-weight:600}
+.tool-nums dd{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.tool-out p{margin:0 0 12px}
+.tool-out .fine{margin-top:6px}
+.tool-out .est{font-size:13px;font-weight:700;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:560px){.tool-grid,.tool-nums{grid-template-columns:1fr}.tool-card{padding:18px}.tool{padding-top:32px}.tool-nums dd{font-size:26px}}
+.ds-tbl{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}.ds-tbl th,.ds-tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}.ds-tbl td.n,.ds-tbl th.n{text-align:right;font-variant-numeric:tabular-nums}.ds-tbl caption{text-align:left;font-weight:700;padding:0 0 6px}.formula-line{background:var(--vellum);border-radius:8px;padding:12px 14px}.gfaq h3{font-size:18px;margin:18px 0 6px}
+.tool-nums .tool-wide{grid-column:1/-1}.tool-nums .fine{margin:4px 0 0}.tool-nums dd.tool-owe{font-size:22px;line-height:1.3}.tool-out .ds-tbl td.n{white-space:nowrap}.tool-out .ds-tbl tr.tot td{font-weight:700}.tool-f .hint a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://usecaza.com/tools/seller-net-sheet-calculator#tool",
+   "url": "https://usecaza.com/tools/seller-net-sheet-calculator",
+   "name": "Seller net sheet calculator",
+   "description": "Estimate what a seller nets after broker fees, closing costs, credits, repairs and the mortgage payoff. Free seller net sheet that runs in your browser.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://usecaza.com/tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Seller net sheet calculator",
+     "item": "https://usecaza.com/tools/seller-net-sheet-calculator"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a seller net sheet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An estimate of what the seller keeps at closing: the sale price minus broker fees, closing costs, credits, repairs and the loan payoff. The title or escrow company issues the final figures."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What costs does a seller pay at closing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually broker fees, title and escrow charges, transfer tax where it applies, prorated property tax and any credits agreed with the buyer. Amounts vary by state and contract."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a price cut change the net?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Less than the cut itself, because percentage costs fall with the price. With 6% in percentage costs, a $10,000 cut lowers the net by about $9,400."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-seller-net-sheet-calculator&amp;utm_content=nav">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </details>
+  </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/tools">Tools</a> · For listing agents</p>
+    <h1>Seller net sheet calculator</h1>
+    <p class="lede">Estimate what a seller keeps after broker fees, closing costs, credits, repairs and the mortgage payoff.</p>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tool">
+      <form class="tool-card" id="toolform" data-tool="seller-net-sheet-calculator" novalidate autocomplete="off">
+        <div class="tool-grid">
+<div class="tool-f"><label for="price">Sale price</label><input id="price" name="price" type="text" inputmode="decimal" placeholder="$450,000" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="payoff">Mortgage payoff <span class="opt">(optional)</span></label><input id="payoff" name="payoff" type="text" inputmode="decimal" placeholder="$250,000" value="" autocomplete="off" aria-describedby="payoff-hint"><span class="hint" id="payoff-hint">All loans paid off at closing.</span></div>
+<div class="tool-f"><label for="listFee">Listing broker fee % <span class="opt">(optional)</span></label><input id="listFee" name="listFee" type="text" inputmode="decimal" placeholder="2.5" value="" autocomplete="off" aria-describedby="listFee-hint"><span class="hint" id="listFee-hint">Set by the listing agreement. Fees are negotiable.</span></div>
+<div class="tool-f"><label for="buyerFee">Buyer broker fee paid by seller % <span class="opt">(optional)</span></label><input id="buyerFee" name="buyerFee" type="text" inputmode="decimal" placeholder="2.5" value="" autocomplete="off" aria-describedby="buyerFee-hint"><span class="hint" id="buyerFee-hint">Only if the seller agreed to pay it.</span></div>
+<div class="tool-f"><label for="closePct">Seller closing costs % <span class="opt">(optional)</span></label><input id="closePct" name="closePct" type="text" inputmode="decimal" placeholder="1" value="1" autocomplete="off" aria-describedby="closePct-hint"><span class="hint" id="closePct-hint">Title, escrow and transfer tax, as a % of price.</span></div>
+<div class="tool-f"><label for="credits">Credits to buyer <span class="opt">(optional)</span></label><input id="credits" name="credits" type="text" inputmode="decimal" placeholder="$5,000" value="" autocomplete="off" aria-describedby="credits-hint"><span class="hint" id="credits-hint">Closing cost or repair credits agreed with the buyer.</span></div>
+<div class="tool-f"><label for="repairs">Repairs <span class="opt">(optional)</span></label><input id="repairs" name="repairs" type="text" inputmode="decimal" placeholder="$2,500" value="" autocomplete="off" aria-describedby="repairs-hint"><span class="hint" id="repairs-hint">Work the seller pays for before closing.</span></div>
+<div class="tool-f"><label for="other">Other costs <span class="opt">(optional)</span></label><input id="other" name="other" type="text" inputmode="decimal" placeholder="$1,200" value="" autocomplete="off" aria-describedby="other-hint"><span class="hint" id="other-hint">Prorated tax, HOA dues, a second lien.</span></div>
+        </div>
+        <div class="tool-actions"><button class="btn" type="submit">Calculate</button></div>
+        <div class="tool-out" id="out" role="status" aria-live="polite" hidden></div>
+      </form>
+      <p class="fine">Estimates only, not a closing statement or settlement figures. Broker fees are negotiable and set by agreement, and the title or escrow company issues the final numbers. Nothing you enter leaves your browser.</p>
+    </div>
+
+    <article class="post post-page" style="padding-top:24px">
+<h2>What the seller actually keeps</h2>
+      <p>The sale price is not the check the seller gets. Broker fees, title and escrow charges, transfer tax, credits to the buyer, repairs and the mortgage payoff all come out first. A net sheet adds those up so the seller sees the number that matters before they pick a list price or answer an offer.</p>
+      <p>Broker fees are negotiable and set by agreement, so the fee fields start empty. Enter the listing fee from the listing agreement, and enter a buyer broker fee only if the seller has agreed to pay it. Everything here is an estimate; the title or escrow company prepares the final figures.</p>
+      <h2>Bring it to the listing appointment</h2>
+      <p>A net sheet answers &ldquo;what do I walk away with?&rdquo; and a CMA answers &ldquo;what will it sell for?&rdquo; Sellers want both. See <a href="/guides/cma-from-mls-export">how to make a CMA from an MLS export</a>, the <a href="/guides/mls-report-compiler">MLS report compiler guide</a>, and <a href="/guides/buyer-demand-data-listing-presentation">how agents use buyer demand data in a listing presentation</a>. To set expectations on price, read about the <a href="/guides/sale-to-list-price-ratio">sale-to-list price ratio</a> and <a href="/guides/zillow-price-cut-meaning">what a price cut signals</a>, and check value with the <a href="/tools/comps-price-per-square-foot">comps price per square foot calculator</a>.</p>
+<h2>The formula</h2>
+<p class="formula-line"><strong>Net to seller = sale price &minus; broker fees &minus; closing costs &minus; credits &minus; repairs &minus; other costs &minus; mortgage payoff</strong></p>
+<p>Broker fees = price &times; (listing fee % + buyer broker fee %) &divide; 100. Closing costs = price &times; closing cost % &divide; 100. Empty optional fields count as $0. Because the percentage costs move with the price, each $10,000 change in price changes the net by $10,000 &times; (1 &minus; total percentage costs &divide; 100).</p>
+<h2>Worked example</h2>
+<table class="ds-tbl"><caption>Example scenario &middot; sample numbers</caption>
+<tbody>
+<tr><td>Sale price and payoff</td><td class="n">$450,000 and $250,000</td></tr>
+<tr><td>Broker fees (2.5% + 2.5%)</td><td class="n">$22,500</td></tr>
+<tr><td>Closing costs (1%)</td><td class="n">$4,500</td></tr>
+<tr><td>Credits $5,000, repairs $2,500, other $1,200</td><td class="n">$8,700</td></tr>
+<tr><td>Total costs</td><td class="n">$35,700 (7.93% of price)</td></tr>
+<tr><td><strong>Net to seller</strong></td><td class="n"><strong>$164,300</strong> (36.51% of price)</td></tr>
+<tr><td>Per $10,000 of price</td><td class="n">$9,400</td></tr>
+<tr><td>Check: same inputs at $430,000</td><td class="n">$145,500</td></tr>
+</tbody></table>
+<p>The $20,000 lower price cuts the net by $18,800, not $20,000, because the 6% in percentage costs falls with the price.</p>
+<h2>FAQ</h2>
+<div class="gfaq">
+<h3>What is a seller net sheet?</h3>
+<p>An estimate of what the seller keeps at closing: the sale price minus broker fees, closing costs, credits, repairs and the loan payoff. The title or escrow company issues the final figures.</p>
+<h3>What costs does a seller pay at closing?</h3>
+<p>Usually broker fees, title and escrow charges, transfer tax where it applies, prorated property tax and any credits agreed with the buyer. Amounts vary by state and contract.</p>
+<h3>How much does a price cut change the net?</h3>
+<p>Less than the cut itself, because percentage costs fall with the price. With 6% in percentage costs, a $10,000 cut lowers the net by about $9,400.</p>
+</div>
+      <div class="post-cta">
+        <p><strong>Caza turns your MLS export into a branded CMA-style report to bring with the net sheet.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-seller-net-sheet-calculator&amp;utm_content=end" class="btn">Try Caza</a>
+      </div>
+      <p class="fine">Caza is independent and not affiliated with Zillow. These are estimates, not financial, tax or legal advice.</p>
+    </article>
+    <a class="back" href="/tools">Back to all tools</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-seller-net-sheet-calculator&amp;utm_content=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/guides/mls-report-compiler">MLS CMA reports</a>
+        <a href="/guides/cloud-cma-alternatives">CMA software compared</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script id="calc">
+(function (root) {
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).replace(/[$,%\s]/g, '').toLowerCase();
+    if (s === '') return null;
+    var neg = false;
+    if (/^[-−]/.test(s)) { neg = true; s = s.slice(1); }
+    var mult = 1;
+    if (/k$/.test(s)) { mult = 1e3; s = s.slice(0, -1); } else if (/m$/.test(s)) { mult = 1e6; s = s.slice(0, -1); }
+    if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+    var n = Math.round(parseFloat(s) * mult * 1e6) / 1e6;
+    return neg ? -n : n;
+  }
+  function fail(field, msg, missing) { return { ok: false, field: field, error: msg, missing: !!missing }; }
+  function unread(field, label, raw, eg) {
+    return fail(field, 'Couldn’t read the ' + label + ' (“' + String(raw).trim().slice(0, 24) + '”). Enter digits, for example ' + eg + '.');
+  }
+  // spec: { id, label, eg, required, missing, positive, max, range, def }
+  function read(inp, spec) {
+    var raw = inp[spec.id], v = num(raw);
+    if (v === null) {
+      if (spec.required) return { err: fail(spec.id, spec.missing, true) };
+      return { v: spec.def || 0, empty: true };
+    }
+    if (isNaN(v)) return { err: unread(spec.id, spec.label, raw, spec.eg) };
+    if (v < 0) return { err: fail(spec.id, 'The ' + spec.label + ' can’t be negative.') };
+    if (spec.positive && v <= 0) return { err: fail(spec.id, spec.missing) };
+    if (spec.max !== undefined && v > spec.max) return { err: fail(spec.id, spec.range) };
+    return { v: v };
+  }
+  function readAll(inp, specs) {
+    var o = {}, i, r;
+    for (i = 0; i < specs.length; i++) {
+      r = read(inp, specs[i]);
+      if (r.err) return { err: r.err };
+      o[specs[i].id] = r.v; o[specs[i].id + 'Empty'] = !!r.empty;
+    }
+    return o;
+  }
+  // Monthly principal and interest, rounded to the cent.
+  function payment(loan, ratePct, years) {
+    if (!(loan > 0)) return 0;
+    var n = years * 12;
+    if (ratePct === 0) return Math.round(loan / n * 100) / 100;
+    var i = ratePct / 1200;
+    return Math.round(loan * i / (1 - Math.pow(1 + i, -n)) * 100) / 100;
+  }
+  function cents(d) { return Math.round(d * 100); }
+var SPECS = [
+    {"id":"price","label":"sale price","eg":"450,000","max":100000000,"range":"Enter a sale price up to $100 million.","required":true,"positive":true,"missing":"Enter the sale price, above $0."},
+    {"id":"payoff","label":"mortgage payoff","eg":"250,000","max":100000000,"range":"Enter a mortgage payoff up to $100 million."},
+    {"id":"listFee","label":"listing broker fee","eg":"2.5","max":10,"range":"Enter a listing broker fee from 0 to 10%."},
+    {"id":"buyerFee","label":"buyer broker fee","eg":"2.5","max":10,"range":"Enter a buyer broker fee from 0 to 10%."},
+    {"id":"closePct","label":"closing cost percentage","eg":"1","max":10,"range":"Enter seller closing costs from 0 to 10% of the price."},
+    {"id":"credits","label":"credit to the buyer","eg":"5,000","max":100000000,"range":"Enter a credit to the buyer up to $100 million."},
+    {"id":"repairs","label":"repair amount","eg":"2,500","max":100000000,"range":"Enter a repair amount up to $100 million."},
+    {"id":"other","label":"other costs amount","eg":"1,200","max":100000000,"range":"Enter a other costs amount up to $100 million."}
+  ];
+  function calc(inp) {
+    var x = readAll(inp, SPECS);
+    if (x.err) return x.err;
+    var priceC = cents(x.price);
+    var listC = Math.round(priceC * x.listFee / 100), buyC = Math.round(priceC * x.buyerFee / 100);
+    var feesC = listC + buyC, closeC = Math.round(priceC * x.closePct / 100);
+    var credC = cents(x.credits), repC = cents(x.repairs), othC = cents(x.other), payC = cents(x.payoff);
+    var costsC = feesC + closeC + credC + repC + othC, netC = priceC - costsC - payC;
+    var pctCosts = x.listFee + x.buyerFee + x.closePct;
+    return { ok: true, price: x.price, payoff: payC / 100, listFee: x.listFee, buyerFee: x.buyerFee, closePct: x.closePct,
+      listFees: listC / 100, buyerFees: buyC / 100, brokerFees: feesC / 100, closingCosts: closeC / 100,
+      credits: credC / 100, repairs: repC / 100, other: othC / 100, totalCosts: costsC / 100, net: netC / 100,
+      costPct: costsC / priceC * 100, netPct: netC / priceC * 100, per10k: 10000 * (1 - pctCosts / 100),
+      noFees: x.listFee === 0 && x.buyerFee === 0 };
+  }
+  root.SellerNetCalc = { calc: calc, num: num };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  var C = window.SellerNetCalc;
+  var PRIMARY = ["price"];
+  var MINUS = '−';
+  function money(n, dp) {
+    var a = Math.abs(n), r = dp ? Math.round(a * 100) / 100 : Math.round(a);
+    return (n < 0 && r !== 0 ? MINUS : '') + '$' + r.toLocaleString('en-US', { minimumFractionDigits: dp ? 2 : 0, maximumFractionDigits: dp ? 2 : 0 });
+  }
+  function usd(n) { return money(n, false); }
+  function usd2(n) { return money(n, true); }
+  // Whole dollars when the amount has no cents, otherwise cents.
+  function usdA(n) { return Math.round(Math.abs(n) * 100) % 100 === 0 ? usd(n) : usd2(n); }
+  function fixed(n, d) { var r = Math.abs(n).toFixed(d); return (n < 0 && Number(r) !== 0 ? MINUS : '') + r; }
+  function pct(n, d) { return fixed(n, d === undefined ? 2 : d) + '%'; }
+  function trim(n) { return String(Math.round(n * 1000) / 1000); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function stat(dl, label, key, text, note, wide) {
+    var d = el('div', wide ? 'tool-wide' : null), dd = el('dd', null, text);
+    dd.setAttribute('data-out', key);
+    d.appendChild(el('dt', null, label)); d.appendChild(dd);
+    if (note) d.appendChild(el('p', 'fine', note));
+    dl.appendChild(d);
+    return dd;
+  }
+  function table(caption) {
+    var t = el('table', 'ds-tbl'), b = el('tbody');
+    t.appendChild(el('caption', null, caption)); t.appendChild(b);
+    return { node: t, row: function (label, text, key, total) {
+      var tr = el('tr', total ? 'tot' : null), td = el('td', 'n', text);
+      if (key) td.setAttribute('data-out', key);
+      tr.appendChild(el('td', null, label)); tr.appendChild(td); b.appendChild(tr);
+    } };
+  }
+  function mathLine(text) {
+    var p = el('p');
+    p.appendChild(el('strong', null, 'The math:'));
+    p.appendChild(document.createTextNode(' ' + text));
+    return p;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function wire(build) {
+    var form = document.getElementById('toolform'), out = document.getElementById('out'), tried = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inputs() {
+      var o = {}, i, x;
+      for (i = 0; i < form.elements.length; i++) { x = form.elements[i]; if (x.id) o[x.id] = x.value; }
+      return o;
+    }
+    function started() {
+      for (var i = 0; i < PRIMARY.length; i++) if (document.getElementById(PRIMARY[i]).value.trim() !== '') return true;
+      return false;
+    }
+    function clearInvalid() { [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); }); }
+    function render(submitted) {
+      if (submitted) tried = true;
+      var r = C.calc(inputs());
+      clearInvalid();
+      clear(out);
+      if (!r.ok) {
+        // A pristine form (required fields still empty) shows nothing until Calculate is pressed.
+        if (r.missing && !tried && !started()) { out.hidden = true; return; }
+        out.appendChild(el('p', 'tool-err', r.error));
+        out.hidden = false;
+        var bad = r.field && document.getElementById(r.field);
+        if (bad) { bad.setAttribute('aria-invalid', 'true'); if (submitted) bad.focus(); }
+        return;
+      }
+      out.appendChild(build(r));
+      out.hidden = false;
+      if (submitted) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        out.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); render(true); });
+    form.addEventListener('input', function () { render(false); });
+    form.addEventListener('change', function () { render(false); });
+    window.addEventListener('pageshow', function () { render(false); });
+    render(false);
+  }
+wire(function (r) {
+    var frag = document.createDocumentFragment(), dl = el('dl', 'tool-nums'), dd;
+    frag.appendChild(el('p', 'est', 'Estimate'));
+    if (r.net < 0) {
+      dd = stat(dl, 'Estimated net to seller', 'net', 'Seller owes about ' + usd(-r.net) + ' at closing', 'Selling costs and the payoff are more than the sale price.', true);
+      dd.className = 'tool-owe';
+    } else {
+      stat(dl, 'Estimated net to seller', 'net', usd(r.net), 'After selling costs and the mortgage payoff.', true);
+    }
+    stat(dl, 'Total selling costs', 'totalCosts', usd(r.totalCosts), pct(r.costPct) + ' of the sale price');
+    stat(dl, 'Net as a share of price', 'netPct', pct(r.netPct));
+    frag.appendChild(dl);
+    var p = el('p');
+    p.appendChild(document.createTextNode('Each $10,000 change in price changes the net by about '));
+    var s = el('strong', null, usd(r.per10k)); s.setAttribute('data-out', 'per10k'); p.appendChild(s);
+    p.appendChild(document.createTextNode('.'));
+    frag.appendChild(p);
+    var t = table('Itemized selling costs');
+    t.row('Broker fees (' + trim(r.listFee) + '% listing + ' + trim(r.buyerFee) + '% buyer)', usd(r.brokerFees), 'brokerFees');
+    t.row('Closing costs (' + trim(r.closePct) + '% of price)', usd(r.closingCosts), 'closingCosts');
+    t.row('Credits to buyer', usd(r.credits));
+    t.row('Repairs', usd(r.repairs));
+    t.row('Other costs', usd(r.other));
+    t.row('Total selling costs', usd(r.totalCosts), null, true);
+    t.row('Mortgage payoff', usd(r.payoff));
+    frag.appendChild(t.node);
+    if (r.noFees) frag.appendChild(el('p', null, 'No broker fees entered.'));
+    frag.appendChild(mathLine(usd(r.price) + ' \u2212 ' + usd(r.totalCosts) + ' costs \u2212 ' + usd(r.payoff) + ' payoff = ' + usd(r.net) +
+      (r.net < 0 ? ', so the seller owes about ' + usd(-r.net) + ' at closing.' : '')));
+    frag.appendChild(el('p', 'fine', 'Figures are rounded to whole dollars. Empty optional fields count as $0. Broker fees are negotiable and set by agreement. Not a closing statement or settlement figures; the title or escrow company issues the final numbers. This is an estimate.'));
+    return frag;
+  });
+})();
+</script>
+<script src="/m.js?v=20261223a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>

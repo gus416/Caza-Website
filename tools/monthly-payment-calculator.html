@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly payment calculator: PITI, HOA and PMI | Caza</title>
+<meta name="description" content="Estimate the full monthly house payment: principal, interest, property tax, insurance, HOA dues and PMI. Free, with the breakdown and the math shown.">
+<link rel="canonical" href="https://usecaza.com/tools/monthly-payment-calculator">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/tools/monthly-payment-calculator">
+<meta property="og:title" content="Monthly house payment calculator">
+<meta property="og:description" content="Estimate the full monthly house payment: principal, interest, property tax, insurance, HOA dues and PMI. Free, with the breakdown and the math shown.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="Monthly house payment calculator">
+<meta name="twitter:description" content="Estimate the full monthly house payment: principal, interest, property tax, insurance, HOA dues and PMI. Free, with the breakdown and the math shown.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+.tool{max-width:760px;padding:48px 0 0}
+.tool-card{border:1px solid var(--rule);border-radius:12px;padding:24px;background:#fff}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.tool-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tool-f label{font-weight:700;font-size:16px}
+.tool-f .opt{font-weight:500;color:var(--sub)}
+.tool-f input,.tool-f select{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--lot);border-radius:7px}
+.tool-f input:focus-visible,.tool-f select:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.tool-f .hint{font-size:14px;color:var(--sub);line-height:1.4}
+.tool-wide{grid-column:1/-1}
+.tool-actions{margin-top:22px}
+.tool-actions .btn{min-height:48px;cursor:pointer;font-family:inherit}
+.tool-out{margin-top:24px;padding:22px;background:var(--vellum);border-radius:12px}
+.tool-out[hidden]{display:none}
+.tool-err{color:var(--rust-deep);font-weight:700;margin:0}
+.tool-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0 0 18px}
+.tool-nums div{min-width:0}
+.tool-nums dt{font-size:14px;color:var(--sub);font-weight:600}
+.tool-nums dd{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.tool-out p{margin:0 0 12px}
+.tool-out .fine{margin-top:6px}
+.tool-out .est{font-size:13px;font-weight:700;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:560px){.tool-grid,.tool-nums{grid-template-columns:1fr}.tool-card{padding:18px}.tool{padding-top:32px}.tool-nums dd{font-size:26px}}
+.ds-tbl{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}.ds-tbl th,.ds-tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}.ds-tbl td.n,.ds-tbl th.n{text-align:right;font-variant-numeric:tabular-nums}.ds-tbl caption{text-align:left;font-weight:700;padding:0 0 6px}.formula-line{background:var(--vellum);border-radius:8px;padding:12px 14px}.gfaq h3{font-size:18px;margin:18px 0 6px}
+.tool-nums .tool-wide{grid-column:1/-1}.tool-nums .fine{margin:4px 0 0}.tool-nums dd.tool-owe{font-size:22px;line-height:1.3}.tool-out .ds-tbl td.n{white-space:nowrap}.tool-out .ds-tbl tr.tot td{font-weight:700}.tool-f .hint a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://usecaza.com/tools/monthly-payment-calculator#tool",
+   "url": "https://usecaza.com/tools/monthly-payment-calculator",
+   "name": "Monthly house payment calculator",
+   "description": "Estimate the full monthly house payment: principal, interest, property tax, insurance, HOA dues and PMI. Free, with the breakdown and the math shown.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://usecaza.com/tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Monthly house payment calculator",
+     "item": "https://usecaza.com/tools/monthly-payment-calculator"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does PITI mean?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Principal, interest, taxes and insurance: the four parts of most mortgage payments. HOA dues and PMI are added on top when they apply."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When does PMI apply?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On most conventional loans with less than 20% down. You can ask the servicer to remove it when the balance reaches 80% of the original value, and it ends automatically at 78%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my lender's number different?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Lenders use the actual tax bill, an insurance quote and your credit-based PMI rate. This is an estimate from the rates you type in."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-monthly-payment-calculator&amp;utm_content=nav">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </details>
+  </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/tools">Tools</a> · For buyers and agents</p>
+    <h1>Monthly house payment calculator</h1>
+    <p class="lede">Principal, interest, property tax, insurance, HOA dues and PMI in one monthly estimate, with the breakdown.</p>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tool">
+      <form class="tool-card" id="toolform" data-tool="monthly-payment-calculator" novalidate autocomplete="off">
+        <div class="tool-grid">
+<div class="tool-f"><label for="price">Home price</label><input id="price" name="price" type="text" inputmode="decimal" placeholder="$450,000" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="dp">Down payment %</label><input id="dp" name="dp" type="text" inputmode="decimal" placeholder="20" value="20" autocomplete="off"></div>
+<div class="tool-f"><label for="rate">Mortgage rate %</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="6.75" value="" autocomplete="off" aria-describedby="rate-hint"><span class="hint" id="rate-hint">Not needed at 100% down.</span></div>
+<div class="tool-f"><label for="term">Loan term</label><select id="term" name="term"><option value="30" selected>30 years</option><option value="15">15 years</option></select></div>
+<div class="tool-f"><label for="taxRate">Property tax rate % per year <span class="opt">(optional)</span></label><input id="taxRate" name="taxRate" type="text" inputmode="decimal" placeholder="1.1" value="1.1" autocomplete="off" aria-describedby="taxRate-hint"><span class="hint" id="taxRate-hint">Check the county rate, or try the <a href="/tools/property-tax-after-you-buy">property tax estimator</a>.</span></div>
+<div class="tool-f"><label for="ins">Home insurance per year <span class="opt">(optional)</span></label><input id="ins" name="ins" type="text" inputmode="decimal" placeholder="$1,800" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="hoa">HOA dues per month <span class="opt">(optional)</span></label><input id="hoa" name="hoa" type="text" inputmode="decimal" placeholder="$0" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="pmi">PMI rate % per year <span class="opt">(optional)</span></label><input id="pmi" name="pmi" type="text" inputmode="decimal" placeholder="0.5" value="0.5" autocomplete="off" aria-describedby="pmi-hint"><span class="hint" id="pmi-hint">Applies under 20% down.</span></div>
+        </div>
+        <div class="tool-actions"><button class="btn" type="submit">Calculate</button></div>
+        <div class="tool-out" id="out" role="status" aria-live="polite" hidden></div>
+      </form>
+      <p class="fine">Estimates only, not a lender quote or Loan Estimate; the PMI rate is an assumption. Your lender uses the actual tax bill, an insurance quote and your credit to price the loan. Nothing you enter leaves your browser.</p>
+    </div>
+
+    <article class="post post-page" style="padding-top:24px">
+<h2>The payment is more than principal and interest</h2>
+      <p>Most mortgage calculators stop at principal and interest. The bill a buyer actually pays each month usually adds property tax and homeowners insurance (together, PITI), plus HOA dues and private mortgage insurance when they apply. This calculator adds all of them and shows each line.</p>
+      <p>PMI is added only when the down payment is under 20%. The tax line uses a rate on the purchase price, because the tax shown on a listing is usually the seller&rsquo;s bill, not yours.</p>
+      <h2>Go deeper on each part</h2>
+      <p>The <a href="/guides/estimate-property-tax-insurance-zillow-listing">property tax and insurance guide</a> shows how to estimate those two lines for a specific listing, and the <a href="/tools/property-tax-after-you-buy">property tax after you buy</a> tool estimates your bill by state. For the cash needed on day one, read <a href="/guides/cash-to-close-zillow-listing">cash to close on a Zillow listing</a>. To see how a lower rate changes the payment, try the <a href="/tools/rate-buydown-calculator">rate buydown calculator</a> and the <a href="/tools/rate-drop-vs-price-cut-calculator">rate drop vs price cut calculator</a>, or read <a href="/guides/how-mortgage-rate-buydowns-work">how mortgage rate buydowns work</a>.</p>
+<h2>The formula</h2>
+<p class="formula-line"><strong>Monthly payment = principal and interest + property tax + insurance + HOA + PMI</strong></p>
+<p>Loan = price &times; (1 &minus; down payment % &divide; 100). Principal and interest = loan &times; i &divide; (1 &minus; (1 + i)<sup>&minus;n</sup>), where i is the annual rate &divide; 12 and n is the number of months, rounded to the cent; at 0% it is the loan &divide; n. Tax = price &times; tax rate % &divide; 100 &divide; 12. Insurance = annual premium &divide; 12. PMI = loan &times; PMI rate % &divide; 100 &divide; 12, only under 20% down.</p>
+<h2>Worked example</h2>
+<table class="ds-tbl"><caption>Example scenario &middot; sample numbers</caption>
+<tbody>
+<tr><td>Price, down payment</td><td class="n">$450,000, 10% ($45,000)</td></tr>
+<tr><td>Loan</td><td class="n">$405,000 at 6.75%, 30 years</td></tr>
+<tr><td>Principal and interest</td><td class="n">$2,626.82</td></tr>
+<tr><td>Tax (1.1% a year)</td><td class="n">$412.50</td></tr>
+<tr><td>Insurance ($1,800 a year)</td><td class="n">$150.00</td></tr>
+<tr><td>HOA</td><td class="n">$60.00</td></tr>
+<tr><td>PMI (0.5% a year)</td><td class="n">$168.75</td></tr>
+<tr><td><strong>Total</strong></td><td class="n"><strong>$3,418.07</strong></td></tr>
+<tr><td>Without PMI</td><td class="n">$3,249.32</td></tr>
+<tr><td>Check: rate 0%</td><td class="n">P&amp;I $1,125.00</td></tr>
+<tr><td>Check: 20% down</td><td class="n">loan $360,000, P&amp;I $2,334.95, PMI $0</td></tr>
+</tbody></table>
+<p>At 10% down, PMI adds $168.75 a month until it comes off. Putting 20% down removes it and lowers the loan.</p>
+<h2>FAQ</h2>
+<div class="gfaq">
+<h3>What does PITI mean?</h3>
+<p>Principal, interest, taxes and insurance: the four parts of most mortgage payments. HOA dues and PMI are added on top when they apply.</p>
+<h3>When does PMI apply?</h3>
+<p>On most conventional loans with less than 20% down. You can ask the servicer to remove it when the balance reaches 80% of the original value, and it ends automatically at 78%.</p>
+<h3>Why is my lender's number different?</h3>
+<p>Lenders use the actual tax bill, an insurance quote and your credit-based PMI rate. This is an estimate from the rates you type in.</p>
+</div>
+      <div class="post-cta">
+        <p><strong>Caza shows taxes, HOA dues, nearby sales and buyer demand on the Zillow listing, and agents can send the numbers in a shareable client link.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-monthly-payment-calculator&amp;utm_content=end" class="btn">Try Caza</a>
+      </div>
+      <p class="fine">Caza is independent and not affiliated with Zillow. These are estimates, not financial, tax or legal advice.</p>
+    </article>
+    <a class="back" href="/tools">Back to all tools</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-monthly-payment-calculator&amp;utm_content=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/guides/mls-report-compiler">MLS CMA reports</a>
+        <a href="/guides/cloud-cma-alternatives">CMA software compared</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script id="calc">
+(function (root) {
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).replace(/[$,%\s]/g, '').toLowerCase();
+    if (s === '') return null;
+    var neg = false;
+    if (/^[-−]/.test(s)) { neg = true; s = s.slice(1); }
+    var mult = 1;
+    if (/k$/.test(s)) { mult = 1e3; s = s.slice(0, -1); } else if (/m$/.test(s)) { mult = 1e6; s = s.slice(0, -1); }
+    if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+    var n = Math.round(parseFloat(s) * mult * 1e6) / 1e6;
+    return neg ? -n : n;
+  }
+  function fail(field, msg, missing) { return { ok: false, field: field, error: msg, missing: !!missing }; }
+  function unread(field, label, raw, eg) {
+    return fail(field, 'Couldn’t read the ' + label + ' (“' + String(raw).trim().slice(0, 24) + '”). Enter digits, for example ' + eg + '.');
+  }
+  // spec: { id, label, eg, required, missing, positive, max, range, def }
+  function read(inp, spec) {
+    var raw = inp[spec.id], v = num(raw);
+    if (v === null) {
+      if (spec.required) return { err: fail(spec.id, spec.missing, true) };
+      return { v: spec.def || 0, empty: true };
+    }
+    if (isNaN(v)) return { err: unread(spec.id, spec.label, raw, spec.eg) };
+    if (v < 0) return { err: fail(spec.id, 'The ' + spec.label + ' can’t be negative.') };
+    if (spec.positive && v <= 0) return { err: fail(spec.id, spec.missing) };
+    if (spec.max !== undefined && v > spec.max) return { err: fail(spec.id, spec.range) };
+    return { v: v };
+  }
+  function readAll(inp, specs) {
+    var o = {}, i, r;
+    for (i = 0; i < specs.length; i++) {
+      r = read(inp, specs[i]);
+      if (r.err) return { err: r.err };
+      o[specs[i].id] = r.v; o[specs[i].id + 'Empty'] = !!r.empty;
+    }
+    return o;
+  }
+  // Monthly principal and interest, rounded to the cent.
+  function payment(loan, ratePct, years) {
+    if (!(loan > 0)) return 0;
+    var n = years * 12;
+    if (ratePct === 0) return Math.round(loan / n * 100) / 100;
+    var i = ratePct / 1200;
+    return Math.round(loan * i / (1 - Math.pow(1 + i, -n)) * 100) / 100;
+  }
+  function cents(d) { return Math.round(d * 100); }
+var SPECS = [
+    {"id":"price","label":"home price","eg":"450,000","required":true,"positive":true,"missing":"Enter the home price, above $0.","max":100000000,"range":"Enter a home price up to $100 million."},
+    {"id":"dp","label":"down payment","eg":"20","required":true,"missing":"Enter the down payment, from 0 to 100%.","max":100,"range":"Enter a down payment from 0 to 100%."},
+    {"id":"rate","label":"mortgage rate","eg":"6.75","max":25,"range":"Enter a mortgage rate from 0 to 25%."},
+    {"id":"taxRate","label":"property tax rate","eg":"1.1","max":5,"range":"Enter a property tax rate from 0 to 5% a year."},
+    {"id":"ins","label":"insurance amount","eg":"1,800","max":10000000,"range":"Enter yearly insurance up to $10 million."},
+    {"id":"hoa","label":"HOA amount","eg":"60","max":1000000,"range":"Enter monthly HOA dues up to $1 million."},
+    {"id":"pmi","label":"PMI rate","eg":"0.5","max":3,"range":"Enter a PMI rate from 0 to 3% a year."}
+  ];
+  function calc(inp) {
+    var x = readAll(inp, SPECS);
+    if (x.err) return x.err;
+    if (x.rateEmpty && x.dp < 100) return fail('rate', 'Enter the mortgage rate, or set the down payment to 100%.', true);
+    var term = Number(inp.term);
+    if (term !== 30 && term !== 15) return fail('term', 'Choose a 30 or 15 year loan term.');
+    var priceC = cents(x.price), loanC = Math.round(priceC * (100 - x.dp) / 100), downC = priceC - loanC;
+    var piC = cents(payment(loanC / 100, x.dp >= 100 ? 0 : x.rate, term));
+    var taxC = Math.round(priceC * x.taxRate / 100 / 12), insC = Math.round(x.ins * 100 / 12), hoaC = cents(x.hoa);
+    var pmiApplies = x.dp < 20 && loanC > 0, pmiC = pmiApplies ? Math.round(loanC * x.pmi / 100 / 12) : 0;
+    var totalC = piC + taxC + insC + hoaC + pmiC;
+    return { ok: true, price: x.price, dp: x.dp, rate: x.dp >= 100 ? 0 : x.rate, term: term, pmiRate: x.pmi, pmiApplies: pmiApplies,
+      loan: loanC / 100, downPayment: downC / 100, pi: piC / 100, tax: taxC / 100, insurance: insC / 100, hoa: hoaC / 100,
+      pmi: pmiC / 100, total: totalC / 100, totalNoPmi: (totalC - pmiC) / 100 };
+  }
+  root.PaymentCalc = { calc: calc, num: num };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  var C = window.PaymentCalc;
+  var PRIMARY = ["price"];
+  var MINUS = '−';
+  function money(n, dp) {
+    var a = Math.abs(n), r = dp ? Math.round(a * 100) / 100 : Math.round(a);
+    return (n < 0 && r !== 0 ? MINUS : '') + '$' + r.toLocaleString('en-US', { minimumFractionDigits: dp ? 2 : 0, maximumFractionDigits: dp ? 2 : 0 });
+  }
+  function usd(n) { return money(n, false); }
+  function usd2(n) { return money(n, true); }
+  // Whole dollars when the amount has no cents, otherwise cents.
+  function usdA(n) { return Math.round(Math.abs(n) * 100) % 100 === 0 ? usd(n) : usd2(n); }
+  function fixed(n, d) { var r = Math.abs(n).toFixed(d); return (n < 0 && Number(r) !== 0 ? MINUS : '') + r; }
+  function pct(n, d) { return fixed(n, d === undefined ? 2 : d) + '%'; }
+  function trim(n) { return String(Math.round(n * 1000) / 1000); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function stat(dl, label, key, text, note, wide) {
+    var d = el('div', wide ? 'tool-wide' : null), dd = el('dd', null, text);
+    dd.setAttribute('data-out', key);
+    d.appendChild(el('dt', null, label)); d.appendChild(dd);
+    if (note) d.appendChild(el('p', 'fine', note));
+    dl.appendChild(d);
+    return dd;
+  }
+  function table(caption) {
+    var t = el('table', 'ds-tbl'), b = el('tbody');
+    t.appendChild(el('caption', null, caption)); t.appendChild(b);
+    return { node: t, row: function (label, text, key, total) {
+      var tr = el('tr', total ? 'tot' : null), td = el('td', 'n', text);
+      if (key) td.setAttribute('data-out', key);
+      tr.appendChild(el('td', null, label)); tr.appendChild(td); b.appendChild(tr);
+    } };
+  }
+  function mathLine(text) {
+    var p = el('p');
+    p.appendChild(el('strong', null, 'The math:'));
+    p.appendChild(document.createTextNode(' ' + text));
+    return p;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function wire(build) {
+    var form = document.getElementById('toolform'), out = document.getElementById('out'), tried = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inputs() {
+      var o = {}, i, x;
+      for (i = 0; i < form.elements.length; i++) { x = form.elements[i]; if (x.id) o[x.id] = x.value; }
+      return o;
+    }
+    function started() {
+      for (var i = 0; i < PRIMARY.length; i++) if (document.getElementById(PRIMARY[i]).value.trim() !== '') return true;
+      return false;
+    }
+    function clearInvalid() { [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); }); }
+    function render(submitted) {
+      if (submitted) tried = true;
+      var r = C.calc(inputs());
+      clearInvalid();
+      clear(out);
+      if (!r.ok) {
+        // A pristine form (required fields still empty) shows nothing until Calculate is pressed.
+        if (r.missing && !tried && !started()) { out.hidden = true; return; }
+        out.appendChild(el('p', 'tool-err', r.error));
+        out.hidden = false;
+        var bad = r.field && document.getElementById(r.field);
+        if (bad) { bad.setAttribute('aria-invalid', 'true'); if (submitted) bad.focus(); }
+        return;
+      }
+      out.appendChild(build(r));
+      out.hidden = false;
+      if (submitted) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        out.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); render(true); });
+    form.addEventListener('input', function () { render(false); });
+    form.addEventListener('change', function () { render(false); });
+    window.addEventListener('pageshow', function () { render(false); });
+    render(false);
+  }
+wire(function (r) {
+    var frag = document.createDocumentFragment(), dl = el('dl', 'tool-nums');
+    frag.appendChild(el('p', 'est', 'Estimate'));
+    stat(dl, 'Estimated monthly payment', 'total', usd2(r.total), 'Principal, interest, tax, insurance, HOA and PMI.', true);
+    stat(dl, 'Loan amount', 'loan', usd(r.loan), r.loan > 0 ? trim(r.rate) + '%, ' + r.term + ' years' : 'No loan at 100% down.');
+    stat(dl, 'Down payment', 'downPayment', usd(r.downPayment), trim(r.dp) + '% of the price');
+    if (r.pmi > 0) stat(dl, 'Payment without PMI', 'totalNoPmi', usd2(r.totalNoPmi), 'Once PMI comes off.');
+    frag.appendChild(dl);
+    var t = table('Monthly breakdown');
+    t.row('Principal and interest', usd2(r.pi), 'pi');
+    t.row('Property tax', usd2(r.tax), 'tax');
+    t.row('Home insurance', usd2(r.insurance), 'insurance');
+    t.row('HOA dues', usd2(r.hoa), 'hoa');
+    t.row('PMI', usd2(r.pmi), 'pmi');
+    t.row('Total', usd2(r.total), null, true);
+    frag.appendChild(t.node);
+    if (!r.pmiApplies && r.loan > 0) frag.appendChild(el('p', null, 'No PMI at 20% down or more.'));
+    frag.appendChild(mathLine(usd2(r.pi) + ' P&I + ' + usd2(r.tax) + ' tax + ' + usd2(r.insurance) + ' insurance + ' + usd2(r.hoa) + ' HOA + ' + usd2(r.pmi) + ' PMI = ' + usd2(r.total)));
+    frag.appendChild(el('p', 'fine', 'Each line is rounded to the cent. Empty optional fields count as 0. Not a lender quote or Loan Estimate; the PMI rate is an assumption, and lenders price it from your credit and down payment. This is an estimate.'));
+    return frag;
+  });
+})();
+</script>
+<script src="/m.js?v=20261223a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>

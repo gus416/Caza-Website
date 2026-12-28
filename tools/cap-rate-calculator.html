@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap rate calculator: cash flow, cash-on-cash, GRM | Caza</title>
+<meta name="description" content="Enter price, rent and expenses to get NOI, cap rate, monthly cash flow, DSCR, cash-on-cash return and GRM for a rental property. Free, with the math shown.">
+<link rel="canonical" href="https://usecaza.com/tools/cap-rate-calculator">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/tools/cap-rate-calculator">
+<meta property="og:title" content="Cap rate and cash-on-cash calculator">
+<meta property="og:description" content="Enter price, rent and expenses to get NOI, cap rate, monthly cash flow, DSCR, cash-on-cash return and GRM for a rental property. Free, with the math shown.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CazaRealEstate">
+<meta name="twitter:title" content="Cap rate and cash-on-cash calculator">
+<meta name="twitter:description" content="Enter price, rent and expenses to get NOI, cap rate, monthly cash flow, DSCR, cash-on-cash return and GRM for a rental property. Free, with the math shown.">
+<meta name="twitter:image" content="https://usecaza.com/og-image.png">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+.tool{max-width:760px;padding:48px 0 0}
+.tool-card{border:1px solid var(--rule);border-radius:12px;padding:24px;background:#fff}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.tool-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tool-f label{font-weight:700;font-size:16px}
+.tool-f .opt{font-weight:500;color:var(--sub)}
+.tool-f input,.tool-f select{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--lot);border-radius:7px}
+.tool-f input:focus-visible,.tool-f select:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.tool-f .hint{font-size:14px;color:var(--sub);line-height:1.4}
+.tool-wide{grid-column:1/-1}
+.tool-actions{margin-top:22px}
+.tool-actions .btn{min-height:48px;cursor:pointer;font-family:inherit}
+.tool-out{margin-top:24px;padding:22px;background:var(--vellum);border-radius:12px}
+.tool-out[hidden]{display:none}
+.tool-err{color:var(--rust-deep);font-weight:700;margin:0}
+.tool-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0 0 18px}
+.tool-nums div{min-width:0}
+.tool-nums dt{font-size:14px;color:var(--sub);font-weight:600}
+.tool-nums dd{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.tool-out p{margin:0 0 12px}
+.tool-out .fine{margin-top:6px}
+.tool-out .est{font-size:13px;font-weight:700;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:560px){.tool-grid,.tool-nums{grid-template-columns:1fr}.tool-card{padding:18px}.tool{padding-top:32px}.tool-nums dd{font-size:26px}}
+.ds-tbl{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}.ds-tbl th,.ds-tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}.ds-tbl td.n,.ds-tbl th.n{text-align:right;font-variant-numeric:tabular-nums}.ds-tbl caption{text-align:left;font-weight:700;padding:0 0 6px}.formula-line{background:var(--vellum);border-radius:8px;padding:12px 14px}.gfaq h3{font-size:18px;margin:18px 0 6px}
+.tool-nums .tool-wide{grid-column:1/-1}.tool-nums .fine{margin:4px 0 0}.tool-nums dd.tool-owe{font-size:22px;line-height:1.3}.tool-out .ds-tbl td.n{white-space:nowrap}.tool-out .ds-tbl tr.tot td{font-weight:700}.tool-f .hint a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://usecaza.com/tools/cap-rate-calculator#tool",
+   "url": "https://usecaza.com/tools/cap-rate-calculator",
+   "name": "Cap rate and cash-on-cash calculator",
+   "description": "Enter price, rent and expenses to get NOI, cap rate, monthly cash flow, DSCR, cash-on-cash return and GRM for a rental property. Free, with the math shown.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://usecaza.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://usecaza.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://usecaza.com/tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cap rate and cash-on-cash calculator",
+     "item": "https://usecaza.com/tools/cap-rate-calculator"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do you calculate cap rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NOI divided by purchase price. NOI is annual rent minus vacancy and operating expenses, and the mortgage is left out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between cap rate and cash-on-cash return?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cap rate ignores financing, so it compares properties. Cash-on-cash divides the cash flow after the mortgage by the cash you put in, so it changes with the loan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does NOI include the mortgage payment?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Debt service comes out after NOI, in cash flow and DSCR."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/examples">Examples</a>
+      <a href="/blog">Guides</a>
+      <a href="/tools">Tools</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-cap-rate-calculator&amp;utm_content=nav">Add to Chrome</a>
+    <details class="top-menu">
+      <summary><span class="top-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="top-menu-nav" aria-label="Main menu">
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </details>
+  </div>
+  <script>(function(d){var m=d.querySelector('.top-menu');if(!m)return;var s=m.querySelector('summary');function x(){s.setAttribute('aria-expanded',m.open?'true':'false')}x();m.addEventListener('toggle',x);m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})(document)</script>
+</header>
+
+<main id="main">
+  <div class="page-band"><div class="wrap page-head">
+    <p class="kicker"><a href="/tools">Tools</a> · For investors and agents</p>
+    <h1>Cap rate and cash-on-cash calculator</h1>
+    <p class="lede">Enter price, rent and expenses to see NOI, cap rate, cash flow, DSCR, cash-on-cash return and GRM, with the math shown.</p>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tool">
+      <form class="tool-card" id="toolform" data-tool="cap-rate-calculator" novalidate autocomplete="off">
+        <div class="tool-grid">
+<div class="tool-f"><label for="price">Purchase price</label><input id="price" name="price" type="text" inputmode="decimal" placeholder="$500,000" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="rent">Monthly rent (all units)</label><input id="rent" name="rent" type="text" inputmode="decimal" placeholder="$2,800" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="vacancy">Vacancy % <span class="opt">(optional)</span></label><input id="vacancy" name="vacancy" type="text" inputmode="decimal" placeholder="5" value="5" autocomplete="off" aria-describedby="vacancy-hint"><span class="hint" id="vacancy-hint">Share of the year the rent is not collected.</span></div>
+<div class="tool-f"><label for="maint">Maintenance % of rent <span class="opt">(optional)</span></label><input id="maint" name="maint" type="text" inputmode="decimal" placeholder="8" value="8" autocomplete="off"></div>
+<div class="tool-f"><label for="mgmt">Management % of rent <span class="opt">(optional)</span></label><input id="mgmt" name="mgmt" type="text" inputmode="decimal" placeholder="8" value="8" autocomplete="off" aria-describedby="mgmt-hint"><span class="hint" id="mgmt-hint">Use 0 if you manage it yourself.</span></div>
+<div class="tool-f"><label for="tax">Property tax per year <span class="opt">(optional)</span></label><input id="tax" name="tax" type="text" inputmode="decimal" placeholder="$5,500" value="" autocomplete="off" aria-describedby="tax-hint"><span class="hint" id="tax-hint">Not sure? Try the <a href="/tools/property-tax-after-you-buy">property tax estimator</a>.</span></div>
+<div class="tool-f"><label for="ins">Insurance per year <span class="opt">(optional)</span></label><input id="ins" name="ins" type="text" inputmode="decimal" placeholder="$1,500" value="" autocomplete="off"></div>
+<div class="tool-f"><label for="hoa">HOA per month <span class="opt">(optional)</span></label><input id="hoa" name="hoa" type="text" inputmode="decimal" placeholder="$0" value="" autocomplete="off"></div>
+<div class="tool-f tool-wide"><label for="other">Other expenses per year <span class="opt">(optional)</span></label><input id="other" name="other" type="text" inputmode="decimal" placeholder="$0" value="" autocomplete="off" aria-describedby="other-hint"><span class="hint" id="other-hint">Utilities the owner pays, landscaping, reserves.</span></div>
+<div class="tool-f"><label for="dp">Down payment % <span class="opt">(optional)</span></label><input id="dp" name="dp" type="text" inputmode="decimal" placeholder="25" value="25" autocomplete="off" aria-describedby="dp-hint"><span class="hint" id="dp-hint">Use 100 for an all-cash purchase.</span></div>
+<div class="tool-f"><label for="rate">Mortgage rate %</label><input id="rate" name="rate" type="text" inputmode="decimal" placeholder="6.75" value="" autocomplete="off" aria-describedby="rate-hint"><span class="hint" id="rate-hint">Not needed at 100% down.</span></div>
+<div class="tool-f"><label for="term">Loan term</label><select id="term" name="term"><option value="30" selected>30 years</option><option value="15">15 years</option></select></div>
+<div class="tool-f"><label for="closePct">Closing costs % <span class="opt">(optional)</span></label><input id="closePct" name="closePct" type="text" inputmode="decimal" placeholder="3" value="3" autocomplete="off" aria-describedby="closePct-hint"><span class="hint" id="closePct-hint">Buyer closing costs, as a % of price.</span></div>
+        </div>
+        <div class="tool-actions"><button class="btn" type="submit">Calculate</button></div>
+        <div class="tool-out" id="out" role="status" aria-live="polite" hidden></div>
+      </form>
+      <p class="fine">Estimates only, not investment advice. Results come from the numbers you enter, and rent, vacancy and expenses vary by property. Nothing you enter leaves your browser.</p>
+    </div>
+
+    <article class="post post-page" style="padding-top:24px">
+<h2>Cap rate, cash flow and cash-on-cash in one place</h2>
+      <p>Cap rate tells you what a rental earns before the mortgage, so you can compare one property with another. Cash flow and cash-on-cash return tell you what happens with your actual loan. A deal can have a fair cap rate and still lose money each month when the mortgage rate is above the cap rate, and this calculator shows both sides at once.</p>
+      <p>Start with the rent the property can really get, not the seller&rsquo;s hopeful number. The <a href="/guides/zillow-rental-comps-estimate-rent">rental comps guide</a> shows how to estimate it from nearby asking rents, and the <a href="/tools/property-tax-after-you-buy">property tax estimator</a> gives the tax you will pay after the sale, which is often higher than the seller&rsquo;s bill.</p>
+      <h2>Read the result</h2>
+      <p>The <a href="/guides/cap-rate-cash-flow-zillow-listing">cap rate and cash flow guide</a> walks through this same example step by step. <a href="/guides/is-6-percent-cap-rate-good-7-percent-mortgage">Is a 6% cap rate good with a 7% mortgage?</a> explains negative leverage. For quick screens before you run full numbers, see the <a href="/guides/one-percent-rule-zillow-listing">1% rule</a>, the <a href="/guides/fifty-percent-rule-rental-property">50% rule</a> and <a href="/guides/gross-rent-multiplier-zillow-listing">gross rent multiplier</a>.</p>
+<h2>The formula</h2>
+<p class="formula-line"><strong>Cap rate = NOI &divide; purchase price</strong></p>
+<p>Gross rent = monthly rent &times; 12. Operating expenses = gross rent &times; (vacancy % + maintenance % + management %) &divide; 100 + property tax + insurance + HOA &times; 12 + other. <strong>NOI = gross rent &minus; operating expenses.</strong> The mortgage is not an operating expense.</p>
+<p>Principal and interest = loan &times; i &divide; (1 &minus; (1 + i)<sup>&minus;n</sup>), where i is the annual rate &divide; 12 and n is the number of months, rounded to the cent. Cash flow = NOI &minus; 12 payments. DSCR = NOI &divide; annual debt service. Cash-on-cash = annual cash flow &divide; (down payment + closing costs). GRM = price &divide; gross annual rent.</p>
+<h2>Worked example</h2>
+<table class="ds-tbl"><caption>Example scenario &middot; sample numbers</caption>
+<tbody>
+<tr><td>Price, rent</td><td class="n">$500,000, $2,800 a month</td></tr>
+<tr><td>Vacancy, maintenance, management</td><td class="n">5%, 8%, 8%</td></tr>
+<tr><td>Tax, insurance</td><td class="n">$5,500, $1,500 a year</td></tr>
+<tr><td>Loan</td><td class="n">25% down, 6.75%, 30 years, 3% closing</td></tr>
+<tr><td>Gross rent</td><td class="n">$33,600</td></tr>
+<tr><td>Operating expenses</td><td class="n">$14,056</td></tr>
+<tr><td>NOI</td><td class="n">$19,544</td></tr>
+<tr><td><strong>Cap rate</strong></td><td class="n"><strong>3.91%</strong></td></tr>
+<tr><td>Principal and interest</td><td class="n">$2,432.24 a month, $29,186.88 a year</td></tr>
+<tr><td>Cash flow</td><td class="n">&minus;$9,642.88 a year (&minus;$803.57 a month)</td></tr>
+<tr><td>DSCR</td><td class="n">0.67</td></tr>
+<tr><td>Cash invested</td><td class="n">$140,000</td></tr>
+<tr><td>Cash-on-cash</td><td class="n">&minus;6.89%</td></tr>
+<tr><td>GRM</td><td class="n">14.88</td></tr>
+<tr><td>Check: 100% down</td><td class="n">cash flow $19,544, DSCR n/a, cash-on-cash 3.79% (19,544 &divide; 515,000)</td></tr>
+</tbody></table>
+<p>The 3.91% cap rate is below the 6.75% mortgage rate, so the loan costs more than the property earns on it, and cash flow turns negative. Paid in cash, the same property earns a positive 3.79%.</p>
+<h2>FAQ</h2>
+<div class="gfaq">
+<h3>How do you calculate cap rate?</h3>
+<p>NOI divided by purchase price. NOI is annual rent minus vacancy and operating expenses, and the mortgage is left out.</p>
+<h3>What is the difference between cap rate and cash-on-cash return?</h3>
+<p>Cap rate ignores financing, so it compares properties. Cash-on-cash divides the cash flow after the mortgage by the cash you put in, so it changes with the loan.</p>
+<h3>Does NOI include the mortgage payment?</h3>
+<p>No. Debt service comes out after NOI, in cash flow and DSCR.</p>
+</div>
+      <div class="post-cta">
+        <p><strong>Caza&rsquo;s Run Your Numbers panel fills in these inputs on the Zillow listing, with rental comps for the rent.</strong></p>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-cap-rate-calculator&amp;utm_content=end" class="btn">Try Caza</a>
+      </div>
+      <p class="fine">Caza is independent and not affiliated with Zillow. These are estimates, not financial, tax or legal advice.</p>
+    </article>
+    <a class="back" href="/tools">Back to all tools</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div class="foot-col">
+        <p class="foot-h">Product</p>
+        <a href="/#features">Features</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/examples">Examples</a>
+        <a href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=tools-cap-rate-calculator&amp;utm_content=footer">Chrome Web Store</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Learn</p>
+        <a href="/blog">Guides</a>
+        <a href="/tools">Tools</a>
+        <a href="/guides/mls-report-compiler">MLS CMA reports</a>
+        <a href="/guides/cloud-cma-alternatives">CMA software compared</a>
+        <a href="/blog#renters">For renters</a>
+        <a href="/how-caza-gets-its-numbers">How Caza works</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+<script id="calc">
+(function (root) {
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).replace(/[$,%\s]/g, '').toLowerCase();
+    if (s === '') return null;
+    var neg = false;
+    if (/^[-−]/.test(s)) { neg = true; s = s.slice(1); }
+    var mult = 1;
+    if (/k$/.test(s)) { mult = 1e3; s = s.slice(0, -1); } else if (/m$/.test(s)) { mult = 1e6; s = s.slice(0, -1); }
+    if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+    var n = Math.round(parseFloat(s) * mult * 1e6) / 1e6;
+    return neg ? -n : n;
+  }
+  function fail(field, msg, missing) { return { ok: false, field: field, error: msg, missing: !!missing }; }
+  function unread(field, label, raw, eg) {
+    return fail(field, 'Couldn’t read the ' + label + ' (“' + String(raw).trim().slice(0, 24) + '”). Enter digits, for example ' + eg + '.');
+  }
+  // spec: { id, label, eg, required, missing, positive, max, range, def }
+  function read(inp, spec) {
+    var raw = inp[spec.id], v = num(raw);
+    if (v === null) {
+      if (spec.required) return { err: fail(spec.id, spec.missing, true) };
+      return { v: spec.def || 0, empty: true };
+    }
+    if (isNaN(v)) return { err: unread(spec.id, spec.label, raw, spec.eg) };
+    if (v < 0) return { err: fail(spec.id, 'The ' + spec.label + ' can’t be negative.') };
+    if (spec.positive && v <= 0) return { err: fail(spec.id, spec.missing) };
+    if (spec.max !== undefined && v > spec.max) return { err: fail(spec.id, spec.range) };
+    return { v: v };
+  }
+  function readAll(inp, specs) {
+    var o = {}, i, r;
+    for (i = 0; i < specs.length; i++) {
+      r = read(inp, specs[i]);
+      if (r.err) return { err: r.err };
+      o[specs[i].id] = r.v; o[specs[i].id + 'Empty'] = !!r.empty;
+    }
+    return o;
+  }
+  // Monthly principal and interest, rounded to the cent.
+  function payment(loan, ratePct, years) {
+    if (!(loan > 0)) return 0;
+    var n = years * 12;
+    if (ratePct === 0) return Math.round(loan / n * 100) / 100;
+    var i = ratePct / 1200;
+    return Math.round(loan * i / (1 - Math.pow(1 + i, -n)) * 100) / 100;
+  }
+  function cents(d) { return Math.round(d * 100); }
+var SPECS = [
+    {"id":"price","label":"purchase price","eg":"500,000","max":100000000,"range":"Enter a purchase price up to $100 million.","required":true,"positive":true,"missing":"Enter the purchase price, above $0."},
+    {"id":"rent","label":"monthly rent","eg":"2,800","max":10000000,"range":"Enter a monthly rent up to $10 million.","required":true,"missing":"Enter the monthly rent for all units."},
+    {"id":"vacancy","label":"vacancy rate","eg":"5","max":50,"range":"Enter a vacancy rate from 0 to 50%."},
+    {"id":"maint","label":"maintenance percentage","eg":"8","max":50,"range":"Enter maintenance from 0 to 50% of rent."},
+    {"id":"mgmt","label":"management percentage","eg":"8","max":50,"range":"Enter management from 0 to 50% of rent."},
+    {"id":"tax","label":"property tax","eg":"5,500","max":10000000,"range":"Enter a property tax up to $10 million."},
+    {"id":"ins","label":"insurance amount","eg":"1,500","max":10000000,"range":"Enter a insurance amount up to $10 million."},
+    {"id":"hoa","label":"HOA amount","eg":"250","max":10000000,"range":"Enter a HOA amount up to $10 million."},
+    {"id":"other","label":"other expenses amount","eg":"1,000","max":10000000,"range":"Enter a other expenses amount up to $10 million."},
+    {"id":"dp","label":"down payment","eg":"25","max":100,"range":"Enter a down payment from 0 to 100%."},
+    {"id":"rate","label":"mortgage rate","eg":"6.75","max":25,"range":"Enter a mortgage rate from 0 to 25%."},
+    {"id":"closePct","label":"closing cost percentage","eg":"3","max":10,"range":"Enter closing costs from 0 to 10% of the price."}
+  ];
+  function calc(inp) {
+    var x = readAll(inp, SPECS);
+    if (x.err) return x.err;
+    if (x.rateEmpty && x.dp < 100) return fail('rate', 'Enter the mortgage rate, or set the down payment to 100% for cash.', true);
+    var term = Number(inp.term);
+    if (term !== 30 && term !== 15) return fail('term', 'Choose a 30 or 15 year loan term.');
+    var priceC = cents(x.price), grossC = cents(x.rent * 12);
+    var pctOpexC = Math.round(grossC * (x.vacancy + x.maint + x.mgmt) / 100);
+    var opexC = pctOpexC + cents(x.tax) + cents(x.ins) + cents(x.hoa * 12) + cents(x.other);
+    var noiC = grossC - opexC;
+    var loanC = Math.round(priceC * (100 - x.dp) / 100);
+    var piC = cents(payment(loanC / 100, x.dp >= 100 ? 0 : x.rate, term));
+    var debtC = piC * 12, cfC = noiC - debtC;
+    var cashC = Math.round(priceC * x.dp / 100) + Math.round(priceC * x.closePct / 100);
+    return { ok: true, price: x.price, rent: x.rent, rate: x.rate, dp: x.dp, term: term, closePct: x.closePct,
+      gross: grossC / 100, vacancyAmt: Math.round(grossC * x.vacancy / 100) / 100, maintAmt: Math.round(grossC * x.maint / 100) / 100,
+      mgmtAmt: Math.round(grossC * x.mgmt / 100) / 100, tax: x.tax, ins: x.ins, hoaYear: cents(x.hoa * 12) / 100, other: x.other,
+      opex: opexC / 100, noi: noiC / 100, capRate: noiC / priceC * 100, loan: loanC / 100, pi: piC / 100, debt: debtC / 100,
+      cashFlowAnnual: cfC / 100, cashFlowMonthly: Math.round(cfC / 12) / 100,
+      dscr: debtC > 0 ? noiC / debtC : null, cashInvested: cashC / 100, cashOnCash: cashC > 0 ? cfC / cashC * 100 : null,
+      grm: grossC > 0 ? priceC / grossC : null };
+  }
+  root.CapRateCalc = { calc: calc, num: num };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  var C = window.CapRateCalc;
+  var PRIMARY = ["price","rent"];
+  var MINUS = '−';
+  function money(n, dp) {
+    var a = Math.abs(n), r = dp ? Math.round(a * 100) / 100 : Math.round(a);
+    return (n < 0 && r !== 0 ? MINUS : '') + '$' + r.toLocaleString('en-US', { minimumFractionDigits: dp ? 2 : 0, maximumFractionDigits: dp ? 2 : 0 });
+  }
+  function usd(n) { return money(n, false); }
+  function usd2(n) { return money(n, true); }
+  // Whole dollars when the amount has no cents, otherwise cents.
+  function usdA(n) { return Math.round(Math.abs(n) * 100) % 100 === 0 ? usd(n) : usd2(n); }
+  function fixed(n, d) { var r = Math.abs(n).toFixed(d); return (n < 0 && Number(r) !== 0 ? MINUS : '') + r; }
+  function pct(n, d) { return fixed(n, d === undefined ? 2 : d) + '%'; }
+  function trim(n) { return String(Math.round(n * 1000) / 1000); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function stat(dl, label, key, text, note, wide) {
+    var d = el('div', wide ? 'tool-wide' : null), dd = el('dd', null, text);
+    dd.setAttribute('data-out', key);
+    d.appendChild(el('dt', null, label)); d.appendChild(dd);
+    if (note) d.appendChild(el('p', 'fine', note));
+    dl.appendChild(d);
+    return dd;
+  }
+  function table(caption) {
+    var t = el('table', 'ds-tbl'), b = el('tbody');
+    t.appendChild(el('caption', null, caption)); t.appendChild(b);
+    return { node: t, row: function (label, text, key, total) {
+      var tr = el('tr', total ? 'tot' : null), td = el('td', 'n', text);
+      if (key) td.setAttribute('data-out', key);
+      tr.appendChild(el('td', null, label)); tr.appendChild(td); b.appendChild(tr);
+    } };
+  }
+  function mathLine(text) {
+    var p = el('p');
+    p.appendChild(el('strong', null, 'The math:'));
+    p.appendChild(document.createTextNode(' ' + text));
+    return p;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function wire(build) {
+    var form = document.getElementById('toolform'), out = document.getElementById('out'), tried = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inputs() {
+      var o = {}, i, x;
+      for (i = 0; i < form.elements.length; i++) { x = form.elements[i]; if (x.id) o[x.id] = x.value; }
+      return o;
+    }
+    function started() {
+      for (var i = 0; i < PRIMARY.length; i++) if (document.getElementById(PRIMARY[i]).value.trim() !== '') return true;
+      return false;
+    }
+    function clearInvalid() { [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); }); }
+    function render(submitted) {
+      if (submitted) tried = true;
+      var r = C.calc(inputs());
+      clearInvalid();
+      clear(out);
+      if (!r.ok) {
+        // A pristine form (required fields still empty) shows nothing until Calculate is pressed.
+        if (r.missing && !tried && !started()) { out.hidden = true; return; }
+        out.appendChild(el('p', 'tool-err', r.error));
+        out.hidden = false;
+        var bad = r.field && document.getElementById(r.field);
+        if (bad) { bad.setAttribute('aria-invalid', 'true'); if (submitted) bad.focus(); }
+        return;
+      }
+      out.appendChild(build(r));
+      out.hidden = false;
+      if (submitted) {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        out.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); render(true); });
+    form.addEventListener('input', function () { render(false); });
+    form.addEventListener('change', function () { render(false); });
+    window.addEventListener('pageshow', function () { render(false); });
+    render(false);
+  }
+wire(function (r) {
+    var frag = document.createDocumentFragment(), dl = el('dl', 'tool-nums');
+    frag.appendChild(el('p', 'est', 'Estimate'));
+    stat(dl, 'Cap rate', 'capRate', pct(r.capRate), 'NOI divided by the purchase price, before the mortgage.', true);
+    stat(dl, 'NOI per year', 'noi', usdA(r.noi));
+    stat(dl, 'Principal and interest a month', 'pi', usd2(r.pi), r.loan > 0 ? 'On a ' + usd(r.loan) + ' loan.' : 'No loan.');
+    stat(dl, 'Cash flow a month', 'cashFlowMonthly', usd2(r.cashFlowMonthly));
+    stat(dl, 'Cash flow a year', 'cashFlowAnnual', usdA(r.cashFlowAnnual));
+    stat(dl, 'DSCR', 'dscr', r.dscr === null ? 'n/a, no loan' : fixed(r.dscr, 2));
+    stat(dl, 'Cash-on-cash return', 'cashOnCash', r.cashOnCash === null ? 'n/a' : pct(r.cashOnCash));
+    stat(dl, 'Cash invested', 'cashInvested', usdA(r.cashInvested), 'Down payment plus closing costs.');
+    stat(dl, 'GRM', 'grm', r.grm === null ? 'n/a' : fixed(r.grm, 2), 'Price divided by gross annual rent.');
+    frag.appendChild(dl);
+    var t = table('Income and expenses per year');
+    t.row('Gross rent', usdA(r.gross));
+    t.row('Vacancy', usdA(r.vacancyAmt));
+    t.row('Maintenance', usdA(r.maintAmt));
+    t.row('Management', usdA(r.mgmtAmt));
+    t.row('Property tax', usdA(r.tax));
+    t.row('Insurance', usdA(r.ins));
+    t.row('HOA', usdA(r.hoaYear));
+    t.row('Other expenses', usdA(r.other));
+    t.row('Operating expenses', usdA(r.opex), null, true);
+    t.row('NOI', usdA(r.noi), null, true);
+    t.row('Debt service', usd2(r.debt));
+    frag.appendChild(t.node);
+    var m = 'NOI ' + usdA(r.noi) + ' \u00f7 price ' + usdA(r.price) + ' = ' + pct(r.capRate) + ' cap rate. ';
+    m += r.debt > 0 ? usdA(r.noi) + ' \u2212 ' + usd2(r.debt) + ' debt service = ' + usdA(r.cashFlowAnnual) + ' a year.'
+                    : 'No loan, so cash flow equals NOI: ' + usdA(r.cashFlowAnnual) + ' a year.';
+    frag.appendChild(mathLine(m));
+    frag.appendChild(el('p', 'fine', 'Empty optional fields count as 0. Principal and interest are rounded to the cent. Capital expenses, income tax and appreciation are not included. Not investment advice. This is an estimate.'));
+    return frag;
+  });
+})();
+</script>
+<script src="/m.js?v=20261223a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>
