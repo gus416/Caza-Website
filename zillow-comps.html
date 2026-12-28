@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KB6RLF3R7B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-ready comps on any Zillow listing | Caza</title>
+<meta name="description" content="Caza is a free to start Chrome extension for real estate agents that adds sales comps, rental comps, and a 0 to 100 Demand Score right on the Zillow page you already have open.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://usecaza.com/zillow-comps">
+<meta name="theme-color" content="#0D1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caza">
+<meta property="og:url" content="https://usecaza.com/zillow-comps">
+<meta property="og:title" content="Client-ready comps on any Zillow listing | Caza">
+<meta property="og:description" content="Caza is a free to start Chrome extension for real estate agents that adds sales comps, rental comps, and a 0 to 100 Demand Score right on the Zillow page you already have open.">
+<meta property="og:image" content="https://usecaza.com/og-image.png">
+<link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261223d">
+<style>
+/* Offer test page (preview only). Page-scoped styles on top of site.css; nothing here touches other pages. */
+body.offer .top .top-cta{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+body.offer .top .top-cta:hover{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+body.offer .top-nav{display:none}
+body.offer .hero{padding:128px 0 80px}
+body.offer .hero .g12{min-height:0;align-items:center;row-gap:40px}
+body.offer .hero-copy{grid-column:1/span 6}
+body.offer .hero h1{max-width:16ch}
+body.offer .hero .lede{max-width:50ch}
+body.offer .o-art{grid-column:7/span 6;margin:0}
+body.offer .o-shot{border-radius:14px;overflow:hidden;background:var(--navy-2);box-shadow:0 1px 0 rgba(255,255,255,.18),0 40px 80px -32px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+body.offer .o-shot img{display:block;width:100%;height:auto}
+body.offer .o-art figcaption{margin-top:14px;font-size:.875rem;color:var(--on-navy)}
+body.offer .store-rating{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+body.offer .store-rating .g-logo{flex:none;display:block;width:18px;height:18px}
+body.offer .hero-fine .store-rating{display:flex}
+body.offer .rated .store-rating b{color:#fff;font-weight:600}
+body.offer .o-points{padding:clamp(56px,6vw,88px) 0 clamp(40px,5vw,64px)}
+body.offer .o-points h2{max-width:22ch;margin-bottom:36px}
+body.offer .o-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+body.offer .o-list li{padding-top:18px;border-top:1px solid var(--rule)}
+body.offer .o-list h3{font-family:var(--f);font-size:1.125rem;font-weight:600;letter-spacing:-0.005em;margin:0 0 8px}
+body.offer .o-list p{margin:0;color:var(--sub);font-size:1rem;line-height:1.55}
+body.offer .o-price{padding:0 0 clamp(56px,6vw,88px)}
+body.offer .o-price p{margin:0;max-width:70ch;color:var(--sub);font-size:1rem;line-height:1.6}
+body.offer .o-price b{color:var(--ink);font-weight:600}
+@media (max-width:1099px){
+  body.offer .hero-copy,body.offer .o-art{grid-column:1/-1}
+  body.offer .o-art{max-width:680px}
+}
+@media (max-width:859px){
+  body.offer .o-list{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:639px){
+  body.offer .hero{padding:104px 0 56px}
+  body.offer .hero h1{max-width:none}
+}
+</style>
+</head>
+<body class="offer" data-offer-store="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=offer_test&utm_medium=email&utm_campaign=offer_test_a_zillow_comps&utm_content=mobile_share">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/" aria-label="Caza home"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+    <a class="btn btn-sm btn-orange top-cta" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=offer_test&amp;utm_medium=email&amp;utm_campaign=offer_test_a_zillow_comps&amp;utm_content=nav">Add to Chrome</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap g12">
+    <div class="hero-copy">
+      <h1 id="hero-h">Client-ready comps on any Zillow listing in under a minute.</h1>
+      <p class="lede">Caza is a free to start Chrome extension for real estate agents that adds sales comps, rental comps, and a 0 to 100 Demand Score right on the Zillow page you already have open.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=offer_test&amp;utm_medium=email&amp;utm_campaign=offer_test_a_zillow_comps&amp;utm_content=hero_cta">Add to Chrome</a>
+      </div>
+      <p class="hero-fine"><span class="store-rating"><svg class="g-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.8 7.15l7.73 6c4.51-4.18 7.09-10.36 7.09-17.62z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.84 2.31-8.16 2.31-6.26 0-11.57-4.22-13.46-9.91-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>5-star rating</b> on the Google Chrome Web Store.</span></span> Free to start, no Caza account.</p>
+    </div>
+
+    <figure class="o-art">
+      <div class="o-shot">
+          <picture>
+            <img src="/img/v3/hero-zillow-side-774.webp" srcset="/img/v3/hero-zillow-side-774.webp 774w, /img/v3/hero-zillow-side-1548.webp 1548w" sizes="(min-width: 1228px) 560px, (min-width: 1100px) 46vw, min(680px, calc(100vw - 48px))" width="774" height="647" fetchpriority="high" alt="Caza on a Zillow listing at 123 Sample St, listed at $349,000: Demand Score 82 Hot, the Run Your Numbers panel, and the Sales comps list with 4 sold comps showing sold price, $/sqft, distance and sold date. Sample data.">
+          </picture>
+      </div>
+      <figcaption>Demand Score 82. Free on every listing.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="o-points" aria-labelledby="points-h">
+  <div class="wrap">
+    <h2 id="points-h" class="h2">From a Zillow link to a comps report.</h2>
+    <ol class="o-list">
+      <li><h3>Open the listing</h3><p>Open any Zillow listing in Chrome. Caza adds its panel to the page you already have open, with nothing to export.</p></li>
+      <li><h3>See the comps</h3><p>Click Sales comps for nearby sold homes, or Rental comps for nearby asking rents. The closest matches are starred.</p></li>
+      <li><h3>Send the PDF</h3><p>Print or save a client-ready PDF comps report with your name on it, and send it back while the question is fresh.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="o-price" aria-label="Pricing">
+  <div class="wrap">
+    <p>Free to start, no Caza account. Sales comps and rental comps include 3 reports a month each, and the Demand Score is free on every listing. A Caza membership makes comps reports unlimited for <b>$11.99/mo</b> or <b>$99/yr</b>. <a href="/pricing">See pricing</a></p>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap g12">
+    <h2 id="closing-h">Your next comps report is one Zillow listing away.</h2>
+    <div class="closing-side">
+      <p>Free to start. No Caza account. Works in Chrome on desktop.</p>
+      <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=offer_test&amp;utm_medium=email&amp;utm_campaign=offer_test_a_zillow_comps&amp;utm_content=end_cta">Add to Chrome</a>
+      <p class="rated"><span class="store-rating"><svg class="g-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.8 7.15l7.73 6c4.51-4.18 7.09-10.36 7.09-17.62z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.84 2.31-8.16 2.31-6.26 0-11.57-4.22-13.46-9.91-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>5-star rating</b> on the Google Chrome Web Store.</span></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/logo.svg" width="30" height="30" alt="">Caza</a>
+      <p>MLS client reports, Buyer Tours and Zillow comps for agents and brokers. A Chrome extension.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div class="foot-col">
+        <p class="foot-h">Company</p>
+        <a href="/pricing">Pricing</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms of sale</a>
+        <a href="mailto:gus@usecaza.com">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© 2026 Caza. Caza is independent and is not affiliated with or endorsed by Zillow Group, Inc. Screens show sample data.</p>
+  </div>
+</footer>
+
+<script src="/offer-m.js?v=20261227a" defer></script>
+<script src="/ga.js?v=20261104a" defer></script>
+</body>
+</html>
