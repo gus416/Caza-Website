@@ -259,6 +259,179 @@
 @media (max-width:859px){.tile-b .plate-in img{width:320px;max-width:calc(100% - 28px)}}
 @media (max-width:639px){.tile-b .plate-in img{width:286px;max-width:calc(100% - 28px)}}
 @media (max-width:859px){.tile-c .plate-in{height:auto;padding:16px}.tile-c .plate-in picture{display:block}.tile-c .plate-in img{position:static;width:100%;transform:none}}
+/* Homepage cleanup, December 27, 2026. One paper surface with navy bookends, whitespace instead of rules,
+   flat screenshots with one soft shadow, one orange button per view. Homepage only (body.home). */
+body.home{--sec:clamp(64px,7.5vw,112px);--soft:0 1px 2px rgba(13,20,48,.06),0 16px 40px -20px rgba(13,20,48,.30);--soft-dark:0 24px 56px -28px rgba(0,0,0,.75);--uline:rgba(19,26,38,.55)}
+body.home .band.mist,body.home .band.ice{background:var(--paper)}
+body.home .band:not(.navy)+.band:not(.navy){padding-top:0}
+body.home .h2{border-top:0;padding-top:0}
+body.home .h2::before{content:none}
+/* header: the store link is a quiet outline here; the hero keeps the one orange button */
+body.home .top .top-cta{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+body.home .top .top-cta:hover{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+/* quiet links: ink with a soft underline, rust on hover and focus; arrow links stay rust */
+body.home main .band:not(.navy) a:not(.btn):not(.arrow){color:var(--ink);text-decoration-color:var(--uline)}
+body.home main .band:not(.navy) a:not(.btn):not(.arrow):hover,body.home main .band:not(.navy) a:not(.btn):not(.arrow):focus-visible{color:var(--rust);text-decoration-color:currentColor}
+/* small print */
+body.home .sample{font-size:.8125rem;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.4;color:var(--sub);background:none;border:0;border-radius:0;padding:0}
+body.home .demo .sample{color:var(--sub);background:none}
+body.home .note{display:block;font-weight:400;color:var(--sub)}
+body.home .note::before{content:none}
+body.home .navy .note{color:var(--on-navy)}
+body.home .specs{margin-top:16px}
+body.home .specs li{border-top:0;padding:3px 0 3px 18px}
+body.home .specs li::before{top:12px;left:2px;width:5px;height:5px;border-radius:50%;background:var(--lot)}
+body.home .specs-light li::before{background:var(--on-navy)}
+
+/* Hero: no grid texture, no tilt, no overlap. The agent sheet and the client report sit side by side. */
+body.home .hero::after{background-image:none}
+body.home .hero{padding:136px 0 88px}
+body.home .hero-fine{border-top:0;padding-top:0;margin-top:28px}
+body.home .hero .sheet{transform:none;border-radius:8px;box-shadow:var(--soft-dark)}
+body.home .hero .hero-report{border-radius:8px;box-shadow:var(--soft-dark)}
+body.home .hero-art figcaption.bars-note{font-size:.875rem;line-height:1.55;color:var(--on-navy)}
+@media (min-width:1100px){
+  body.home .hero .g12{grid-template-rows:none;align-items:center}
+  body.home .hero-copy{grid-column:1;grid-row:1}
+  body.home .hero .hero-art{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:auto auto auto;grid-template-areas:"t1 t2" "sh rp" "cap cap";column-gap:clamp(24px,2.4vw,40px);align-items:start;height:auto}
+  body.home .hero .art-tag{position:static;display:flex;margin:0 0 14px;padding:0;background:none;border-radius:0;gap:10px;font-size:.875rem;font-weight:500;color:var(--on-navy);justify-self:start}
+  body.home .hero .art-tag i{width:auto;height:auto;background:none;border-radius:0;color:#fff;font-size:.875rem}
+  body.home .hero .art-tag.t1{grid-area:t1}
+  body.home .hero .art-tag.t2{grid-area:t2}
+  body.home .hero .sheet{grid-area:sh;position:relative;top:auto;left:auto;width:auto;max-width:none;margin:0}
+  body.home .hero .hero-report{grid-area:rp;position:relative;top:auto;right:auto;width:100%;max-width:none}
+  body.home .hero-art figcaption.bars-note{grid-area:cap;position:static;max-width:64ch;margin-top:28px}
+}
+@media (max-width:1099px){
+  body.home .hero .hero-art{display:flex;flex-direction:column;height:auto}
+  body.home .hero .hero-report{order:1;position:relative;top:0;width:100%;max-width:560px}
+  body.home .hero .sheet{order:2;position:relative;top:0;left:auto;width:auto;max-width:560px;margin:20px 0 0;padding:10px 12px 12px}
+  body.home .hero-art figcaption.bars-note{order:3;position:static;max-width:56ch;margin-top:16px}
+}
+@media (min-width:860px) and (max-width:1099px){
+  body.home .hero .g12{align-items:center}
+  body.home .hero-copy{position:static}
+}
+@media (max-width:859px){
+  body.home .hero{padding:104px 0 64px}
+  body.home .hero-art{margin-top:48px}
+}
+
+/* MLS steps: small numerals, no rules, screenshots without a border */
+body.home .steps-head{margin-bottom:56px}
+body.home .mls-steps{column-gap:clamp(24px,3vw,40px)}
+body.home .mls-steps li{border-top:0;padding-top:0}
+body.home .mls-steps .n{font-family:var(--f);font-size:.875rem;font-weight:600;color:var(--sub);margin-bottom:10px}
+body.home .mls-steps .frame{padding-top:28px}
+body.home .mls-steps .frame div{border:0;box-shadow:var(--soft)}
+
+/* CMA: the value range sits under the copy instead of over the table */
+body.home .cma-a{align-items:start}
+body.home .cma-media{padding-bottom:0;margin-top:0}
+body.home .cma-media .table,body.home .stats-media .shot,body.home .renters-right img,body.home .demo video{box-shadow:var(--soft)}
+body.home .cma-copy .range{position:static;width:auto;max-width:380px;margin-top:36px;box-shadow:var(--soft)}
+body.home .cma-b{margin-top:clamp(80px,9vw,128px)}
+body.home .stats-head .note{margin-top:14px}
+
+/* Client links (the one mid-page navy band) */
+body.home .links-copy .note{margin-top:20px}
+body.home .phone{box-shadow:0 0 0 1px rgba(255,255,255,.16),var(--soft-dark)}
+
+/* On Zillow: the listing composite leads the section on its own navy plate, then four calm rows */
+body.home .z-head{margin-bottom:clamp(80px,9vw,128px);row-gap:0}
+body.home .z-lead{grid-column:1/-1;margin-top:48px;display:flex;flex-direction:column}
+body.home .z-lead .art-tag{order:2;position:static;display:flex;margin:14px 0 0;padding:0;background:none;border-radius:0;gap:10px;font-size:.875rem;font-weight:500;color:var(--sub)}
+body.home .z-lead .art-tag i{width:auto;height:auto;background:none;border-radius:0;color:inherit;font-weight:inherit;font-size:inherit}
+body.home .z-lead .hero-zillow{margin:0;background:var(--navy);border-radius:14px;padding:24px;box-shadow:var(--soft)}
+@media (min-width:1100px){
+  body.home .z-head{align-items:center}
+  body.home .z-head .h2{grid-column:1/span 5;grid-row:1;align-self:end;max-width:14ch}
+  body.home .z-head .lede{grid-column:1/span 4;grid-row:2;align-self:start;margin-top:20px}
+  body.home .z-lead{grid-column:6/span 7;grid-row:1/span 2;margin-top:0}
+}
+@media (max-width:1099px){
+  body.home .z-head .h2,body.home .z-head .lede{grid-column:1/-1}
+  body.home .z-head .lede{margin-top:16px}
+  body.home .z-lead .hero-zillow{max-width:388px}
+}
+@media (max-width:639px){
+  body.home .z-lead .hero-zillow{padding:12px;border-radius:12px;max-width:364px;margin:0 auto}
+  body.home .z-lead .art-tag{justify-content:center}
+  body.home .z-head{margin-bottom:48px}
+}
+
+body.home .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(72px,8vw,112px);margin:0;padding:0;overflow:visible}
+body.home .tile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,96px);align-items:center;grid-column:auto;grid-row:auto;flex:none}
+body.home .tile:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+body.home .tile:nth-child(even) .tile-copy{order:2}
+body.home .tile h3{font-family:var(--serif);font-weight:500;font-size:1.625rem;line-height:1.2;margin-bottom:12px;text-wrap:balance}
+body.home .tile .specs{margin-top:16px}
+body.home .tile .comps-by-hand{margin-top:16px}
+body.home .tile .plate{margin:0;padding:0}
+body.home .tile .plate-in{background:none;height:auto;overflow:visible;border-radius:0;padding:0}
+body.home .tile .plate-in img{position:static;left:auto;right:auto;top:auto;transform:none;margin:0 auto}
+body.home .tile-a .plate-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+body.home .tile-a .plate-in img.drawer{position:static;width:100%;max-width:400px;border-radius:10px;box-shadow:var(--soft)}
+body.home .tile-a .plate-in .mapl{position:static;width:100%;margin-top:48px}
+body.home .tile-a .plate-in .mapl img{border-radius:10px;box-shadow:var(--soft)}
+body.home .tile-c .plate-in img{width:100%;border-radius:10px;box-shadow:var(--soft)}
+body.home .tile-d .plate-in img{width:100%;max-width:400px;border-radius:10px;box-shadow:var(--soft)}
+@media (min-width:900px){
+  body.home .tile-b .plate-in img,body.home .tile-d .plate-in img{margin:0}
+}
+@media (max-width:899px){
+  body.home .tile,body.home .tile:nth-child(even){grid-template-columns:minmax(0,1fr);row-gap:32px}
+  body.home .tile:nth-child(even) .tile-copy{order:0}
+  body.home .tile-copy{max-width:62ch}
+}
+@media (max-width:859px){
+  body.home .tile .plate-in{height:auto;padding:0}
+  body.home .tile-c .plate-in img,body.home .tile-d .plate-in img{position:static;width:100%;left:auto;top:auto}
+  body.home .tile-c .plate-in img{max-width:520px}
+  body.home .tile-d .plate-in img{max-width:400px}
+}
+@media (max-width:639px){
+  body.home .tile-a .plate-in{grid-template-columns:minmax(0,1fr)}
+  body.home .tile-a .plate-in img.drawer{width:100%;left:auto;top:auto}
+  body.home .tile h3{font-size:1.4375rem}
+}
+body.home .watch{border-bottom:0;padding-bottom:0;margin:clamp(96px,10vw,144px) 0 0}
+body.home .watch .demo{margin:0}
+body.home .how{border:0;padding:0;margin-top:clamp(72px,8vw,112px)}
+body.home .how h3{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+body.home .how li::before{color:var(--sub)}
+
+/* Renters, who, sources, guides, FAQ: no rules, no uppercase labels */
+body.home .renters-right ul{border-top:0;margin-top:20px}
+body.home .renters-right li a{text-decoration:underline;text-decoration-color:var(--uline);padding:10px 0}
+body.home .renters-right li a:hover{text-decoration-color:currentColor}
+body.home .who-head{margin-bottom:28px}
+body.home .who-table th,body.home .who-table td{border-bottom-color:var(--rule-soft);padding-top:22px;padding-bottom:22px}
+body.home .who-table thead th{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500;padding-top:0;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+body.home .trust{row-gap:56px}
+body.home .trust>div{border-top:0;padding-top:0}
+body.home .lists{margin-top:40px}
+body.home .lists h3{text-transform:none;letter-spacing:0;font-size:1.0625rem;color:var(--ink);border-bottom:0;padding-bottom:6px}
+body.home .rlist li{border-bottom:0}
+body.home .rlist a{padding:11px 0}
+body.home .rlist a::after{color:var(--lot)}
+body.home .rlist a:hover::after,body.home .rlist a:focus-visible::after{color:var(--rust)}
+body.home .faq{border-top:1px solid var(--rule-soft)}
+body.home .faq details{border-bottom-color:var(--rule-soft)}
+@media (max-width:639px){
+  body.home{--sec:56px}
+  body.home .tiles{gap:56px}
+  body.home .cma-b{margin-top:56px}
+  body.home .watch{margin-top:64px}
+  body.home .who-head{margin-bottom:8px}
+  body.home .who-table th,body.home .who-table td{padding-top:0;padding-bottom:0}
+  body.home .who-table tr{border-bottom-color:var(--rule-soft);padding:16px 0}
+}
+/* Rating line: Google G logo with the 5-star rating, December 27, 2026. */
+body.home .store-rating{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+body.home .store-rating .g-logo{flex:none;display:block;width:18px;height:18px}
+body.home .rated .store-rating b{color:#fff;font-weight:600}
+body.home .hero-fine .store-rating{display:flex}
 </style>
 </head>
 <body class="home">
@@ -302,7 +475,7 @@
         <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=home&amp;utm_content=hero">Add to Chrome</a>
         <a class="link link-light arrow" href="#mls-reports">See how it works</a>
       </div>
-      <p class="hero-fine"><b>Rated 5.0 from 6 ratings</b> on the Chrome Web Store. Free to start, no Caza account.</p>
+      <p class="hero-fine"><span class="store-rating"><svg class="g-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.8 7.15l7.73 6c4.51-4.18 7.09-10.36 7.09-17.62z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.84 2.31-8.16 2.31-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>5-star rating</b> on the Google Chrome Web Store.</span></span> Free to start, no Caza account.</p>
     </div>
 
     <figure class="hero-art" id="plat">
@@ -349,13 +522,6 @@
           <img src="/img/v3/hero-report-1280.webp" srcset="/img/v3/hero-report-640.webp 640w, /img/v3/hero-report-1280.webp 1280w" sizes="(min-width: 1100px) 470px, 40vw" width="1280" height="1010" fetchpriority="high" alt="A Client-Ready MLS report made with Caza: Harbor Point Realty logo, agent Maya Castillo, Santa Ana 92707 with 10 listings, agent notes, a median price of $1,725,000, a median of $421.18 per square foot and a street map of the comps. Sample data.">
         </picture>
       </div>
-      <p class="art-tag t3" aria-hidden="true"><i>3</i>On a Zillow listing</p>
-      <div class="hero-zillow">
-        <picture>
-          <source media="(min-width: 1100px)" srcset="/img/v3/hero-zillow-side-774.webp 774w, /img/v3/hero-zillow-side-1548.webp 1548w" sizes="(min-width: 1400px) min(calc(100vw - 840px), 774px), 774px" width="774" height="647">
-          <img class="zl-panel" src="/img/v3/hero-zillow-stack-340.webp" srcset="/img/v3/hero-zillow-stack-340.webp 340w, /img/v3/hero-zillow-stack-680.webp 680w, /img/v3/hero-zillow-stack-1020.webp 1020w" sizes="(min-width: 860px) calc(50vw - 36px), (min-width: 600px) 560px, 100vw" width="340" height="1131" fetchpriority="low" decoding="async" alt="Caza on a Zillow listing at 123 Sample St, listed at $349,000: Demand Score 82 Hot, the Run Your Numbers panel with rent estimate $2,800 a month, monthly cash flow +$430, cap rate 6.2%, cash-on-cash 2.8% and DSCR 1.34x, and the Sales comps list with 4 sold comps showing sold price, $/sqft, distance and sold date. Sample data.">
-        </picture>
-      </div>
       <figcaption class="bars-note"><b>Orange bars</b> mark what Client-Ready mode takes out: private remarks, showing instructions, lockbox and compensation. On Zillow, Caza adds the Demand Score, comps and investor numbers to the listing. Sample data.</figcaption>
     </figure>
   </div>
@@ -400,6 +566,10 @@
             <img src="/img/v3/cma-table-860.webp" srcset="/img/v3/cma-table-430.webp 430w, /img/v3/cma-table-860.webp 860w" sizes="(min-width: 1180px) 678px, (min-width: 860px) 760px, 100vw" width="860" height="505" loading="lazy" alt="Caza's CMA comps table: the subject, 421 W Stevens Ave, estimated at $1,815,000, then comps with sale price, a typed adjustment (+25,000 on 2516 S Rosewood Ave), adjusted price, adjusted price per square foot and units. Sample data.">
           </picture>
         </div>
+      </div>
+      <div class="cma-copy">
+        <h2 id="cma-h" class="h2">Pick a subject. Get a value range from the comps.</h2>
+        <p class="body">The CMA view suggests a low, mid and high value. Type your own adjustments and switch comps in or out, and the range follows.</p>
         <div class="range" role="img" aria-label="Suggested value range from the comps: low $1,540,000, midpoint $1,815,000, high $2,015,000, from 9 comps with 2 adjusted. Sample data.">
           <p class="range-k">Opinion of value</p>
           <p class="range-t">Suggested value range</p>
@@ -408,10 +578,6 @@
           <div class="range-figs"><div><span>Low</span><b>$1,540,000</b></div><div class="hi"><span>High</span><b>$2,015,000</b></div></div>
           <p class="range-foot"><span>From 9 comps, 2 adjusted</span><span class="sample">Sample data</span></p>
         </div>
-      </div>
-      <div class="cma-copy">
-        <h2 id="cma-h" class="h2">Pick a subject. Get a value range from the comps.</h2>
-        <p class="body">The CMA view suggests a low, mid and high value. Type your own adjustments and switch comps in or out, and the range follows.</p>
       </div>
     </div>
     <div class="cma-b">
@@ -482,6 +648,84 @@
     <div class="g12 z-head">
       <h2 id="features-h" class="h2">On Zillow, the numbers appear on the listing.</h2>
       <p class="lede">Open any listing and Caza adds four things to the page you are already on.</p>
+      <div class="z-lead">
+        <p class="art-tag t3" aria-hidden="true"><i>3</i>On a Zillow listing</p>
+        <div class="hero-zillow">
+          <picture>
+            <source media="(min-width: 1100px)" srcset="/img/v3/hero-zillow-side-774.webp 774w, /img/v3/hero-zillow-side-1548.webp 1548w" sizes="(min-width: 1400px) min(calc(100vw - 840px), 774px), 774px" width="774" height="647">
+            <img class="zl-panel" src="/img/v3/hero-zillow-stack-340.webp" srcset="/img/v3/hero-zillow-stack-340.webp 340w, /img/v3/hero-zillow-stack-680.webp 680w, /img/v3/hero-zillow-stack-1020.webp 1020w" sizes="(min-width: 860px) calc(50vw - 36px), (min-width: 600px) 560px, 100vw" width="340" height="1131" fetchpriority="low" decoding="async" alt="Caza on a Zillow listing at 123 Sample St, listed at $349,000: Demand Score 82 Hot, the Run Your Numbers panel with rent estimate $2,800 a month, monthly cash flow +$430, cap rate 6.2%, cash-on-cash 2.8% and DSCR 1.34x, and the Sales comps list with 4 sold comps showing sold price, $/sqft, distance and sold date. Sample data.">
+          </picture>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles" role="region" aria-label="Caza on Zillow: four features">
+      <article class="tile tile-a" aria-labelledby="comps-h">
+        <div class="tile-copy">
+          <h3 id="comps-h">Sales comps with your name on the report</h3>
+          <p class="body">Caza reads Zillow&rsquo;s own Recently Sold search around the home, stars the closest matches and prints a PDF with your name, brokerage and phone.</p>
+          <ul class="specs">
+            <li>Widen to a mile or add older sales in one click</li>
+            <li>Show all properties on map opens the subject and every comp on one map</li>
+          </ul>
+          <p class="fine comps-by-hand">Not an appraisal. Doing it by hand? See <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>, or use <a href="/guides/zillow-rental-comps-estimate-rent">rental comps</a> to estimate rent.</p>
+        </div>
+        <div class="plate"><div class="plate-in">
+          <img class="drawer" src="/img/v3/sales-drawer-800.webp" srcset="/img/v3/sales-drawer-400.webp 400w, /img/v3/sales-drawer-800.webp 800w" sizes="400px" width="800" height="836" loading="lazy" alt="Caza's Sales comps drawer for 418 Maple Ave, listed at $595,000: 8 comps, median $592,000 and $363 per square foot, Widen to 1 mi and Older sales buttons, and the subject pinned above starred comps. Sample data.">
+          <a class="mapl" href="/img/map-comps-pins.webp?v=20261110a" aria-label="Open the comps map full size"><img src="/img/map-comps-pins.webp?v=20261110a" width="1060" height="823" loading="lazy" alt="The same comps on a map: numbered pins 1 to 8 and the subject marker. Sample data."></a>
+        </div></div>
+      </article>
+
+      <article class="tile tile-b" aria-labelledby="score-h">
+        <div class="tile-copy">
+          <h3 id="score-h">A Demand Score from 0 to 100</h3>
+          <p class="body">Built from saves, page views and <a href="/guides/zillow-days-on-market-meaning">days on market</a>. Hover a score for the breakdown, then sort the search by it.</p>
+          <ul class="specs">
+            <li>Price cuts and back-on-market listings flagged</li>
+            <li>Sort by score, saves, views, days on market or price drops</li>
+          </ul>
+        </div>
+        <div class="plate"><div class="plate-in">
+          <img src="/img/v3/score-card-v2167-800.webp" srcset="/img/v3/score-card-v2167-400.webp 380w, /img/v3/score-card-v2167-800.webp 760w, /img/v3/score-card-v2167-1200.webp 1140w" sizes="(max-width: 639px) 286px, (max-width: 859px) 320px, 326px" width="760" height="740" loading="lazy" alt="Caza 2.16.7 hover card on a Zillow search result: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, Zestimate $2.01M, saves pace 12.2 a day, the listing agent and phone, a note on what the Demand Score blends, and View Sales Comps and Property report buttons. Sample data.">
+        </div></div>
+      </article>
+
+      <article class="tile tile-c" aria-labelledby="inv-h">
+        <div class="tile-copy">
+          <h3 id="inv-h">Run Your Numbers: investor numbers with every input labeled</h3>
+          <p class="body">Cap rate and monthly cash flow on homes; price per unit, GRM and cap rate on multifamily. Every figure says where it came from.</p>
+          <ul class="specs">
+            <li>Debt coverage and cash-on-cash return</li>
+            <li>Your down payment, rate and term, saved as defaults</li>
+          </ul>
+        </div>
+        <div class="plate"><div class="plate-in">
+          <picture>
+            <source media="(max-width: 859px)" srcset="/img/v3/investor-v2167-m-502.webp 502w, /img/v3/investor-v2167-m-718.webp 718w" sizes="calc(100vw - 72px)" width="502" height="704">
+            <img src="/img/v3/investor-v2167-1488.webp" srcset="/img/v3/investor-v2167-744.webp 744w, /img/v3/investor-v2167-1488.webp 1488w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 60vw, 660px" width="1488" height="718" loading="lazy" alt="Caza's Run Your Numbers on a $1,999,000 listing: the 90 Hot Demand Score chip, Sales comps, Run Your Numbers, Rental comps and Property report buttons, rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years, and tiles for monthly cash flow minus $7,870, cap rate 1.9%, cash-on-cash minus 16.9% and DSCR 0.27x, each tagged with its source, plus $987 per square foot. Sample data.">
+          </picture>
+        </div></div>
+      </article>
+
+      <article class="tile tile-d" aria-labelledby="rents-h">
+        <div class="tile-copy">
+          <h3 id="rents-h">Asking rents with every comp shown</h3>
+          <p class="body">From a for-sale listing or a rental, Caza pulls similar active rentals nearby and shows the typical range. These are asking rents, not signed leases.</p>
+          <ul class="specs">
+            <li>Starts within 1 mi; switch between 0.5, 1, 2 and 3 mi</li>
+            <li>Send the median, or one comp, to the investor numbers</li>
+          </ul>
+        </div>
+        <div class="plate"><div class="plate-in">
+          <div class="side" aria-hidden="true">
+            <p class="side-fig"><span>Typical range</span><b>$2,380 to $2,490</b></p>
+            <p class="side-fig"><span>Median asking rent</span><b>$2,418 a month</b></p>
+            <p class="side-fig"><span>Comps shown</span><b>10 of 10</b></p>
+            <p><span class="sample">Sample data</span></p>
+          </div>
+          <img src="/img/v3/rental-drawer-800.webp" srcset="/img/v3/rental-drawer-400.webp 400w, /img/v3/rental-drawer-800.webp 800w" sizes="400px" width="800" height="722" loading="lazy" alt="Caza's Rental comps drawer for 27 Orchard Rd: asking rents for active listings, not signed leases; 3 bed median $2,418 of 10 with a Use this rent button, and a typical range of $2,380 to $2,490. Sample data.">
+        </div></div>
+      </article>
     </div>
 
     <section class="g12 watch" id="watch" aria-labelledby="watch-h">
@@ -529,67 +773,6 @@
         <p class="fine">Four more short demos sit on the <a href="/examples">examples page</a>: the Demand Score, comps on a map, a duplex check and the renter view.</p>
       </div>
     </section>
-
-    <div class="tiles" role="region" aria-label="Caza on Zillow: four features" tabindex="0">
-      <article class="tile tile-a" aria-labelledby="comps-h">
-        <h3 id="comps-h">Sales comps with your name on the report</h3>
-        <p class="body">Caza reads Zillow&rsquo;s own Recently Sold search around the home, stars the closest matches and prints a PDF with your name, brokerage and phone.</p>
-        <ul class="specs">
-          <li>Widen to a mile or add older sales in one click</li>
-          <li>Show all properties on map opens the subject and every comp on one map</li>
-        </ul>
-        <p class="fine comps-by-hand">Not an appraisal. Doing it by hand? See <a href="/guides/how-to-pull-comps-on-zillow">how to pull comps on Zillow</a>, or use <a href="/guides/zillow-rental-comps-estimate-rent">rental comps</a> to estimate rent.</p>
-        <div class="plate"><div class="plate-in">
-          <img class="drawer" src="/img/v3/sales-drawer-800.webp" srcset="/img/v3/sales-drawer-400.webp 400w, /img/v3/sales-drawer-800.webp 800w" sizes="400px" width="800" height="836" loading="lazy" alt="Caza's Sales comps drawer for 418 Maple Ave, listed at $595,000: 8 comps, median $592,000 and $363 per square foot, Widen to 1 mi and Older sales buttons, and the subject pinned above starred comps. Sample data.">
-          <a class="mapl" href="/img/map-comps-pins.webp?v=20261110a" aria-label="Open the comps map full size"><img src="/img/map-comps-pins.webp?v=20261110a" width="1060" height="823" loading="lazy" alt="The same comps on a map: numbered pins 1 to 8 and the subject marker. Sample data."></a>
-        </div></div>
-      </article>
-
-      <article class="tile tile-b" aria-labelledby="score-h">
-        <h3 id="score-h">A Demand Score from 0 to 100</h3>
-        <p class="body">Built from saves, page views and <a href="/guides/zillow-days-on-market-meaning">days on market</a>. Hover a score for the breakdown, then sort the search by it.</p>
-        <ul class="specs">
-          <li>Price cuts and back-on-market listings flagged</li>
-          <li>Sort by score, saves, views, days on market or price drops</li>
-        </ul>
-        <div class="plate"><div class="plate-in">
-          <img src="/img/v3/score-card-v2167-800.webp" srcset="/img/v3/score-card-v2167-400.webp 380w, /img/v3/score-card-v2167-800.webp 760w, /img/v3/score-card-v2167-1200.webp 1140w" sizes="(max-width: 639px) 286px, (max-width: 859px) 320px, 326px" width="760" height="740" loading="lazy" alt="Caza 2.16.7 hover card on a Zillow search result: Hot, Demand Score 90, 365 saves, 3,659 views, 30 days on market, $987 per square foot, built 1968, Zestimate $2.01M, saves pace 12.2 a day, the listing agent and phone, a note on what the Demand Score blends, and View Sales Comps and Property report buttons. Sample data.">
-        </div></div>
-      </article>
-
-      <article class="tile tile-c" aria-labelledby="inv-h">
-        <h3 id="inv-h">Run Your Numbers: investor numbers with every input labeled</h3>
-        <p class="body">Cap rate and monthly cash flow on homes; price per unit, GRM and cap rate on multifamily. Every figure says where it came from.</p>
-        <ul class="specs">
-          <li>Debt coverage and cash-on-cash return</li>
-          <li>Your down payment, rate and term, saved as defaults</li>
-        </ul>
-        <div class="plate"><div class="plate-in">
-          <picture>
-            <source media="(max-width: 859px)" srcset="/img/v3/investor-v2167-m-502.webp 502w, /img/v3/investor-v2167-m-718.webp 718w" sizes="calc(100vw - 72px)" width="502" height="704">
-            <img src="/img/v3/investor-v2167-1488.webp" srcset="/img/v3/investor-v2167-744.webp 744w, /img/v3/investor-v2167-1488.webp 1488w" sizes="(min-width: 1100px) 600px, (min-width: 860px) 60vw, 660px" width="1488" height="718" loading="lazy" alt="Caza's Run Your Numbers on a $1,999,000 listing: the 90 Hot Demand Score chip, Sales comps, Run Your Numbers, Rental comps and Property report buttons, rent $6,562 a month from the Rent Zestimate, 25% down, 7.75% assumed, 30 years, and tiles for monthly cash flow minus $7,870, cap rate 1.9%, cash-on-cash minus 16.9% and DSCR 0.27x, each tagged with its source, plus $987 per square foot. Sample data.">
-          </picture>
-        </div></div>
-      </article>
-
-      <article class="tile tile-d" aria-labelledby="rents-h">
-        <h3 id="rents-h">Asking rents with every comp shown</h3>
-        <p class="body">From a for-sale listing or a rental, Caza pulls similar active rentals nearby and shows the typical range. These are asking rents, not signed leases.</p>
-        <ul class="specs">
-          <li>Starts within 1 mi; switch between 0.5, 1, 2 and 3 mi</li>
-          <li>Send the median, or one comp, to the investor numbers</li>
-        </ul>
-        <div class="plate"><div class="plate-in">
-          <div class="side" aria-hidden="true">
-            <p class="side-fig"><span>Typical range</span><b>$2,380 to $2,490</b></p>
-            <p class="side-fig"><span>Median asking rent</span><b>$2,418 a month</b></p>
-            <p class="side-fig"><span>Comps shown</span><b>10 of 10</b></p>
-            <p><span class="sample">Sample data</span></p>
-          </div>
-          <img src="/img/v3/rental-drawer-800.webp" srcset="/img/v3/rental-drawer-400.webp 400w, /img/v3/rental-drawer-800.webp 800w" sizes="400px" width="800" height="722" loading="lazy" alt="Caza's Rental comps drawer for 27 Orchard Rd: asking rents for active listings, not signed leases; 3 bed median $2,418 of 10 with a Use this rent button, and a typical range of $2,380 to $2,490. Sample data.">
-        </div></div>
-      </article>
-    </div>
 
     <section class="how" id="how" aria-labelledby="how-h">
       <h3 id="how-h">How it works</h3>
@@ -765,7 +948,7 @@
     <div class="closing-side">
       <p>Free to start. No Caza account. Works in Chrome on desktop.</p>
       <a class="btn btn-lg btn-orange" href="https://chromewebstore.google.com/detail/oojoopmelbnbddhjmemdggbkeflhjnpk?utm_source=usecaza.com&amp;utm_medium=website&amp;utm_campaign=home&amp;utm_content=end">Add to Chrome</a>
-      <p class="rated">Rated 5.0 from 6 ratings on the Chrome Web Store.</p>
+      <p class="rated"><span class="store-rating"><svg class="g-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.8 7.15l7.73 6c4.51-4.18 7.09-10.36 7.09-17.62z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.84 2.31-8.16 2.31-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><b>5-star rating</b> on the Google Chrome Web Store.</span></span></p>
     </div>
   </div>
 </section>
