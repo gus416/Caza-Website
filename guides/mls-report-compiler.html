@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MLS CMA report from your MLS export: Report Compiler | Caza</title>
-<meta name="description" content="Turn an MLS PDF, CSV or TSV export into a branded CMA and client report with a comps map, value range and Market Stats, then share a PDF or client link.">
+<title>MLS CMA Report Compiler: Turn an Export Into a CMA</title>
+<meta name="description" content="Turn an MLS PDF or CSV export into a CMA with Caza. Check and adjust comps, then save a branded client report or share a client link.">
 <link rel="canonical" href="https://usecaza.com/guides/mls-report-compiler">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/guides/mls-report-compiler">
-<meta property="og:title" content="MLS CMA report from your MLS export: Report Compiler">
-<meta property="og:description" content="Turn an MLS PDF, CSV or TSV export into a branded CMA and client report with a comps map, value range and Market Stats, then share a PDF or client link.">
+<meta property="og:title" content="MLS CMA Report Compiler: Turn an Export Into a CMA">
+<meta property="og:description" content="Turn an MLS PDF or CSV export into a CMA with Caza. Check and adjust comps, then save a branded client report or share a client link.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="MLS CMA report from your MLS export: Report Compiler">
-<meta name="twitter:description" content="Turn an MLS PDF, CSV or TSV export into a branded CMA and client report with a comps map, value range and Market Stats, then share a PDF or client link.">
+<meta name="twitter:title" content="MLS CMA Report Compiler: Turn an Export Into a CMA">
+<meta name="twitter:description" content="Turn an MLS PDF or CSV export into a CMA with Caza. Check and adjust comps, then save a branded client report or share a client link.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
@@ -115,13 +115,13 @@ a.fn.fn-next sup::before{content:", "}
     "url": "https://usecaza.com/blog"
    },
    "datePublished": "2026-12-22",
-   "dateModified": "2026-12-25",
+   "dateModified": "2026-12-29",
    "@id": "https://usecaza.com/guides/mls-report-compiler#article",
    "url": "https://usecaza.com/guides/mls-report-compiler",
    "mainEntityOfPage": "https://usecaza.com/guides/mls-report-compiler",
-   "headline": "MLS Report Compiler: turn an MLS export into a CMA and client report",
-   "description": "Turn an MLS PDF, CSV or TSV export into a branded CMA and client report with a comps map, value range and Market Stats, then share a PDF or client link.",
-   "wordCount": 888,
+   "headline": "MLS CMA Report Compiler: Turn an Export Into a CMA",
+   "description": "Turn an MLS PDF or CSV export into a CMA with Caza. Check and adjust comps, then save a branded client report or share a client link.",
+   "wordCount": 2400,
    "articleSection": "For agents and brokers",
    "keywords": "MLS CMA report, CMA from MLS export, MLS Report Compiler, MLS comps report, Market Stats, branded real estate report, shareable client report link, Buyer Tour, Caza 2.16.0"
   },
@@ -133,37 +133,58 @@ a.fn.fn-next sup::before{content:", "}
     {
      "@type": "HowToStep",
      "position": 1,
-     "name": "Export from your MLS",
-     "text": "Export your comps from the MLS as a PDF, CSV or TSV file.",
+     "name": "Export your comps from the MLS",
+     "text": "Run your comp search in the MLS and export the results as a PDF, CSV or TSV file. If your MLS exports Excel, save it as CSV first.",
      "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
     },
     {
      "@type": "HowToStep",
      "position": 2,
      "name": "Compile the export in Caza",
-     "text": "Open Compile MLS Report in the Caza popup and drop the file in.",
+     "text": "Click the Caza icon in Chrome, click Compile MLS Report, and drop the file in or click Choose files.",
      "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
     },
     {
      "@type": "HowToStep",
      "position": 3,
-     "name": "Check the listings and pick the subject",
-     "text": "Check the listings against your export and pick the subject.",
+     "name": "Check the listings and keep Client-Ready on",
+     "text": "Check the listings against your export, locate any address without a map pin, keep Client-Ready switched on and open Redactions to see what was removed.",
      "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
     },
     {
      "@type": "HowToStep",
      "position": 4,
-     "name": "Open the CMA view and adjust",
-     "text": "Open the CMA view for the low, mid and high value, then type your adjustments and switch comps in or out. Not an appraisal.",
+     "name": "Pick the subject and choose your comps",
+     "text": "Pick the subject in the compiled report, then switch comps in or out of the CMA view so only true comparables count.",
      "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
     },
     {
      "@type": "HowToStep",
      "position": 5,
-     "name": "Save a PDF or share a client link",
-     "text": "Save the report as a PDF, or publish a shareable client link with a membership.",
+     "name": "Type your adjustments",
+     "text": "Type an adjustment on any comp that differs from the subject, and Caza shows its adjusted price. Not an appraisal.",
      "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Read the low, mid and high value",
+     "text": "Read the low, mid and high value in the CMA view. It follows the comps you keep and the adjustments you type, so review both before you quote a value. Not an appraisal.",
+     "url": "https://usecaza.com/guides/mls-report-compiler#make-a-cma"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 7,
+     "name": "Set branding, save a PDF or share a client link",
+     "text": "With a membership, set branding in Brand Studio. Click Export PDF to save the report, or click Share to publish a client link that expires after 30 days by default, or 7 or 90.",
+     "url": "https://usecaza.com/guides/mls-report-compiler#tutorial"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 8,
+     "name": "Track opens, ratings and notes in Shared links",
+     "text": "Open Shared links to see opens, client Favorite, Maybe and Pass choices, and client notes.",
+     "url": "https://usecaza.com/guides/mls-report-compiler#tutorial"
     }
    ]
   },
@@ -185,7 +206,7 @@ a.fn.fn-next sup::before{content:", "}
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "MLS Report Compiler: turn an MLS export into a CMA and client report",
+     "name": "MLS CMA Report Compiler: Turn an Export Into a CMA",
      "item": "https://usecaza.com/guides/mls-report-compiler"
     }
    ]
@@ -248,6 +269,62 @@ a.fn.fn-next sup::before{content:", "}
       "@type": "Answer",
       "text": "Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding, and shareable client links."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Caza version do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The MLS Report Compiler comes with Caza 2.16.0. The CMA view and Market Stats were added in 2.16.3. If you do not see Compile MLS Report, update Caza from the Chrome Web Store or wait for Chrome to update it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Caza get the low, mid and high value?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From the comps you keep and the adjustments you type for the subject you pick. Change either and the range follows. Not an appraisal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a CMA the same as an appraisal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A CMA is an agent's pricing opinion based on comparable listings. The value range in Caza is a starting point for that conversation. Not an appraisal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a membership to make a CMA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The CMA view and Market Stats work without one, with unlimited CSV and TSV compiles, 2 MLS PDFs a month and a PDF with your name and phone. A membership is $11.99/mo or $99/yr."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my client need an account to open a share link?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens in the browser on a phone or computer with no login, until it expires or you revoke it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a share link last?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "30 days by default, or 7 or 90 days if you choose. You can revoke a link earlier from Shared links."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are there no Favorite, Maybe or Pass buttons on some listings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In Buyer Tour Mode, only Active and Coming Soon listings are tour stops with feedback buttons. Closed and Pending comps are there for reference."
+     }
     }
    ]
   }
@@ -288,17 +365,28 @@ a.fn.fn-next sup::before{content:", "}
 <main id="main">
   <div class="page-band"><div class="wrap page-head">
     <p class="kicker"><a href="/blog">Guides</a> · For agents and brokers</p>
-    <h1>MLS Report Compiler: turn an MLS export into a CMA and client report</h1>
-    <p class="lede">Turn an MLS export into a branded client report with the comps on a map, then send it as a PDF or a share link your buyer can rate.</p>
+    <h1>MLS CMA Report Compiler: Turn an Export Into a CMA</h1>
+    <p class="lede">Turn an MLS export into a CMA and branded client report, then send it as a PDF or a share link your buyer can rate.</p>
   </div></div>
 
   <div class="wrap">
     <article class="post post-page">
-      <div class="post-meta"><span class="tag">For agents and brokers</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span id="read-time">4 min read</span><span>Last updated <time datetime="2026-12-25">December 25, 2026</time></span></div>
+      <div class="post-meta"><span class="tag">For agents and brokers</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span id="read-time">12 min read</span><span>Last updated <time datetime="2026-12-29">December 29, 2026</time></span></div>
 
 <p><strong>Short answer:</strong> Caza&rsquo;s MLS Report Compiler turns an MLS export into a CMA and client report. Drop in your MLS PDF, CSV or TSV export and you get a branded report with a comps map, a CMA view with a low, mid and high value (not an appraisal), and Market Stats. Save a PDF or, with a membership, share a client link.</p>
 
 <p>Most agents still build client comps by copying listings out of the MLS into a document, cleaning up the fields a client shouldn&rsquo;t see, and adding a logo by hand. The compiler does that middle part for you, starting from the export you already know how to make.</p>
+
+<div class="toc">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#what">What the MLS Report Compiler does</a></li>
+    <li><a href="#make-a-cma">How to make a CMA from an MLS export</a></li>
+    <li><a href="#tutorial">Tutorial: from MLS export to client report</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</div>
 
 <h2 id="what">What the MLS Report Compiler does</h2>
 <ul>
@@ -306,42 +394,124 @@ a.fn.fn-next sup::before{content:", "}
   <li><strong>Reads your MLS export.</strong> MLS PDFs, including scanned or image-only PDFs such as some CRMLS Matrix printouts, plus CSV and TSV exports. There is no board setup or IDX feed, so it works with any MLS that lets you export.</li>
   <li><strong>Builds the report.</strong> It pulls the listing details, takes the main photo for each listing from an MLS PDF, and puts every comp on an interactive street map.</li>
   <li><strong>Keeps agent-only details out of client copies.</strong> Client-Ready mode strips private remarks, lockbox and showing instructions, compensation and listing agent contact details before you make a client PDF or share link. &ldquo;Listing courtesy of&rdquo; stays on Active and Pending listings and is left off Closed, Sold and Leased comps.</li>
+  <li><strong>Adds a CMA view and Market Stats.</strong> Pick a subject and the CMA view suggests a low, mid and high value from the comps. Market Stats shows median price, price per square foot, days on market and list to sale. Both views work with or without a membership. Not an appraisal.</li>
 </ul>
 <figure class="tut-shot ">
   <img src="/img/mls/mls-agent-notes.webp" width="1600" height="1000" loading="lazy" alt="A compiled MLS report in the Caza compiler with summary figures, the optional Agent Notes box, and the comps map. Sample data.">
   <figcaption>A compiled report in the compiler, with sample data.</figcaption>
 </figure>
+<p>The MLS Report Compiler comes with Caza 2.16.0. The CMA view and Market Stats were added in 2.16.3. If you don&rsquo;t see <strong>Compile MLS Report</strong>, update Caza from the Chrome Web Store or wait for Chrome to update it.</p>
 
-<h2 id="cma">CMA and Market Stats from the same export</h2>
-<p>Pick a subject in the compiled report and the CMA view suggests a low, mid and high value from the comps. Type your own adjustments and switch comps in or out, and the range follows.</p>
-<p>Market Stats works from the same export: median price, price per square foot, days on market and list to sale, with price and time charts. With too few listings, Caza says Not enough data.</p>
-<p>Both views are included with or without a membership. Not an appraisal: the range comes from the comps you keep and the adjustments you type, so review both before you share a value with a client.</p>
+<h2 id="make-a-cma">How to make a CMA from an MLS export</h2>
+<p>To make a CMA from an MLS export, export your comps as a PDF, CSV or TSV file and compile it in Caza. Check the listings, pick the subject and adjust the comps in the CMA view for a low, mid and high value. Not an appraisal. Save a PDF or, with a membership, share a client link.</p>
+<p>You need Chrome with Caza, and an MLS that lets you export results. There is no board setup, IDX feed or MLS login inside Caza. It only reads the file you exported.</p>
 
-<h2 id="branding">Branded reports with your logo</h2>
-<p>With a membership, Brand Studio puts your logo, headshot, brokerage, phone, email and license number on the report. Upload a logo and Caza suggests colors from it, and you can pick a color theme and a light or dark header. Without a membership, reports use the standard Caza design with your name and phone.</p>
-<p>Agent Notes is an optional box at the top of the report. It stays hidden unless you type in it, so you can add a line for the client when it helps and leave it out when it doesn&rsquo;t.</p>
-<figure class="tut-shot page">
-  <img src="/img/mls/mls-pdf-report.webp" width="1400" height="1812" loading="lazy" alt="Page one of a branded MLS comps PDF with a brokerage logo, agent details, summary figures, a numbered comps map and the comps table. Sample data.">
-  <figcaption>A branded PDF report, with sample data.</figcaption>
+<h3 id="cma-step-1">Step 1: Export your comps from the MLS</h3>
+<p>Run your comp search in the MLS the way you normally would, then export the results. The compiler reads:</p>
+<ul>
+  <li>MLS PDFs, including Agent Full, Client Full, 1-Line, 3-Line and CMA reports. Scanned or image-only PDFs work too, such as some CRMLS Matrix printouts.</li>
+  <li>CSV or TSV exports of the results grid.</li>
+</ul>
+<p>If your MLS exports Excel, save that spreadsheet as CSV first. You can drop several exports at once, for example Active, Pending and Sold, and the compiler merges them into one report. Files can be up to 40 MB.</p>
+
+<h3 id="cma-step-2">Step 2: Compile the export in Caza</h3>
+<ol class="step-list">
+  <li>Click the Caza icon in the Chrome toolbar to open the popup.</li>
+  <li>Click <strong>Compile MLS Report</strong>. The compiler opens in its own tab.</li>
+  <li>Drop your file on the page, or click <strong>Choose files&hellip;</strong></li>
+</ol>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-dropzone.webp" width="1600" height="1000" loading="lazy" alt="The MLS Report Compiler start screen with Drop an MLS PDF, CSV or TSV, a Choose files button, and Client-Ready, Redactions and Brand Studio along the top.">
+  <figcaption>The compiler before a file is added.</figcaption>
+</figure>
+<p>Caza pulls the listing details out of the export, takes the main photo for each listing from an MLS PDF, and puts every comp on an interactive street map. CSV and TSV compiling is unlimited. MLS PDFs are 2 a month without a membership, or 40 a month with one.</p>
+
+<h3 id="cma-step-3">Step 3: Check the listings and keep Client-Ready on</h3>
+<p>Before you price anything, check the listings against your export. If an address has no map pin, use the option to locate it.</p>
+<p>Keep <strong>Client-Ready</strong> switched on. It removes agent-only content such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. Click <strong>Redactions</strong> to see exactly what was taken out. &ldquo;Listing courtesy of&rdquo; stays on Active and Pending listings and is left off Closed, Sold and Leased comps.</p>
+
+<h3 id="cma-step-4">Step 4: Pick the subject and choose your comps</h3>
+<p>Pick the subject, the property you are pricing, in the compiled report. The CMA view then suggests a low, mid and high value from the comps. Not an appraisal.</p>
+<p>Your export probably has more listings than belong in the CMA, so switch comps in or out until only true comparables count. A few rules of thumb:</p>
+<ul>
+  <li>Closed sales are your strongest evidence. Active and Pending listings show the competition, not the price buyers paid.</li>
+  <li>Stay close to the subject in property type, size, bedrooms and bathrooms.</li>
+  <li>Prefer recent sales from the same neighborhood. A sale across a freeway or city line may not be a fair comparison.</li>
+  <li>Drop outliers you can&rsquo;t explain to the client.</li>
+</ul>
+
+<h3 id="cma-step-5">Step 5: Type your adjustments</h3>
+<p>No comp matches the subject exactly. Where a comp is better or worse than the subject, type an adjustment on that comp, for example +25,000, and Caza shows its adjusted price. Keep adjustments to differences you can explain, and leave the rest at zero. Not an appraisal.</p>
+<figure class="tut-shot ">
+  <img src="/img/v3/cma-table-860.webp" width="860" height="505" loading="lazy" alt="The CMA view with a subject property and five closed comps, each with a price, an adjustment box and an adjusted price, and one comp adjusted by +25,000. Sample data.">
+  <figcaption>The CMA view with one typed adjustment, with sample data.</figcaption>
 </figure>
 
-<h2 id="share">Shareable client links and Buyer Tour</h2>
-<p>Members can publish a shareable client link at usecaza.com/r/. The client opens it on a phone or computer with no login. Links expire after 30 days by default, or 7 or 90 days if you choose, and you can revoke one earlier.</p>
-<p>Turn on <strong>Buyer Tour Mode</strong> for a list of homes to show. Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for you, and opens each stop in Maps. Closed and Pending comps have no feedback buttons. You can give each link a private label, such as the client&rsquo;s name, that only you see.</p>
+<h3 id="cma-step-6">Step 6: Read the low, mid and high value</h3>
+<p>The CMA view suggests a low, mid and high value from the comps you keep and the adjustments you type. Switch a comp or change an adjustment, and the range follows. Not an appraisal.</p>
+<p>Market Stats works from the same export: median price, price per square foot, days on market and list to sale, with price and time charts. With too few listings, Caza says Not enough data. Review the comps and adjustments before you quote a value to a client.</p>
+<p>Already using another CMA tool? See <a href="/guides/cloud-cma-alternatives">how Caza compares with Cloud CMA, RPR and other CMA software</a>.</p>
+
+<h2 id="tutorial">Tutorial: from MLS export to client report</h2>
+<p>After the CMA is ready, brand the report if you have a membership, save a PDF or publish a client link, and track what the client did with it.</p>
+
+<h3 id="tutorial-branding">Set your branding, theme and optional Agent Notes</h3>
+<p>Click <strong>Brand Studio</strong> in the top right of the compiler. With a membership you can add:</p>
+<ul>
+  <li>Your logo. Caza suggests brand colors from the logo, and <strong>Match Logo Colors</strong> applies them.</li>
+  <li>Your headshot, brokerage, phone, email and license number.</li>
+  <li>A color theme and a light or dark header style.</li>
+</ul>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-brand-studio.webp" width="1600" height="1000" loading="lazy" alt="Brand Studio open beside a compiled report, showing theme choices, header style, primary and accent colors, and Match Logo Colors. Sample branding.">
+  <figcaption>Brand Studio, with sample branding.</figcaption>
+</figure>
+<p>Without a membership, reports use the standard Caza design with your name and phone in the header.</p>
+<p><strong>Agent Notes</strong> is the optional box near the top of the report. It stays hidden unless you type in it. Use it for a short note to the client, or for details worth remembering, like the trip they mentioned or the close date they need.</p>
+
+<h3 id="tutorial-share">Save as PDF or publish a shareable client link</h3>
+<p><strong>Save as PDF.</strong> Click <strong>Export PDF</strong> to make a clean, print-ready PDF of the report with the map and the comps. Members can also click <strong>Export Excel</strong> for a spreadsheet of the client version.</p>
 <figure class="tut-shot page">
-  <img src="/img/mls/mls-buyer-tour.webp" width="1400" height="1844" loading="lazy" alt="A shared client link in Buyer Tour mode with a map of tour stops and stop cards with Open in Maps, Favorite, Maybe, Pass and a note box. Sample data.">
+  <img src="/img/mls/mls-pdf-report.webp" width="1400" height="1812" loading="lazy" alt="Page one of a branded MLS comps PDF: brokerage logo, agent name and contact details, summary figures, a numbered map of the comps and the comps table. Sample data.">
+  <figcaption>A branded PDF report with sample data.</figcaption>
+</figure>
+<p><strong>Publish a shareable client link.</strong> This is a membership feature.</p>
+<ol class="step-list">
+  <li>Click <strong>Share</strong>. The dialog shows what the link will include.</li>
+  <li>Pick when the link expires: 30 days by default, or 7 or 90 days.</li>
+  <li>Add an optional <strong>Client or link label</strong>, such as the client&rsquo;s name. Only you see it, in your Shared links list.</li>
+  <li>For buyers who are going to see homes, tick <strong>Buyer Tour Mode</strong>.</li>
+  <li>Click <strong>Publish link</strong>, then copy the link and send it.</li>
+</ol>
+<figure class="tut-shot ">
+  <img src="/img/mls/mls-share-dialog.webp" width="1600" height="1000" loading="lazy" alt="The Share this report dialog listing what the client-ready link includes, an expiry choice and the Buyer Tour Mode checkbox. Sample data.">
+  <figcaption>The Share dialog, with sample data.</figcaption>
+</figure>
+<p>The link opens at usecaza.com/r/ and works on a phone or a computer with no login. It carries the client-ready version of the report and your branding.</p>
+<p><strong>Buyer Tour Mode</strong> puts the Active and Coming Soon listings first as tour stops. At each stop the client can tap <strong>Favorite</strong>, <strong>Maybe</strong> or <strong>Pass</strong>, add a note for you, and open the address in Maps. Closed and Pending comps have no feedback buttons. The client can still click <strong>Show all listings</strong> to see every comp with its full details.</p>
+<figure class="tut-shot page">
+  <img src="/img/mls/mls-buyer-tour.webp" width="1400" height="1844" loading="lazy" alt="A shared client link in Buyer Tour mode: the report header with sample agent branding, a map of the tour stops, and stop cards with Open in Maps, Favorite, Maybe, Pass and a note box.">
   <figcaption>A Buyer Tour link as the client sees it, with sample data.</figcaption>
 </figure>
-<p>In <strong>Shared links</strong> you can see how many times each link was opened and when, plus the client&rsquo;s ratings and notes.</p>
+
+<h3 id="tutorial-track">Track opens, ratings and notes in Shared links</h3>
+<p>Open the report in the compiler and go to <strong>Shared links</strong>. For each link you&rsquo;ll see:</p>
+<ul>
+  <li>Your private client or link label, and when the link expires.</li>
+  <li>How many times it was opened, how many unique viewers, and when it was last opened.</li>
+  <li><strong>Client feedback</strong>: each client&rsquo;s Favorite, Maybe and Pass choices and the notes they left, listed by stop.</li>
+</ul>
+<p><strong>Copy link</strong> copies it again, and <strong>Revoke</strong> turns a link off right away. Removing Caza does not turn off links you already published, so revoke them first if you need to.</p>
 
 <h2 id="plans">Plans</h2>
 <div class="table-scroll">
 <table>
-  <thead><tr><th scope="col">MLS Report Compiler</th><th scope="col">Without a membership</th><th scope="col">Membership ($11.99/month or $99/year)</th></tr></thead>
+  <thead><tr><th scope="col">MLS Report Compiler</th><th scope="col">Without a membership</th><th scope="col">Membership ($11.99/mo or $99/yr)</th></tr></thead>
   <tbody>
     <tr><th scope="row">CSV and TSV compiling</th><td>Unlimited</td><td>Unlimited</td></tr>
     <tr><th scope="row">MLS PDF compiling</th><td>2 a month</td><td>40 a month</td></tr>
     <tr><th scope="row">CMA and Market Stats</th><td>Included</td><td>Included</td></tr>
+    <tr><th scope="row">PDF export</th><td>Included</td><td>Included</td></tr>
     <tr><th scope="row">Excel export</th><td>Not included</td><td>Included</td></tr>
     <tr><th scope="row">Logo, headshot, colors and themes</th><td>Standard Caza design with your name and phone</td><td>Included</td></tr>
     <tr><th scope="row">Shareable client links and Buyer Tour</th><td>Not included</td><td>Included</td></tr>
@@ -349,20 +519,6 @@ a.fn.fn-next sup::before{content:", "}
 </table>
 </div>
 <p>See <a href="/pricing">pricing</a> for the rest of what a membership includes.</p>
-
-<h2 id="make-a-cma">How to make a CMA from an MLS export</h2>
-<p>To make a CMA from an MLS export, run your comp search in the MLS, export the results, and compile the file in Caza. Pick a subject and the CMA view suggests a low, mid and high value from the comps, which you can adjust. Not an appraisal. Then save a PDF or, with a membership, share a client link.</p>
-<ol class="step-list">
-  <li>Export your comps from the MLS as a PDF, CSV or TSV file.</li>
-  <li>Open <strong>Compile MLS Report</strong> in the Caza popup and drop the file in.</li>
-  <li>Check the listings against your export and pick the subject.</li>
-  <li>Open the CMA view for the low, mid and high value, then type your adjustments and switch comps in or out. Not an appraisal.</li>
-  <li>Save the report as a PDF, or publish a shareable client link with a membership.</li>
-</ol>
-<p>For the full walkthrough, see <a href="/guides/cma-from-mls-export">how to make a CMA from an MLS export</a>.</p>
-<p>Already using another CMA tool? See <a href="/guides/cloud-cma-alternatives">how Caza compares with Cloud CMA, RPR and other CMA software</a>.</p>
-<h2 id="start">How to get started</h2>
-<p>The <a href="/guides/mls-report-compiler-tutorial">MLS Report Compiler tutorial</a> walks through all five steps, from the MLS export to tracking client feedback.</p>
 
 <h2 id="privacy">Privacy</h2>
 <p>Caza&rsquo;s Zillow features still read Zillow pages in your browser and don&rsquo;t send Zillow listing data to Caza. The MLS Report Compiler uses Caza&rsquo;s servers only when you use it: to read MLS PDFs, to look up addresses for map pins, and to store a client-safe copy of a report when you publish a share link. CSV and TSV files are compiled on your device. See the <a href="/privacy#mls-report-compiler">privacy policy</a>.</p>
@@ -372,17 +528,31 @@ a.fn.fn-next sup::before{content:", "}
   <h3>What is the Caza MLS Report Compiler?</h3>
   <p>A tool in the Caza Chrome extension, added in version 2.16.0, that turns an MLS export (PDF, CSV or TSV) into a branded comps report you can save as a PDF, export to Excel, or share with a client as a link.</p>
   <h3>Does it work with my MLS?</h3>
-  <p>Yes, if your MLS lets you export results. The MLS Report Compiler reads MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. There is no board setup, IDX feed or MLS login inside Caza. If your MLS exports Excel, save it as CSV first.</p>
+  <p>Yes, if your MLS lets you export results. The MLS Report Compiler reads MLS PDFs, including scanned or image-only PDFs, and CSV or TSV exports. There is no board setup, IDX feed or MLS login inside Caza. If your MLS exports Excel, save it as CSV first. Members can export a compiled report to Excel.</p>
+  <h3>Which Caza version do I need?</h3>
+  <p>The MLS Report Compiler comes with Caza 2.16.0. The CMA view and Market Stats were added in 2.16.3. If you do not see Compile MLS Report, update Caza from the Chrome Web Store or wait for Chrome to update it.</p>
   <h3>How do I make a CMA from an MLS export?</h3>
   <p>Export your comps from the MLS as a PDF, CSV or TSV file, open <strong>Compile MLS Report</strong> in the Caza popup and drop the file in. Check the listings and pick a subject; the CMA view suggests a low, mid and high value you can adjust. Not an appraisal. Then save a PDF or, with a membership, share a client link.</p>
+  <h3>How does Caza get the low, mid and high value?</h3>
+  <p>From the comps you keep and the adjustments you type for the subject you pick. Change either and the range follows. Not an appraisal.</p>
+  <h3>Is a CMA the same as an appraisal?</h3>
+  <p>No. A CMA is an agent&rsquo;s pricing opinion based on comparable listings. The value range in Caza is a starting point for that conversation. Not an appraisal.</p>
+  <h3>Do I need a membership to make a CMA?</h3>
+  <p>No. The CMA view and Market Stats work without one, with unlimited CSV and TSV compiles, 2 MLS PDFs a month and a PDF with your name and phone. A membership is $11.99/mo or $99/yr.</p>
   <h3>Does it remove private MLS details before I send a report to a client?</h3>
   <p>Yes, in Client-Ready mode. It removes agent-only fields such as private remarks, lockbox and showing instructions, compensation and listing agent contact details. You can review what was removed in the Redactions list.</p>
   <h3>Can I share a client link or Buyer Tour with buyers?</h3>
   <p>Yes, with a membership. Publish a shareable client link at usecaza.com/r/ that opens on a phone or computer with no login and expires after 30 days by default, or 7 or 90. With Buyer Tour Mode, clients mark Active and Coming Soon stops Favorite, Maybe or Pass and leave you a note.</p>
+  <h3>Does my client need an account to open a share link?</h3>
+  <p>No. The link opens in the browser on a phone or computer with no login, until it expires or you revoke it.</p>
+  <h3>How long does a share link last?</h3>
+  <p>30 days by default, or 7 or 90 days if you choose. You can revoke a link earlier from Shared links.</p>
   <h3>What is Buyer Tour Mode?</h3>
   <p>An option on a shareable client link. Active and Coming Soon listings become tour stops where the client taps Favorite, Maybe or Pass, adds a note for the agent, and opens each stop in Maps, with no login.</p>
+  <h3>Why are there no Favorite, Maybe or Pass buttons on some listings?</h3>
+  <p>In Buyer Tour Mode, only Active and Coming Soon listings are tour stops with feedback buttons. Closed and Pending comps are there for reference.</p>
   <h3>What does the MLS Report Compiler cost?</h3>
-  <p>Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month. A membership ($11.99/month or $99/year) includes 40 MLS PDFs a month, Excel export, full branding, and shareable client links.</p>
+  <p>Without a membership, CSV and TSV compiling is unlimited and MLS PDF compiling includes 2 a month. A membership ($11.99/mo or $99/yr) includes 40 MLS PDFs a month, Excel export, full branding, and shareable client links.</p>
 </div>
 
 <p>Caza is not affiliated with or endorsed by Zillow Group or any MLS. MLS names are used only to say which exports the compiler reads. Check your MLS rules before you share MLS data with a client.</p>
@@ -393,7 +563,6 @@ a.fn.fn-next sup::before{content:", "}
       </div>
       <div class="related">
         <h3>Related</h3>
-        <p><a href="/guides/mls-report-compiler-tutorial">MLS Report Compiler tutorial: five steps</a></p>
         <p><a href="/guides/how-to-see-zillow-comps-on-a-map">How to see Zillow comps on a map</a></p>
         <p><a href="/guides/cloud-cma-alternatives">Cloud CMA alternatives: CMA software for real estate agents, compared</a></p>
         <p><a href="/blog">All guides</a> &middot; <a href="/privacy#mls-report-compiler">Privacy: MLS Report Compiler</a></p>
