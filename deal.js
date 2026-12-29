@@ -85,7 +85,10 @@
     if (typeof v !== 'string' || !v) return '';
     var d = new Date(v);
     if (!Number.isFinite(d.getTime())) return '';
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    // A full timestamp shows in the viewer's own time zone; a date-only value ("2026-12-28") is a calendar day, kept as is.
+    var opts = { month: 'short', day: 'numeric', year: 'numeric' };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) opts.timeZone = 'UTC';
+    return d.toLocaleDateString('en-US', opts);
   }
   function toneClass(t) {
     return (typeof t === 'string' && Object.prototype.hasOwnProperty.call(TONES, t)) ? TONES[t] : '';
@@ -284,7 +287,8 @@
     var unit = str(t.unit, 8);
     if (unit) v.append(el('span', 'deal-tile-unit', unit));
     n.append(v);
-    var sub = str(t.sub, 140);
+    // Links shared before Caza 2.16.9 read "All units rented. your gross income ...": start the sentence with a capital.
+    var sub = str(t.sub, 140).replace(/^(All units rented\. )([a-z])/, function (m, a, c) { return a + c.toUpperCase(); });
     if (sub) n.append(el('p', 'deal-tile-sub', sub));
     return n;
   }
