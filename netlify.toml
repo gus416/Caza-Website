@@ -102,6 +102,46 @@
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/plain; charset=utf-8"
 
+# Shared deal links (2.16.0): unlisted client pages, never indexed, no framing, no referrer, strict CSP.
+# The same block is applied to /d/* (the public URL) and to /deal.html and /deal (the file the rewrite serves,
+# also reachable directly), so every route to the viewer gets identical headers (review S6).
+# Header merging with "/*" above: Netlify joins a header set by two matching rules with ", ".
+#  - Referrer-Policy becomes "strict-origin-when-cross-origin, no-referrer"; browsers apply the LAST valid
+#    token, so the effective policy is no-referrer.
+#  - X-Frame-Options is deliberately NOT repeated here (it would become "SAMEORIGIN, DENY"); the inherited
+#    SAMEORIGIN stays, and CSP frame-ancestors 'none' below takes precedence over X-Frame-Options anyway.
+# Deploy-preview check: curl -sI <preview>/d/aB3dE9fGh1 (and /deal.html, /deal) shows one X-Robots-Tag,
+# a single X-Frame-Options value, a Referrer-Policy ending in no-referrer, and this CSP.
+[[headers]]
+  for = "/d/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://spdwunmcrbeifocsqmib.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/deal.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://spdwunmcrbeifocsqmib.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/deal"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://spdwunmcrbeifocsqmib.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+# Shared deal links: /d/<slug> serves deal.html (rewrite, URL stays)
+[[redirects]]
+  from = "/d/*"
+  to = "/deal.html"
+  status = 200
+
 # Redirect non-canonical hosts to apex (helps with link equity)
 [[redirects]]
   from = "https://www.usecaza.com/*"
