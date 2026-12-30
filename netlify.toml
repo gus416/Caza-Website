@@ -229,6 +229,79 @@
   status = 301
   force = true
 
+# Batch 2 guide merges.
+[[redirects]]
+  from = "/guides/real-monthly-cost-of-an-apartment"
+  to = "/guides/zillow-rental-comps-estimate-rent#monthly-apartment-cost"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/real-monthly-cost-of-an-apartment/"
+  to = "/guides/zillow-rental-comps-estimate-rent#monthly-apartment-cost"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/real-monthly-cost-of-an-apartment.html"
+  to = "/guides/zillow-rental-comps-estimate-rent#monthly-apartment-cost"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/fifty-percent-rule-rental-property"
+  to = "/guides/one-percent-rule-zillow-listing#fifty-percent-rule"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/fifty-percent-rule-rental-property/"
+  to = "/guides/one-percent-rule-zillow-listing#fifty-percent-rule"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/fifty-percent-rule-rental-property.html"
+  to = "/guides/one-percent-rule-zillow-listing#fifty-percent-rule"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/is-6-percent-cap-rate-good-7-percent-mortgage"
+  to = "/guides/cap-rate-cash-flow-zillow-listing#cap-rate-vs-mortgage"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/is-6-percent-cap-rate-good-7-percent-mortgage/"
+  to = "/guides/cap-rate-cash-flow-zillow-listing#cap-rate-vs-mortgage"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/is-6-percent-cap-rate-good-7-percent-mortgage.html"
+  to = "/guides/cap-rate-cash-flow-zillow-listing#cap-rate-vs-mortgage"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/zillow-listings-that-take-low-offers"
+  to = "/guides/zillow-price-cut-meaning#low-offers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/zillow-listings-that-take-low-offers/"
+  to = "/guides/zillow-price-cut-meaning#low-offers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/zillow-listings-that-take-low-offers.html"
+  to = "/guides/zillow-price-cut-meaning#low-offers"
+  status = 301
+  force = true
+
 # Old single-page blog anchors (/blog#how-to-see-zillow-saves etc.) are handled
 # client-side in blog.html, since fragments never reach the server.
 
