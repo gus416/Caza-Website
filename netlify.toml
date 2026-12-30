@@ -174,6 +174,61 @@
   to = "/blog"
   status = 301
 
+# Batch 1 guide merges. force = true is the netlify.toml equivalent of 301!.
+[[redirects]]
+  from = "/guides/mls-report-compiler-tutorial"
+  to = "/guides/mls-report-compiler#tutorial"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/mls-report-compiler-tutorial/"
+  to = "/guides/mls-report-compiler#tutorial"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/mls-report-compiler-tutorial.html"
+  to = "/guides/mls-report-compiler#tutorial"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/cma-from-mls-export"
+  to = "/guides/mls-report-compiler#make-a-cma"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/cma-from-mls-export/"
+  to = "/guides/mls-report-compiler#make-a-cma"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/cma-from-mls-export.html"
+  to = "/guides/mls-report-compiler#make-a-cma"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/how-to-tell-if-rent-is-fair"
+  to = "/guides/zillow-rental-comps-estimate-rent#fair-rent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/how-to-tell-if-rent-is-fair/"
+  to = "/guides/zillow-rental-comps-estimate-rent#fair-rent"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/how-to-tell-if-rent-is-fair.html"
+  to = "/guides/zillow-rental-comps-estimate-rent#fair-rent"
+  status = 301
+  force = true
+
 # Old single-page blog anchors (/blog#how-to-see-zillow-saves etc.) are handled
 # client-side in blog.html, since fragments never reach the server.
 
