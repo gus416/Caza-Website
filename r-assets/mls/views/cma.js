@@ -1,7 +1,7 @@
 /**
  * mls/views/cma.js — Subject Property + Suggested Value Range block (V2-PLAN §2.3). Shared by the compiler (interactive:
  * comp include/exclude, manual range, edit/remove subject), the Branded PDF and the share viewer (read-only).
- * Always ends with the fixed line "Suggested range based on the comparables shown. Not an appraisal."
+ * Always ends with the fixed line "Suggested range based on the comparables shown."
  * DOM-safe: el()/textContent only.
  */
 import { el } from './dom.js';
