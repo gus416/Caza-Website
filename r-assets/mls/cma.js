@@ -18,7 +18,7 @@ import { deriveMetrics, unitsOf, noiForMath } from './derive.js';
 import { classifyListing, detectPropertyMode } from './property-mode.js';
 import { fmtUSD, fmtPct } from './format.js';
 
-export const CMA_DISCLAIMER = 'Suggested range based on the comparables shown. Not an appraisal.';
+export const CMA_DISCLAIMER = 'Suggested range based on the comparables shown.';
 export const WEAK_COMP_SQFT_DIFF = 0.25;
 export const MIN_COMPS = 3;
 
