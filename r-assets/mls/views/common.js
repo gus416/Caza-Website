@@ -145,7 +145,7 @@ export function brandFooter(doc, report, ctx) {
     el(doc, 'div', { class: 'footer-main' },
       lic ? el(doc, 'div', { class: 'license-line', text: lic }) : null,
       el(doc, 'div', { class: 'attribution', text: attributionFooter(report.source?.mls_name) }),
-      hasRange ? el(doc, 'div', { class: 'footer-disclaimer', text: 'Suggested value ranges are an opinion of value, not an appraisal.' }) : null),
+      hasRange ? el(doc, 'div', { class: 'footer-disclaimer', text: 'Suggested value ranges are an opinion of value.' }) : null),
     aside);
 }
 
