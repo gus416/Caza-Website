@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to calculate cap rate and cash flow on a Zillow listing</title>
-<meta name="description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
+<title>How to Calculate Cap Rate and Cash Flow on Zillow</title>
+<meta name="description" content="Calculate cap rate and cash flow from a Zillow listing with formulas and a worked example. Compare your return with the cost of a mortgage.">
 <link rel="canonical" href="https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing">
-<meta property="og:title" content="How to calculate cap rate and cash flow on a Zillow listing">
-<meta property="og:description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
+<meta property="og:title" content="How to Calculate Cap Rate and Cash Flow on Zillow">
+<meta property="og:description" content="Calculate cap rate and cash flow from a Zillow listing with formulas and a worked example. Compare your return with the cost of a mortgage.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="How to calculate cap rate and cash flow on a Zillow listing">
-<meta name="twitter:description" content="Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.">
+<meta name="twitter:title" content="How to Calculate Cap Rate and Cash Flow on Zillow">
+<meta name="twitter:description" content="Calculate cap rate and cash flow from a Zillow listing with formulas and a worked example. Compare your return with the cost of a mortgage.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,11 +35,11 @@
    "@id": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing#article",
    "url": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing",
    "mainEntityOfPage": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing",
-   "headline": "How to calculate cap rate and cash flow on a Zillow listing",
-   "description": "Calculate cap rate and cash flow on a Zillow listing: NOI ÷ price, then NOI minus the loan payment. Steps, formulas, a worked example and common traps.",
+   "headline": "How to Calculate Cap Rate and Cash Flow on Zillow",
+   "description": "Calculate cap rate and cash flow from a Zillow listing with formulas and a worked example. Compare your return with the cost of a mortgage.",
    "datePublished": "2026-10-23",
-   "dateModified": "2026-12-20",
-   "wordCount": 2250,
+   "dateModified": "2026-12-30",
+   "wordCount": 3100,
    "image": "https://usecaza.com/og-image.png",
    "inLanguage": "en-US",
    "author": {
@@ -87,7 +87,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How to calculate cap rate and cash flow on a Zillow listing",
+     "name": "How to Calculate Cap Rate and Cash Flow on Zillow",
      "item": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing"
     }
    ]
@@ -95,7 +95,7 @@
   {
    "@type": "HowTo",
    "@id": "https://usecaza.com/guides/cap-rate-cash-flow-zillow-listing#howto",
-   "name": "How to calculate cap rate and cash flow on a Zillow listing",
+   "name": "How to Calculate Cap Rate and Cash Flow on Zillow",
    "tool": [
     {
      "@type": "HowToTool",
@@ -216,7 +216,7 @@
    "name": "What is a good cap rate?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "There is no single number. Compare it with similar properties nearby and with your borrowing cost: when the cap rate is below the loan constant (annual debt service ÷ loan amount), borrowing lowers your return instead of raising it."
+    "text": "There is no single number. Compare it with similar properties nearby and with your borrowing cost (the loan constant). When the cap rate is below the loan constant (annual debt service divided by the loan amount), borrowing lowers your return instead of raising it."
    }
   },
   {
@@ -233,6 +233,30 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yes. Caza is one (we make it). Its Run Your Numbers panel shows cap rate before and after a capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on Zillow listings, with per-unit rents and itemized expenses on 2 to 4 unit buildings and HO-6 insurance math on condos. Run Your Numbers is included without a membership. Sales comps and rental comps each include 3 reports a month. A Caza membership ($11.99 a month or $99 a year) makes both unlimited and adds custom branding on PDF reports. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a 6% cap rate good with a 7% mortgage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not by itself. A 30-year loan at 7% has a loan constant of about 7.98%, above a 6% cap rate, so the loan lowers your return. On a $500,000 property with 75% financing, cash flow comes out near zero."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is positive leverage in real estate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Positive leverage means the cap rate is higher than the loan constant, so each borrowed dollar earns more than it costs. When the cap rate is lower, leverage is negative."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you calculate the loan constant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide annual debt service by the loan amount. A $375,000 loan at 7% over 30 years costs about $29,939 a year, so the constant is about 7.98%. An interest-only loan at 7% has a constant of 7.0%."
    }
   }
  ]
@@ -283,13 +307,13 @@
 <main id="main">
   <div class="page-band"><div class="wrap page-head">
     <p class="kicker"><a href="/blog">Guides</a> · For investors</p>
-    <h1>How to calculate cap rate and cash flow on a Zillow listing</h1>
-    <p class="lede">The formulas, where each input sits on the listing, a worked example, and the mistakes that flip the answer.</p>
+    <h1>How to Calculate Cap Rate and Cash Flow on Zillow</h1>
+    <p class="lede">The formulas, where each input sits on the listing, a worked example, the mistakes that flip the answer, and how to compare your return with the cost of a mortgage.</p>
   </div></div>
 
   <div class="wrap">
     <article class="post post-page">
-      <div class="post-meta"><span class="tag">For investors</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span>10 min read</span><span>Updated December 20, 2026</span></div>
+      <div class="post-meta"><span class="tag">For investors</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span>12 min read</span><span>Updated December 2026</span></div>
 
 <p><strong>Short answer:</strong> A Zillow listing shows price, taxes and HOA dues, but not cap rate or cash flow, so you calculate both. Cap rate = net operating income (NOI) &divide; purchase price. NOI = annual rent minus vacancy and operating expenses, before the mortgage. Cash flow = NOI minus the annual mortgage payment. Example: $33,600 of rent minus $14,056 in vacancy and expenses is $19,544 NOI. At a $500,000 price that is a 3.9% cap rate. After $29,187 a year in loan payments, cash flow is about &minus;$804 a month.</p>
 
@@ -356,7 +380,7 @@
 </table>
 </div>
 
-<p>Rules of thumb such as the <a href="/guides/one-percent-rule-zillow-listing">1% rule</a>, the <a href="/guides/fifty-percent-rule-rental-property">50% rule</a> and the <a href="/guides/gross-rent-multiplier-zillow-listing">gross rent multiplier</a> screen faster, but they skip the line items that decide whether a listing actually cash flows.</p>
+<p>Rules of thumb such as the <a href="/guides/one-percent-rule-zillow-listing">1% rule</a>, the <a href="/guides/one-percent-rule-zillow-listing#fifty-percent-rule">50% rule</a> and the <a href="/guides/gross-rent-multiplier-zillow-listing">gross rent multiplier</a> screen faster, but they skip the line items that decide whether a listing actually cash flows.</p>
 
 <h2>How to calculate it by hand from a Zillow listing</h2>
 
@@ -472,6 +496,72 @@
   <li><strong>Screening with an owner-occupied mortgage rate.</strong> Investor loans usually price higher.</li>
 </ul>
 
+<h2 id="cap-rate-vs-mortgage">Is a 6% cap rate good when mortgage rates are 7%?</h2>
+
+<p><strong>Short answer:</strong> Usually not on its own. A 30-year loan at 7% costs about 7.98% of the balance each year (the loan constant), which is more than a 6% cap rate earns. Borrowing hurts your return, and cash flow lands near zero. Leverage helps only when the cap rate is above the loan constant.</p>
+
+<h3>The loan constant</h3>
+
+<p>The loan constant is annual debt service divided by the loan amount. It is the yearly cost of each dollar borrowed, principal and interest together. A 30-year loan at 7% has a constant of about 7.98%. An interest-only loan at 7% has a constant of exactly 7.0%.</p>
+
+<p>Compare the cap rate with the loan constant:</p>
+<ul>
+<li><strong>Cap rate above the loan constant:</strong> positive leverage. Each borrowed dollar earns more than it costs, so borrowing raises your cash-on-cash return.</li>
+<li><strong>Cap rate below the loan constant:</strong> negative leverage. Each borrowed dollar costs more than it earns, so borrowing lowers your return.</li>
+</ul>
+
+<p>Mortgage rates around 7% put the amortizing constant near 8%, which is above many cap rates. That is why a 6% cap rate feels thin at that rate.</p>
+
+<h3>Worked example: 6% cap rate, 7% mortgage</h3>
+
+<p class="fine">Example scenario &middot; sample data, not a real listing.</p>
+
+<div class="glance-wrap">
+<table class="glance">
+  <caption>$500,000 property at a 6% cap rate with a 75% loan at 7% over 30 years.</caption>
+  <thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">NOI (6% of $500,000)</th><td>$30,000</td></tr>
+    <tr><th scope="row">Loan amount (75%)</th><td>$375,000</td></tr>
+    <tr><th scope="row">Monthly P&amp;I</th><td>$2,495</td></tr>
+    <tr><th scope="row">Annual debt service</th><td>$29,939</td></tr>
+    <tr><th scope="row">Loan constant</th><td>7.98%</td></tr>
+    <tr><th scope="row">DSCR</th><td>1.00</td></tr>
+    <tr><th scope="row">Annual cash flow</th><td>$61</td></tr>
+    <tr><th scope="row">Cash-on-cash ($125,000 down)</th><td>0.05%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>An all-cash buyer would see a 6.0% cash-on-cash return. The 75% loan cuts that to 0.05%, because the debt costs 7.98% to earn 6.0%. Any vacancy, repair or rate surprise pushes cash flow negative.</p>
+
+<h3>What changes the answer?</h3>
+
+<p>Four levers move the result. Each row below changes one thing from the example above.</p>
+
+<div class="glance-wrap">
+<table class="glance">
+  <caption>Each scenario changes one variable from the base case. Sample data, not a real listing.</caption>
+  <thead><tr><th scope="col">Scenario</th><th scope="col">Loan constant</th><th scope="col">DSCR</th><th scope="col">Cash flow a year</th><th scope="col">Cash-on-cash</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Base: 75% loan, 7%, 30 yr</th><td>7.98%</td><td>1.00</td><td>$61</td><td>0.05%</td></tr>
+    <tr><th scope="row">Interest-only at 7%</th><td>7.00%</td><td>1.14</td><td>$3,750</td><td>3.00%</td></tr>
+    <tr><th scope="row">50% down, 7%, 30 yr</th><td>7.98%</td><td>1.50</td><td>$10,041</td><td>4.02%</td></tr>
+    <tr><th scope="row">Rate of 6.5%, 75% loan</th><td>7.58%</td><td>1.05</td><td>$1,557</td><td>1.25%</td></tr>
+    <tr><th scope="row">NOI up 10% to $33,000</th><td>7.98%</td><td>1.10</td><td>$3,061</td><td>2.45%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+<li><strong>More down payment</strong> turns cash flow positive and lifts DSCR, but the return stays under 6% because the loan constant is still above the cap rate.</li>
+<li><strong>A lower rate</strong> shrinks the constant. At 6.5% it is 7.58%, still above 6%.</li>
+<li><strong>Interest-only</strong> drops the constant to the rate itself, but you owe the full balance later.</li>
+<li><strong>Rent upside</strong> changes the cap rate. A 10% higher NOI is a 6.6% cap rate on the same price. It helps, but it is a bet on rent you have not collected yet.</li>
+</ul>
+
+<p>Lenders also look at DSCR, and many want more than 1.0, often 1.2 or higher. Minimums vary by lender and loan type.</p>
+
 <h2>FAQ</h2>
 <div class="gfaq">
 <h3>Does Zillow show cap rate or cash flow on a listing?</h3>
@@ -486,11 +576,17 @@
 <p>Lenders on investor loans typically look for roughly 1.2 or better. Below 1.0, the rent does not cover the mortgage. This guide and Caza use NOI divided by annual principal and interest. Many lenders on 1 to 4 unit DSCR loans use rent divided by PITIA (principal, interest, taxes, insurance and HOA), which usually reads higher, so ask your lender which one they use.</p>
 <p>If you would rather build the full DSCR case in a spreadsheet, for example to lay out several loan scenarios side by side, the <a href="https://excelbell.com/dscr-rental-property-excel-template/" rel="noopener">DSCR rental property underwriting toolkit from Excel Bell</a> is a ready-made Excel template built around how lenders review these loans.</p>
 <h3>What is a good cap rate?</h3>
-<p>There is no single number. Compare it with similar properties nearby and with your <a href="/guides/is-6-percent-cap-rate-good-7-percent-mortgage">borrowing cost</a>: when the cap rate is below the loan constant (annual debt service &divide; loan amount), borrowing lowers your return instead of raising it.</p>
+<p>There is no single number. Compare it with similar properties nearby and with your <a href="#cap-rate-vs-mortgage">borrowing cost</a>: when the cap rate is below the loan constant (annual debt service &divide; loan amount), borrowing lowers your return instead of raising it.</p>
 <h3>How do I run the numbers on a duplex, triplex or fourplex?</h3>
 <p>Estimate rent for each unit from comps matched on beds and baths, then add them. Itemize the expenses the owner pays, such as water, sewer, trash, landscaping and common-area costs, and apply vacancy, maintenance and management to the total rent.</p>
 <h3>Is there a Chrome extension that calculates cap rate and cash flow on Zillow?</h3>
 <p>Yes. Caza is one (we make it). Its Run Your Numbers panel shows cap rate before and after a capex reserve, monthly and annual cash flow, DSCR and cash-on-cash on Zillow listings, with per-unit rents and itemized expenses on 2 to 4 unit buildings and HO-6 insurance math on condos. Run Your Numbers is included without a membership. Sales comps and rental comps each include 3 reports a month. A Caza membership ($11.99 a month or $99 a year) makes both unlimited and adds custom branding on PDF reports. Other extensions, such as DealSight, Deal Snap REI and CashFlowPanel, describe cash flow and cap rate on their own store listings.</p>
+<h3>Is a 6% cap rate good with a 7% mortgage?</h3>
+<p>Not by itself. A 30-year loan at 7% has a loan constant of about 7.98%, above a 6% cap rate, so the loan lowers your return. On a $500,000 property with 75% financing, cash flow comes out near zero.</p>
+<h3>What is positive leverage in real estate?</h3>
+<p>Positive leverage means the cap rate is higher than the loan constant, so each borrowed dollar earns more than it costs. When the cap rate is lower, leverage is negative.</p>
+<h3>How do you calculate the loan constant?</h3>
+<p>Divide annual debt service by the loan amount. A $375,000 loan at 7% over 30 years costs about $29,939 a year, so the constant is about 7.98%. An interest-only loan at 7% has a constant of 7.0%.</p>
 </div>
 
       <div class="post-cta">
@@ -504,7 +600,7 @@
 <p><a href="/guides/estimate-property-tax-insurance-zillow-listing">How to estimate property tax and insurance on a Zillow listing</a></p>
 <p><a href="/guides/how-to-pull-comps-on-zillow">How to pull comps on Zillow (without the MLS)</a></p>
 <p><a href="/guides/one-percent-rule-zillow-listing">How to check the 1% rule on a Zillow listing</a></p>
-<p><a href="/guides/is-6-percent-cap-rate-good-7-percent-mortgage">Is a 6% cap rate good when mortgage rates are 7%?</a></p>
+<p><a href="#cap-rate-vs-mortgage">Cap rate vs mortgage rate: when leverage helps and when it hurts</a></p>
 <p><a href="/guides/duplex-house-hack-cash-flow">Duplex house hack cash flow</a></p>
 <p><a href="/guides/cash-to-close-zillow-listing">Cash to close on a Zillow listing</a></p>
         <p><a href="/blog">All guides</a> · <a href="/">What Caza adds to a Zillow listing</a></p>

@@ -5,8 +5,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IS','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});var cazaH=location.hostname;if((cazaH!=='usecaza.com'&&cazaH!=='www.usecaza.com')||navigator.webdriver)window['ga-disable-G-KB6RLF3R7B']=true;try{if(localStorage.getItem('caza_no_ga')==='1')window['ga-disable-G-KB6RLF3R7B']=true;}catch(e){}gtag('js',new Date());gtag('config','G-KB6RLF3R7B',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to check the 1% rule on a Zillow listing | Caza</title>
-<meta name="description" content="What the 1% rule means, how to check it on a Zillow listing with rental comps, a worked example with GRM, and why to go on to cap rate and cash flow.">
+<title>The 1% Rule and 50% Rule for Rental Property | Caza</title>
+<meta name="description" content="Screen a rental with the 1% rule for monthly rent and the 50% rule for operating expenses. See worked examples and when each rule misleads.">
 <link rel="canonical" href="https://usecaza.com/guides/one-percent-rule-zillow-listing">
 <meta name="theme-color" content="#0D1430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Caza">
 <meta property="og:url" content="https://usecaza.com/guides/one-percent-rule-zillow-listing">
-<meta property="og:title" content="How to check the 1% rule on a Zillow listing">
-<meta property="og:description" content="What the 1% rule means, how to check it on a Zillow listing with rental comps, a worked example with GRM, and why to go on to cap rate and cash flow.">
+<meta property="og:title" content="The 1% Rule and 50% Rule for Rental Property">
+<meta property="og:description" content="Screen a rental with the 1% rule for monthly rent and the 50% rule for operating expenses. See worked examples and when each rule misleads.">
 <meta property="og:image" content="https://usecaza.com/og-image.png">
 <meta property="og:image:alt" content="Caza: demand, comps and investor numbers for Zillow listings">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CazaRealEstate">
-<meta name="twitter:title" content="How to check the 1% rule on a Zillow listing">
-<meta name="twitter:description" content="What the 1% rule means, how to check it on a Zillow listing with rental comps, a worked example with GRM, and why to go on to cap rate and cash flow.">
+<meta name="twitter:title" content="The 1% Rule and 50% Rule for Rental Property">
+<meta name="twitter:description" content="Screen a rental with the 1% rule for monthly rent and the 50% rule for operating expenses. See worked examples and when each rule misleads.">
 <meta name="twitter:image" content="https://usecaza.com/og-image.png">
 <link rel="preload" href="/fonts/Inter-latin-wght400-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-latin-opsz36-wght500.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,11 +42,11 @@
    "@id": "https://usecaza.com/guides/one-percent-rule-zillow-listing#article",
    "url": "https://usecaza.com/guides/one-percent-rule-zillow-listing",
    "mainEntityOfPage": "https://usecaza.com/guides/one-percent-rule-zillow-listing",
-   "headline": "How to check the 1% rule on a Zillow listing",
-   "description": "What the 1% rule means, how to check it on a Zillow listing with rental comps, a worked example with GRM, and why to go on to cap rate and cash flow.",
+   "headline": "The 1% Rule and 50% Rule for Rental Property",
+   "description": "Screen a rental with the 1% rule for monthly rent and the 50% rule for operating expenses. See worked examples and when each rule misleads.",
    "datePublished": "2026-11-02",
-   "dateModified": "2026-11-02",
-   "wordCount": 827,
+   "dateModified": "2026-12-30",
+   "wordCount": 2200,
    "image": "https://usecaza.com/og-image.png",
    "inLanguage": "en-US",
    "author": {
@@ -75,7 +75,12 @@
     ]
    },
    "articleSection": "Investor guide",
-   "keywords": "1% rule Zillow, one percent rule real estate, 1 percent rule rental property, rent to price ratio, gross rent multiplier Zillow",
+   "keywords": "1% rule Zillow, one percent rule real estate, 1 percent rule rental property, rent to price ratio, gross rent multiplier Zillow, 50% rule, rental property operating expenses, net operating income, NOI, rental property screen",
+   "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://usecaza.com/#app",
+    "name": "Caza"
+   },
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://usecaza.com/blog#blog",
@@ -101,7 +106,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "How to check the 1% rule on a Zillow listing",
+     "name": "The 1% Rule and 50% Rule for Rental Property",
      "item": "https://usecaza.com/guides/one-percent-rule-zillow-listing"
     }
    ]
@@ -139,6 +144,38 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "No. Caza does not show a 1% figure. It shows nearby active asking rents for rental comps, plus cap rate and cash flow with taxes and insurance prefilled."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the 50% rule for rental property?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is a rule of thumb: assume a rental's operating expenses will take about half of its gross rent, before any mortgage payment. It is a quick screen for deciding which listings deserve a closer look, not an estimate of what a specific property will cost to run."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the 50% rule include the mortgage payment?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Mortgage principal and interest are left out, and so are your income taxes. The other half of the rent is what is left to cover the loan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the 50% rule different from the 1% rule?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 1% rule compares monthly rent with the purchase price. The 50% rule splits the rent between operating costs and what is left before the mortgage. Both are quick screens, and neither uses your real tax bill, insurance quote or repair needs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is 50% accurate for the property I'm looking at?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It might be close, or far off in either direction. Taxes, insurance, the building's age and condition, HOA dues and management all depend on the property and the place. Replace the 50% with real numbers before you make an offer."
      }
     }
    ]
@@ -180,14 +217,14 @@
 <main id="main">
   <div class="page-band"><div class="wrap page-head">
     <p class="kicker"><a href="/blog">Guides</a> · Investor guide</p>
-    <h1>How to check the 1% rule on a Zillow listing</h1>
-    <p class="lede">What the 1% rule means, how to check it on a Zillow listing with rental comps, a worked example with GRM, and why to go on to cap rate and cash flow.</p>
+    <h1>The 1% Rule and 50% Rule for Rental Property</h1>
+    <p class="lede">Screen a rental with the 1% rule for monthly rent and the 50% rule for operating expenses. Worked examples, a comparison table, and when each rule misleads.</p>
   </div></div>
 
   <div class="wrap">
     <article class="post post-page">
-      <div class="post-meta"><span class="tag">Investor guide</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span>5 min read</span><span>Updated November 2026</span></div>
-<p><strong>Short answer:</strong> The 1% rule says monthly rent should be at least 1% of the price. To check it on a Zillow listing, find the likely rent from nearby rentals, divide it by the asking price, and compare with 1%. It is a quick screen only. It ignores taxes, insurance, vacancy and your loan.</p>
+      <div class="post-meta"><span class="tag">Investor guide</span><span class="byline">By <span class="byline-name">Gustavo Fimbres</span>, founder of Caza</span><span>9 min read</span><span>Updated December 2026</span></div>
+<p><strong>Short answer:</strong> The 1% rule says monthly rent should be at least 1% of the purchase price. The 50% rule says to assume operating expenses take about half of gross rent, before any mortgage payment. Both are quick screens for cutting a long list of rentals down to listings worth running real numbers on. Replace them with actual taxes, insurance, rent from comps and your loan terms before making an offer.</p>
 
 <h2>What is the 1% rule?</h2>
 <p>The 1% rule is a rental screen: a property&rsquo;s monthly rent should be at least 1% of its purchase price. At $300,000 that means $3,000 a month. Investors use it to cut a long list down fast, before doing any real math.</p>
@@ -229,8 +266,60 @@
 <li><strong>Your financing.</strong> The same rent works differently at a different rate and down payment.</li>
 </ul>
 
+<h2 id="fifty-percent-rule">The 50% rule for rental property</h2>
+
+<p>The 50% rule is a separate screen that focuses on costs instead of price. Assume a rental&rsquo;s operating expenses will take about half of its gross rent, and that the other half is what&rsquo;s left before the mortgage. Use it to decide which listings deserve a closer look, then swap the 50% for real numbers.</p>
+
+<h3>How to use it</h3>
+<ol>
+<li><strong>Halve the gross rent.</strong> That is the rule&rsquo;s guess at operating costs. The other half has to cover the mortgage.</li>
+<li><strong>Compare that other half with the loan payment.</strong> If it falls short, the listing needs a strong reason to stay on your list.</li>
+<li><strong>Replace the guess.</strong> Use the tax bill you would pay, an insurance quote, and rent from comparable rentals.</li>
+</ol>
+
+<h3>What it includes and excludes</h3>
+<p><strong>Inside the 50%:</strong> vacancy and unpaid rent, property taxes, insurance, repairs and maintenance, property management (even if you self-manage), reserves for roofs and appliances, owner-paid utilities, HOA dues, lawn care, legal and accounting.</p>
+<p><strong>Outside the 50%:</strong> mortgage principal and interest, and your income taxes. The mortgage is excluded because the rule is about operating costs: the same building costs the same to run whether you paid cash or borrowed 80%. The loan belongs in cash flow and DSCR, not in NOI.</p>
+
+<h3>Why the same rent can mean very different costs</h3>
+
+<p class="fine">Hypothetical example. Both properties and every number below are made up to show the arithmetic.</p>
+
+<table>
+<caption>Same $2,500 a month rent, different real costs (per year)</caption>
+<thead><tr><th scope="col">Line</th><th scope="col">Property A</th><th scope="col">Property B</th></tr></thead>
+<tbody>
+<tr><td>Gross rent ($2,500 &times; 12)</td><td>$30,000</td><td>$30,000</td></tr>
+<tr><td>50% rule: left before mortgage</td><td>$15,000</td><td>$15,000</td></tr>
+<tr><td>Real vacancy and operating expenses</td><td>$10,100</td><td>$19,200</td></tr>
+<tr><td>Capex reserve</td><td>$1,500</td><td>$2,400</td></tr>
+<tr><td><strong>Real: left before mortgage</strong></td><td><strong>$18,400</strong></td><td><strong>$8,400</strong></td></tr>
+<tr><td>Real costs with reserve, share of gross rent</td><td>38.7%</td><td>72.0%</td></tr>
+</tbody>
+</table>
+
+<p>Property A&rsquo;s real costs are well under 50%, leaving $18,400 instead of $15,000. Property B&rsquo;s real costs are well over 50%, leaving only $8,400. Add a hypothetical $12,000 a year loan payment: the 50% rule says both clear it by $3,000, but with real numbers only Property A covers the payment.</p>
+
+<h3>When does the 50% rule mislead?</h3>
+<p>It misleads in both directions, just like the 1% rule. A cheap property in a high-tax area can look safe under the 50% guess and still lose money once real taxes, insurance and repairs go in. An expensive property with low taxes and a newer building can run well under 50% in costs and cash flow fine. The rule also says nothing about the price you paid or the loan you used. Use it to decide what to look at next, and let cap rate and cash flow decide the rest.</p>
+
+<h2 id="screening-rules">When to use each screening rule</h2>
+
+<table>
+<caption>Quick comparison of four rental screening rules</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">What it screens</th><th scope="col">Formula</th><th scope="col">What it ignores</th></tr></thead>
+<tbody>
+<tr><td><strong>1% rule</strong></td><td>Rent relative to price</td><td>Monthly rent &divide; price &ge; 1%</td><td>Taxes, insurance, vacancy, loan</td></tr>
+<tr><td><strong>50% rule</strong></td><td>Operating costs relative to rent</td><td>Expenses &asymp; 50% of gross rent</td><td>Actual line items; your mortgage</td></tr>
+<tr><td><strong><a href="/guides/gross-rent-multiplier-zillow-listing">GRM</a></strong></td><td>Price relative to rent</td><td>Price &divide; annual rent</td><td>All expenses</td></tr>
+<tr><td><strong><a href="/guides/cap-rate-cash-flow-zillow-listing">Cap rate</a></strong></td><td>Return before financing</td><td>NOI &divide; price</td><td>Your loan terms</td></tr>
+</tbody>
+</table>
+
+<p>Each rule screens one piece. Use the 1% rule and 50% rule to cut a long list, then run cap rate and cash flow with real numbers on the listings that survive.</p>
+
 <h2>Do it faster with Caza</h2>
-<p>Caza is a Chrome extension that works on Zillow listings. For rent, its rental comps show nearby active asking rents, so you don&rsquo;t open a second search to find them. For the next step, it shows cap rate and cash flow with property tax and insurance prefilled, and GRM when the listing reports income. Caza does not show a 1% figure, so do that one division yourself with the rent you trust.</p>
+<p>Caza is a Chrome extension that works on Zillow listings. For rent, its rental comps show nearby active asking rents, so you don&rsquo;t open a second search to find them. For the next step, it shows cap rate and cash flow with property tax and insurance prefilled, and GRM when the listing reports income. Caza does not show a 1% figure or apply a 50% rule. Instead, its Investor numbers panel builds NOI line by line from the rent, taxes, insurance, HOA dues and editable percentages for vacancy, management and repairs, with a capex allowance on its own line and each input tagged with its source.</p>
 <p>Asking rents are what landlords are asking now, not signed leases. Treat the result as a reason to check a listing, not a forecast.</p>
 
 <h2>FAQ</h2>
@@ -243,6 +332,14 @@
 <p>Divide the price by the annual gross rent. A $400,000 duplex that rents for $3,500 a month has $42,000 of annual rent, so its GRM is about 9.5.</p>
 <h3>Does Caza show the 1% rule?</h3>
 <p>No. Caza does not show a 1% figure. It shows nearby active asking rents for rental comps, plus cap rate and cash flow with taxes and insurance prefilled.</p>
+<h3>What is the 50% rule for rental property?</h3>
+<p>It is a rule of thumb: assume a rental&rsquo;s operating expenses will take about half of its gross rent, before any mortgage payment. It is a quick screen for deciding which listings deserve a closer look, not an estimate of what a specific property will cost to run.</p>
+<h3>Does the 50% rule include the mortgage payment?</h3>
+<p>No. Mortgage principal and interest are left out, and so are your income taxes. The other half of the rent is what is left to cover the loan.</p>
+<h3>How is the 50% rule different from the 1% rule?</h3>
+<p>The 1% rule compares monthly rent with the purchase price. The 50% rule splits the rent between operating costs and what is left before the mortgage. Both are quick screens, and neither uses your real tax bill, insurance quote or repair needs.</p>
+<h3>Is 50% accurate for the property I&rsquo;m looking at?</h3>
+<p>It might be close, or far off in either direction. Taxes, insurance, the building&rsquo;s age and condition, HOA dues and management all depend on the property and the place. Replace the 50% with real numbers before you make an offer.</p>
 </div>
 
       <div class="post-cta">
@@ -252,10 +349,12 @@
       <p class="fine">Caza is independent and not affiliated with Zillow. Zillow&rsquo;s menus and features change, so check the current page. Any example numbers are sample data, not a real listing.</p>
       <div class="related">
         <h3>Related guides</h3>
-<p><a href="/guides/cap-rate-cash-flow-zillow-listing">How to check cap rate and cash flow on a Zillow listing</a></p>
-<p><a href="/guides/zillow-rental-comps-estimate-rent">How to estimate rent for a listing with rental comps on Zillow</a></p>
+<p><a href="#fifty-percent-rule">The 50% rule for rental property</a></p>
+<p><a href="/guides/cap-rate-cash-flow-zillow-listing">How to calculate cap rate and cash flow on a Zillow listing</a></p>
+<p><a href="/guides/zillow-rental-comps-estimate-rent">Zillow rental comps and rent estimates</a></p>
 <p><a href="/guides/estimate-property-tax-insurance-zillow-listing">How to estimate property tax and insurance on a Zillow listing</a></p>
-        <p><a href="/blog">All guides</a> · <a href="/tools">Free calculators</a></p>
+<p><a href="/guides/gross-rent-multiplier-zillow-listing">Gross rent multiplier (GRM): formula and examples</a></p>
+        <p><a href="/blog">All guides</a> · <a href="/tools">Calculators</a></p>
       </div>
     </article>
     <a class="back" href="/blog">Back to all guides</a>
